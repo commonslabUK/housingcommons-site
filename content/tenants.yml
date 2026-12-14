@@ -1,0 +1,66 @@
+title: For tenants
+description: 'What living in a Stroud Housing Commons home will be like: who the homes are for, how rents are set and how each home is looked after.'
+hero:
+  kicker: For tenants
+  title: Living in a commons home
+  lede: A well-kept house at a rent below the market, from a landlord whose purpose is to house you.
+  notice: '**No homes are open for applications yet.** We are working towards our first. This page explains what a commons home will be like, so that you know what to expect when homes become available.'
+expect:
+  title: What you can expect
+  cards:
+  - title: Rent below the market
+    text: Your rent starts below what similar homes nearby are let for. Our working plan is 85 to 90% of the local market rate, and never more than 95%.
+    icon: tag
+    colour: door
+  - title: A home in good repair
+    text: Each home has a paid steward who visits four times a year, arranges the gas and electrical safety checks and does small repairs.
+    icon: wrench
+  - title: Someone to call
+    text: Your steward is a named local person, and the first person to call when something needs attention.
+    icon: phone
+    colour: mid
+  - title: A landlord who keeps the house
+    text: We buy homes to keep them and let them. We do not buy to sell at a gain.
+    icon: home
+    colour: ground
+who:
+  title: Who the homes are for
+  intro: Homes are let to people who need them. We use a fair, weighted selection process, which means each application is considered against the same published factors.
+  points:
+  - We welcome people who receive Universal Credit or other benefits.
+  - You do not need to have rented through a letting agent before.
+  - Giving or lending money to the commons does not buy a place for anyone, or for their family.
+  after: We will publish how to apply, and how applications are weighed, before the first home is let.
+rent:
+  title: Your rent
+  scale:
+    description: A bar from nothing to the full market rent. The working plan for a commons rent is 85 to 90 per cent of the market rent. The ceiling is 95 per cent.
+    start: £0
+    end: The market rent for a similar home nearby
+    plan_low: 85
+    plan_high: 90
+    ceiling: 95
+    plan_label: 'Our working plan: 85 to 90% of the market rent'
+    ceiling_label: Never more than 95%
+  facts:
+  - label: How it is set
+    text: We compare the house with similar homes let nearby and set the rent below that level.
+  - label: How it changes
+    text: Rents are reviewed once a year by the board. Our plan assumes increases close to inflation.
+  - label: Where it goes
+    text: Your rent pays for the house, its repairs, your steward, the running of the commons and the people whose money bought the house. Nobody takes a profit.
+  - label: Over time
+    text: As the commons grows, we aim for rents to fall further below the market. That is an aim, and we cannot promise it.
+repairs:
+  title: Repairs, and if money gets tight
+  cards:
+  - title: When something needs fixing
+    text: Tell your steward about a repair. The steward does small jobs and brings in trades for the rest. Big items such as roofs, boilers and kitchens are replaced from a budget set aside each year.
+    icon: wrench
+  - title: If you are struggling to pay
+    text: Tell us early. Our purpose is to keep people housed, and it is much easier to work something out at the start.
+    icon: heart
+    colour: soft
+hear:
+  title: Hear when homes are available
+  text: Write to {email} and we will let you know when the first homes are open for applications. We will use your details only for that.

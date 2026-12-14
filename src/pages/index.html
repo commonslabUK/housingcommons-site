@@ -1,0 +1,102 @@
+{{#with hero}}
+<section class="hero grain">
+  <div class="hero-scene" aria-hidden="true">{{art:hero}}</div>
+  <div class="wrap">
+    <p class="kicker">{{kicker}}</p>
+    <h1>{{title}}</h1>
+    <p class="lede">{{lede}}</p>
+    <p class="actions"><a class="btn" href="#film">{{icon:play}}{{film_button}}</a><a class="btn btn--line" href="#who">{{find_button}}</a></p>
+  </div>
+</section>
+{{/with}}
+
+{{#with idea}}
+<section class="band">
+  <div class="wrap">
+    {{> head}}
+    <ol class="trio">
+{{#each cards}}
+      <li>{{spot:@picture}}<h3>{{title}}</h3><p>{{text}}</p></li>
+{{/each}}
+    </ol>
+  </div>
+</section>
+{{/with}}
+
+{{#with film}}
+<section class="band band--sun short-film" id="film" aria-label="{{name|attr}}">
+  <div class="wrap">
+    <div class="film-intro">
+      <h2>{{title}}</h2>
+      <p class="kicker">{{kicker}}</p>
+    </div>
+    <div class="film-player">
+      <video controls playsinline preload="none" width="1280" height="720"
+             poster="assets/a-home-for-generations.jpg?v=2"
+             aria-label="{{description|attr}}">
+        <source src="assets/a-home-for-generations.mp4?v=2" type="video/mp4">
+        <track kind="captions" label="English" srclang="en-GB" src="assets/a-home-for-generations.vtt?v=2" default>
+        <a href="assets/a-home-for-generations.mp4?v=2">Watch {{name}}</a>
+      </video>
+      <button class="film-start" type="button" hidden aria-label="Play {{name|attr}}">{{icon:play}}</button>
+    </div>
+    <div class="film-links">
+      <details>
+        <summary>{{transcript_label}}</summary>
+        <div class="prose">
+          {{transcript|paras}}
+        </div>
+      </details>
+      <a class="more" href="{{link|attr}}">{{link_label}}{{icon:arrow}}</a>
+    </div>
+  </div>
+</section>
+{{/with}}
+
+{{#with why}}
+<section class="band">
+  <div class="wrap split">
+    <p class="pull">{{quote}}</p>
+    <div class="prose">
+      <h2>{{title}}</h2>
+      {{text|paras}}
+      <p><a class="more" href="{{link|attr}}">{{link_label}}{{icon:arrow}}</a></p>
+    </div>
+  </div>
+</section>
+{{/with}}
+
+{{#with layers}}
+<section class="band band--tint" id="layers">
+  <div class="wrap split">
+    {{> head}}
+    {{house:full}}
+  </div>
+</section>
+{{/with}}
+
+{{#with routes}}
+<section class="band" id="who">
+  <div class="wrap">
+    {{> head}}
+    <div class="routes">
+{{#each cards}}
+      <a class="route" href="{{link|attr}}">{{spot:@picture}}<h3>{{title}}</h3><p>{{text}}</p><span class="more">{{link_label}}{{icon:arrow}}</span></a>
+{{/each}}
+    </div>
+  </div>
+</section>
+{{/with}}
+
+{{#with status}}
+<section class="band band--anchor">
+  <div class="wrap">
+    {{> head}}
+    <dl class="status">
+{{#each rows}}
+      <div><dt>{{label}}</dt><dd class="big">{{headline}}</dd><dd class="say">{{text}}</dd><dd>{{> chip}}</dd></div>
+{{/each}}
+    </dl>
+  </div>
+</section>
+{{/with}}

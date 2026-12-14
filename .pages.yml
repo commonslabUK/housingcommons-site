@@ -1,0 +1,1083 @@
+# Pages CMS (https://app.pagescms.org) editor setup for the Stroud Housing Commons website.
+# Each save in the editor is a commit to this repository; GitHub then rebuilds the site (about a minute).
+# Every key in content/*.yml has a field here. `python build.py --check` lists any that do not.
+
+media:
+  input: src/assets
+  output: assets
+  extensions: [jpg, jpeg, png, webp, gif, svg]
+
+settings:
+  content:
+    merge: true
+
+content:
+  - name: home
+    label: Home page
+    type: file
+    path: content/index.yml
+    fields:
+      - { name: title, label: Page title, type: string, description: Shown in the browser tab and in search results. }
+      - { name: description, label: Search description, type: text, description: One or two sentences shown under the page title in search results. }
+      - name: hero
+        label: Top of the page
+        type: object
+        description: "`**bold**`, `*emphasis*` and `[link text](page.html)` work in any text."
+        fields:
+          - { name: kicker, label: Small heading, type: string }
+          - { name: title, label: Headline, type: string, description: "Put `*stars*` round the words to show in red." }
+          - { name: lede, label: Introduction, type: text }
+          - { name: film_button, label: First button, type: string, description: Jumps to the film. }
+          - { name: find_button, label: Second button, type: string, description: "Jumps to 'Find the part that is for you'." }
+      - name: idea
+        label: "The idea, in three lines"
+        type: object
+        fields:
+          - { name: title, label: Heading, type: string }
+          - name: cards
+            label: The three lines
+            type: object
+            list: { min: 3, max: 3 }
+            fields:
+              - { name: title, label: Heading, type: string }
+              - { name: text, label: Text, type: text }
+              - name: picture
+                label: Picture
+                type: select
+                options:
+                  values:
+                    - { value: bought, label: House with a tick }
+                    - { value: held, label: House in a ring }
+                    - { value: let, label: House with a price tag }
+                    - { value: key, label: Key }
+                    - { value: gift, label: Parcel }
+                    - { value: press, label: Newspaper }
+                    - { value: people, label: People under a roof }
+                    - { value: assess, label: Magnifying glass }
+                    - { value: doc, label: Document }
+      - name: film
+        label: The film
+        type: object
+        fields:
+          - { name: title, label: Heading, type: string }
+          - { name: kicker, label: Line beside the heading, type: string }
+          - { name: name, label: Name of the film, type: string, description: Read out by screen readers and used for the fallback link. }
+          - { name: description, label: Description for screen readers, type: string }
+          - { name: transcript_label, label: Transcript link, type: string }
+          - name: transcript
+            label: Transcript
+            type: text
+            description: "Leave a blank line between paragraphs. Put `*stars*` round a stage direction, and start each line of a quotation with `>`. The captions on the film itself are a separate file, `src/assets/a-home-for-generations.vtt`."
+          - { name: link_label, label: Link text, type: string }
+          - { name: link, label: Link address, type: string }
+      - name: why
+        label: Why hold homes this way
+        type: object
+        fields:
+          - { name: quote, label: Large quotation, type: text, description: "Put `*stars*` round the words to show in red." }
+          - { name: title, label: Heading, type: string }
+          - { name: text, label: Text, type: text, description: Leave a blank line between paragraphs. }
+          - { name: link_label, label: Link text, type: string }
+          - { name: link, label: Link address, type: string }
+      - name: layers
+        label: Read as far as you need
+        type: object
+        description: The house drawn beside this takes its words from Site settings.
+        fields:
+          - { name: title, label: Heading, type: string }
+          - { name: intro, label: Introduction, type: text }
+      - name: routes
+        label: Find the part that is for you
+        type: object
+        fields:
+          - { name: title, label: Heading, type: string }
+          - name: cards
+            label: Routes
+            type: object
+            list: { max: 4, collapsible: { collapsed: true, summary: "{title}" } }
+            fields:
+              - { name: title, label: Heading, type: string }
+              - { name: text, label: Text, type: text }
+              - { name: link_label, label: Link text, type: string }
+              - { name: link, label: Link address, type: string }
+              - name: picture
+                label: Picture
+                type: select
+                options:
+                  values:
+                    - { value: bought, label: House with a tick }
+                    - { value: held, label: House in a ring }
+                    - { value: let, label: House with a price tag }
+                    - { value: key, label: Key }
+                    - { value: gift, label: Parcel }
+                    - { value: press, label: Newspaper }
+                    - { value: people, label: People under a roof }
+                    - { value: assess, label: Magnifying glass }
+                    - { value: doc, label: Document }
+      - name: status
+        label: Where we are
+        type: object
+        fields:
+          - { name: title, label: Heading, type: string }
+          - { name: intro, label: Date line, type: string, description: "`{reviewed}` shows the review date from Site settings." }
+          - name: rows
+            label: Status lines
+            type: object
+            description: Update these when the first home completes and when lettings or any offer opens.
+            list: { max: 4, collapsible: { collapsed: true, summary: "{label}" } }
+            fields:
+              - { name: label, label: Small heading, type: string }
+              - { name: headline, label: Status, type: string }
+              - { name: text, label: One line, type: string }
+              - { name: chip, label: Status label, type: string, description: The words in the small status badge. }
+              - name: state
+                label: Status colour
+                type: select
+                options:
+                  values:
+                    - { value: open, label: "Green: open now" }
+                    - { value: design, label: "Amber: being designed" }
+                    - { value: closed, label: "Grey: closed or not agreed" }
+
+  - name: how-it-works
+    label: How it works
+    type: file
+    path: content/how-it-works.yml
+    fields:
+      - { name: title, label: Page title, type: string, description: Shown in the browser tab and in search results. }
+      - { name: description, label: Search description, type: text, description: One or two sentences shown under the page title in search results. }
+      - name: hero
+        label: Top of the page
+        type: object
+        description: "`**bold**`, `*emphasis*` and `[link text](page.html)` work in any text."
+        fields:
+          - { name: kicker, label: Small heading, type: string }
+          - { name: title, label: Headline, type: string }
+          - { name: lede, label: Introduction, type: text }
+      - name: steps
+        label: "One house, step by step"
+        type: object
+        fields:
+          - { name: title, label: Heading, type: string }
+          - name: steps
+            label: The six steps
+            type: object
+            description: "Each step has its own drawing, in this order."
+            list: { min: 6, max: 6, collapsible: { collapsed: true, summary: "{title}" } }
+            fields:
+              - { name: title, label: Heading, type: string }
+              - { name: text, label: Text, type: text }
+      - name: why
+        label: Why the rent can be lower
+        type: object
+        fields:
+          - { name: title, label: Heading, type: string }
+          - { name: intro, label: Introduction, type: text }
+          - name: sides
+            label: The two stacks
+            type: object
+            description: "A private let first, then a commons home."
+            list: { min: 2, max: 2 }
+            fields:
+              - { name: title, label: Heading, type: string }
+              - { name: kicker, label: Line under the heading, type: string }
+              - name: blocks
+                label: Blocks
+                type: object
+                list: true
+                fields:
+                  - { name: text, label: Text, type: string }
+                  - name: style
+                    label: Look
+                    type: select
+                    description: Leave empty for a plain dark block.
+                    options:
+                      values:
+                        - { value: cost, label: "Red: a cost the commons does not carry" }
+                        - { value: gap, label: "Dashed outline: the saving" }
+                        - { value: keep, label: "Green: payments to those who financed the home" }
+          - { name: caption, label: Caption under the diagram, type: string }
+          - name: cards
+            label: The reasons
+            type: object
+            list: { collapsible: { collapsed: true, summary: "{title}" } }
+            fields:
+              - { name: title, label: Heading, type: string }
+              - { name: text, label: Text, type: text }
+              - { name: figure, label: Figure (optional), type: string, description: "A line from the working model, shown under the text." }
+              - name: icon
+                label: Icon
+                type: select
+                options: { values: [home, key, wrench, phone, tag, gift, doc, hourglass, loop, bank, lock, shield, stairs, cog, layers, question, eye, lanes, users, scales, chart, check, calendar, heart, link, pound, pin, sun, box] }
+              - name: colour
+                label: Icon colour
+                type: select
+                description: Leave empty for the plain cream badge.
+                options:
+                  values:
+                    - { value: door, label: Brick red }
+                    - { value: mid, label: Green }
+                    - { value: ground, label: Meadow green }
+                    - { value: soft, label: Sage }
+                    - { value: anchor, label: Bottle green }
+      - name: roles
+        label: Who does what
+        type: object
+        fields:
+          - { name: title, label: Heading, type: string }
+          - { name: intro, label: Introduction, type: text }
+          - name: cards
+            label: The four groups
+            type: object
+            list: { collapsible: { collapsed: true, summary: "{title}" } }
+            fields:
+              - { name: title, label: Heading, type: string }
+              - { name: text, label: Text, type: text }
+              - name: rows
+                label: Gives and gets
+                type: object
+                list: { max: 3 }
+                fields:
+                  - { name: label, label: Label, type: string }
+                  - { name: text, label: Text, type: string }
+              - name: icon
+                label: Icon
+                type: select
+                options: { values: [home, key, wrench, phone, tag, gift, doc, hourglass, loop, bank, lock, shield, stairs, cog, layers, question, eye, lanes, users, scales, chart, check, calendar, heart, link, pound, pin, sun, box] }
+              - name: colour
+                label: Icon colour
+                type: select
+                description: Leave empty for the plain cream badge.
+                options:
+                  values:
+                    - { value: door, label: Brick red }
+                    - { value: mid, label: Green }
+                    - { value: ground, label: Meadow green }
+                    - { value: soft, label: Sage }
+                    - { value: anchor, label: Bottle green }
+      - name: open
+        label: What is still being worked out
+        type: object
+        fields:
+          - { name: title, label: Heading, type: string }
+          - { name: intro, label: Introduction, type: text }
+          - { name: points, label: Points, type: text, list: true }
+
+  - name: finance
+    label: The finance
+    type: file
+    path: content/finance.yml
+    fields:
+      - { name: title, label: Page title, type: string, description: Shown in the browser tab and in search results. }
+      - { name: description, label: Search description, type: text, description: One or two sentences shown under the page title in search results. }
+      - name: hero
+        label: Top of the page
+        type: object
+        description: "`**bold**`, `*emphasis*` and `[link text](page.html)` work in any text. Rules for this page: no rates of return or example payouts, no comparison with savings or annuities, nothing that invites anyone to invest, and each source keeps its status beside it. See the README."
+        fields:
+          - { name: kicker, label: Small heading, type: string }
+          - { name: title, label: Headline, type: string }
+          - { name: lede, label: Introduction, type: text }
+          - { name: notice, label: Notice, type: text, description: The statement that this page is not an offer. Have a solicitor check any change. }
+      - name: sources
+        label: Where the money comes from
+        type: object
+        description: "Rules for this page: no rates of return or example payouts, no comparison with savings or annuities, nothing that invites anyone to invest, and each source keeps its status beside it. See the README."
+        fields:
+          - { name: title, label: Heading, type: string }
+          - { name: intro, label: Introduction, type: text }
+          - name: house
+            label: The three floors of the house
+            type: object
+            list: { min: 3, max: 3 }
+            fields:
+              - { name: name, label: Source, type: string }
+              - { name: text, label: What it would pay for, type: string }
+              - { name: chip, label: Status label, type: string, description: The words in the small status badge. }
+              - name: state
+                label: Status colour
+                type: select
+                options:
+                  values:
+                    - { value: open, label: "Green: open now" }
+                    - { value: design, label: "Amber: being designed" }
+                    - { value: closed, label: "Grey: closed or not agreed" }
+          - name: base
+            label: The footing under the house
+            type: object
+            fields:
+              - { name: name, label: Source, type: string }
+              - { name: text, label: What it pays for, type: string }
+              - { name: chip, label: Status label, type: string, description: The words in the small status badge. }
+              - name: state
+                label: Status colour
+                type: select
+                options:
+                  values:
+                    - { value: open, label: "Green: open now" }
+                    - { value: design, label: "Amber: being designed" }
+                    - { value: closed, label: "Grey: closed or not agreed" }
+          - { name: read_title, label: Heading beside the picture, type: string }
+          - name: read
+            label: How to read the picture
+            type: object
+            list: { collapsible: { collapsed: true, summary: "{label}" } }
+            fields:
+              - { name: label, label: Opening words, type: string, description: Shown in bold. Include the full stop. }
+              - { name: text, label: Text, type: text }
+          - { name: caption, label: Caption, type: text }
+      - name: detail
+        label: Each source in detail
+        type: object
+        description: "Rules for this page: no rates of return or example payouts, no comparison with savings or annuities, nothing that invites anyone to invest, and each source keeps its status beside it. See the README."
+        fields:
+          - { name: title, label: Heading, type: string }
+          - { name: col_source, label: Column 1 heading, type: string }
+          - { name: col_what, label: Column 2 heading, type: string }
+          - { name: col_pays, label: Column 3 heading, type: string }
+          - { name: col_status, label: Column 4 heading, type: string }
+          - name: rows
+            label: Sources
+            type: object
+            list: { collapsible: { collapsed: true, summary: "{source}" } }
+            fields:
+              - { name: source, label: Source, type: string }
+              - { name: what, label: What it is, type: text }
+              - { name: pays, label: What it pays for, type: text }
+              - { name: chip, label: Status label, type: string, description: The words in the small status badge. }
+              - name: state
+                label: Status colour
+                type: select
+                options:
+                  values:
+                    - { value: open, label: "Green: open now" }
+                    - { value: design, label: "Amber: being designed" }
+                    - { value: closed, label: "Grey: closed or not agreed" }
+      - name: history
+        label: "An old idea, reworked"
+        type: object
+        fields:
+          - { name: title, label: Heading, type: string }
+          - { name: intro, label: Introduction, type: text }
+          - name: timeline
+            label: Timeline
+            type: object
+            list: { max: 5 }
+            fields:
+              - { name: when, label: When, type: string }
+              - { name: text, label: What happened, type: text }
+          - name: text
+            label: Text under the timeline
+            type: text
+            description: "Leave a blank line between paragraphs. Keep the word tontine to history: our design is not one."
+      - name: rent
+        label: Where the rent goes
+        type: object
+        fields:
+          - { name: title, label: Heading, type: string }
+          - { name: intro, label: Introduction, type: text }
+          - name: steps
+            label: The order rent is spent in
+            type: object
+            list: { max: 6, collapsible: { collapsed: true, summary: "{title}" } }
+            fields:
+              - { name: title, label: Heading, type: string }
+              - { name: text, label: Text, type: text }
+      - name: safeguards
+        label: What protects the homes
+        type: object
+        fields:
+          - { name: title, label: Heading, type: string }
+          - name: cards
+            label: Cards
+            type: object
+            list: { collapsible: { collapsed: true, summary: "{title}" } }
+            fields:
+              - { name: title, label: Heading, type: string }
+              - { name: text, label: Text, type: text }
+              - name: icon
+                label: Icon
+                type: select
+                options: { values: [home, key, wrench, phone, tag, gift, doc, hourglass, loop, bank, lock, shield, stairs, cog, layers, question, eye, lanes, users, scales, chart, check, calendar, heart, link, pound, pin, sun, box] }
+              - name: colour
+                label: Icon colour
+                type: select
+                description: Leave empty for the plain cream badge.
+                options:
+                  values:
+                    - { value: door, label: Brick red }
+                    - { value: mid, label: Green }
+                    - { value: ground, label: Meadow green }
+                    - { value: soft, label: Sage }
+                    - { value: anchor, label: Bottle green }
+      - name: risks
+        label: What could go wrong
+        type: object
+        fields:
+          - { name: title, label: Heading, type: string }
+          - { name: intro, label: Introduction, type: text }
+          - name: points
+            label: Risks
+            type: object
+            description: Keep the risks on the same page as the sources.
+            list: { collapsible: { collapsed: true, summary: "{label}" } }
+            fields:
+              - { name: label, label: Opening words, type: string, description: Shown in bold. Include the full stop. }
+              - { name: text, label: Text, type: text }
+      - name: status
+        label: What has to be settled before any offer
+        type: object
+        fields:
+          - { name: title, label: Heading, type: string }
+          - { name: intro, label: Introduction, type: text }
+          - { name: points, label: Points, type: text, list: true }
+          - { name: after, label: Text under the list, type: text, description: Leave a blank line between paragraphs. }
+      - name: funders
+        label: For funders and their advisers
+        type: object
+        fields:
+          - { name: title, label: Heading, type: string }
+          - { name: text, label: Text, type: text, description: "Leave a blank line between paragraphs. `{email}` shows the contact email from Site settings." }
+
+  - name: model
+    label: The working model
+    type: file
+    path: content/model.yml
+    fields:
+      - { name: title, label: Page title, type: string, description: Shown in the browser tab and in search results. }
+      - { name: description, label: Search description, type: text, description: One or two sentences shown under the page title in search results. }
+      - name: hero
+        label: Top of the page
+        type: object
+        description: "`**bold**`, `*emphasis*` and `[link text](page.html)` work in any text. `{reviewed}` shows the review date from Site settings."
+        fields:
+          - { name: kicker, label: Small heading, type: string }
+          - { name: title, label: Headline, type: string }
+          - { name: lede, label: Introduction, type: text }
+          - name: notice
+            label: Notice
+            type: text
+            description: "The statement that the figures are illustrations, not forecasts. Have a solicitor check any change."
+      - name: question
+        label: The question the model answers
+        type: object
+        fields:
+          - { name: title, label: Heading, type: string }
+          - { name: intro, label: Introduction, type: text }
+          - { name: quote, label: The question, type: text }
+      - name: method
+        label: How it is built
+        type: object
+        fields:
+          - { name: title, label: Heading, type: string }
+          - name: engine
+            label: The diagram
+            type: object
+            fields:
+              - { name: title, label: "Top box: heading", type: string }
+              - { name: text, label: "Top box: text", type: text }
+              - name: views
+                label: The three views
+                type: object
+                list: { min: 3, max: 3 }
+                fields:
+                  - { name: title, label: Heading, type: string }
+                  - { name: text, label: Text, type: string }
+              - { name: combined_title, label: "Bottom box: heading", type: string }
+              - { name: combined_text, label: "Bottom box: text", type: string }
+              - { name: caption, label: Caption, type: string }
+          - name: cards
+            label: Principles
+            type: object
+            list: { collapsible: { collapsed: true, summary: "{title}" } }
+            fields:
+              - { name: title, label: Heading, type: string }
+              - { name: text, label: Text, type: text }
+              - name: icon
+                label: Icon
+                type: select
+                options: { values: [home, key, wrench, phone, tag, gift, doc, hourglass, loop, bank, lock, shield, stairs, cog, layers, question, eye, lanes, users, scales, chart, check, calendar, heart, link, pound, pin, sun, box] }
+              - name: colour
+                label: Icon colour
+                type: select
+                description: Leave empty for the plain cream badge.
+                options:
+                  values:
+                    - { value: door, label: Brick red }
+                    - { value: mid, label: Green }
+                    - { value: ground, label: Meadow green }
+                    - { value: soft, label: Sage }
+                    - { value: anchor, label: Bottle green }
+      - name: assumptions
+        label: Working assumptions
+        type: object
+        fields:
+          - { name: title, label: Heading, type: string }
+          - { name: col_topic, label: Column 1 heading, type: string }
+          - { name: col_assumption, label: Column 2 heading, type: string }
+          - { name: col_basis, label: Column 3 heading, type: string }
+          - name: rows
+            label: Assumptions
+            type: object
+            description: Keep these in step with the working model.
+            list: { collapsible: { collapsed: true, summary: "{topic}" } }
+            fields:
+              - { name: topic, label: Topic, type: string }
+              - { name: assumption, label: Working assumption, type: text }
+              - { name: basis, label: Basis, type: text }
+      - name: plan
+        label: The buying plan
+        type: object
+        fields:
+          - { name: title, label: Heading, type: string }
+          - { name: intro, label: Introduction, type: text }
+          - { name: chart_title, label: Chart heading, type: string }
+          - { name: legend, label: Names of the three lines, type: string, list: { min: 3, max: 3 } }
+          - { name: chart_description, label: Chart description for screen readers, type: text }
+          - { name: table_title, label: Table heading, type: string }
+          - { name: years, label: Years shown in the table, type: string, list: true }
+          - name: rows
+            label: Table rows
+            type: object
+            description: "The lines on the chart are drawn from figures in `src/assets/site.js`. Changing this table does not move them."
+            list: true
+            fields:
+              - { name: label, label: Pace, type: string }
+              - { name: homes, label: Homes owned in each of those years, type: string, list: true }
+          - { name: caption, label: Caption, type: string }
+          - { name: note, label: Note under the chart, type: text }
+      - name: scale
+        label: Running costs as the commons grows
+        type: object
+        fields:
+          - { name: title, label: Heading, type: string }
+          - { name: intro, label: Introduction, type: text }
+          - name: bars
+            label: Bars
+            type: object
+            list: { max: 4 }
+            fields:
+              - { name: label, label: Label, type: string }
+              - { name: percent, label: Per cent of rent, type: number, description: Sets the length of the bar and the number on it., options: { min: 0, max: 100 } }
+          - { name: caption, label: Caption, type: string }
+      - name: capital
+        label: Capital structure
+        type: object
+        description: No payment rates or share interest rates here. They belong in the technical pack.
+        fields:
+          - { name: title, label: Heading, type: string }
+          - { name: intro, label: Introduction, type: text }
+          - name: ranking
+            label: Order of payment
+            type: object
+            list: { max: 5 }
+            fields:
+              - { name: position, label: Position, type: string }
+              - { name: text, label: Who, type: string }
+          - name: facts
+            label: Terms
+            type: object
+            list: { collapsible: { collapsed: true, summary: "{label}" } }
+            fields:
+              - { name: label, label: Label, type: string }
+              - { name: text, label: Text, type: text }
+      - name: stress
+        label: Stress tests
+        type: object
+        fields:
+          - { name: title, label: Heading, type: string }
+          - { name: intro, label: Introduction, type: text }
+          - name: stats
+            label: Headline figures
+            type: object
+            list: { max: 4, collapsible: { collapsed: true, summary: "{figure}" } }
+            fields:
+              - { name: figure, label: Figure, type: string }
+              - { name: text, label: Text, type: text }
+          - name: facts
+            label: Results
+            type: object
+            list: { collapsible: { collapsed: true, summary: "{label}" } }
+            fields:
+              - { name: label, label: Label, type: string }
+              - { name: text, label: Text, type: text }
+      - name: legal
+        label: Legal and regulatory position
+        type: object
+        fields:
+          - { name: title, label: Heading, type: string }
+          - name: facts
+            label: Position
+            type: object
+            description: "`{name}`, `{legal_name}` and `{legal_form}` come from Site settings."
+            list: { collapsible: { collapsed: true, summary: "{label}" } }
+            fields:
+              - { name: label, label: Label, type: string }
+              - { name: text, label: Text, type: text }
+      - name: open
+        label: What is still open
+        type: object
+        fields:
+          - { name: title, label: Heading, type: string }
+          - { name: intro, label: Introduction, type: text }
+          - name: points
+            label: Open questions
+            type: object
+            list: { collapsible: { collapsed: true, summary: "{label}" } }
+            fields:
+              - { name: label, label: Opening words, type: string, description: Shown in bold. Include the full stop. }
+              - { name: text, label: Text, type: text }
+      - name: pack
+        label: The technical pack
+        type: object
+        fields:
+          - { name: title, label: Heading, type: string }
+          - { name: text, label: Text, type: text, description: "`{email}` shows the contact email from Site settings." }
+
+  - name: tenants
+    label: For tenants
+    type: file
+    path: content/tenants.yml
+    fields:
+      - { name: title, label: Page title, type: string, description: Shown in the browser tab and in search results. }
+      - { name: description, label: Search description, type: text, description: One or two sentences shown under the page title in search results. }
+      - name: hero
+        label: Top of the page
+        type: object
+        description: "`**bold**`, `*emphasis*` and `[link text](page.html)` work in any text."
+        fields:
+          - { name: kicker, label: Small heading, type: string }
+          - { name: title, label: Headline, type: string }
+          - { name: lede, label: Introduction, type: text }
+          - { name: notice, label: Notice, type: text, description: Shown in a box under the introduction. Update it when homes open for applications. }
+      - name: expect
+        label: What you can expect
+        type: object
+        fields:
+          - { name: title, label: Heading, type: string }
+          - name: cards
+            label: Cards
+            type: object
+            list: { collapsible: { collapsed: true, summary: "{title}" } }
+            fields:
+              - { name: title, label: Heading, type: string }
+              - { name: text, label: Text, type: text }
+              - name: icon
+                label: Icon
+                type: select
+                options: { values: [home, key, wrench, phone, tag, gift, doc, hourglass, loop, bank, lock, shield, stairs, cog, layers, question, eye, lanes, users, scales, chart, check, calendar, heart, link, pound, pin, sun, box] }
+              - name: colour
+                label: Icon colour
+                type: select
+                description: Leave empty for the plain cream badge.
+                options:
+                  values:
+                    - { value: door, label: Brick red }
+                    - { value: mid, label: Green }
+                    - { value: ground, label: Meadow green }
+                    - { value: soft, label: Sage }
+                    - { value: anchor, label: Bottle green }
+      - name: who
+        label: Who the homes are for
+        type: object
+        fields:
+          - { name: title, label: Heading, type: string }
+          - { name: intro, label: Introduction, type: text }
+          - { name: points, label: Points, type: text, list: true }
+          - { name: after, label: Text under the list, type: text, description: Leave a blank line between paragraphs. }
+      - name: rent
+        label: Your rent
+        type: object
+        fields:
+          - { name: title, label: Heading, type: string }
+          - name: scale
+            label: The rent bar
+            type: object
+            fields:
+              - name: plan_low
+                label: "Working plan: from (per cent of market rent)"
+                type: number
+                description: These three numbers move the bar. Change the words below to match.
+                options: { min: 0, max: 100 }
+              - { name: plan_high, label: "Working plan: to (per cent)", type: number, options: { min: 0, max: 100 } }
+              - { name: ceiling, label: Ceiling (per cent), type: number, options: { min: 0, max: 100 } }
+              - { name: plan_label, label: "Key: the working plan", type: string }
+              - { name: ceiling_label, label: "Key: the ceiling", type: string }
+              - { name: start, label: Label at the left end, type: string }
+              - { name: end, label: Label at the right end, type: string }
+              - { name: description, label: Description for screen readers, type: text }
+          - name: facts
+            label: Questions and answers
+            type: object
+            list: { collapsible: { collapsed: true, summary: "{label}" } }
+            fields:
+              - { name: label, label: Label, type: string }
+              - { name: text, label: Text, type: text }
+      - name: repairs
+        label: "Repairs, and if money gets tight"
+        type: object
+        fields:
+          - { name: title, label: Heading, type: string }
+          - name: cards
+            label: Cards
+            type: object
+            list: { collapsible: { collapsed: true, summary: "{title}" } }
+            fields:
+              - { name: title, label: Heading, type: string }
+              - { name: text, label: Text, type: text }
+              - name: icon
+                label: Icon
+                type: select
+                options: { values: [home, key, wrench, phone, tag, gift, doc, hourglass, loop, bank, lock, shield, stairs, cog, layers, question, eye, lanes, users, scales, chart, check, calendar, heart, link, pound, pin, sun, box] }
+              - name: colour
+                label: Icon colour
+                type: select
+                description: Leave empty for the plain cream badge.
+                options:
+                  values:
+                    - { value: door, label: Brick red }
+                    - { value: mid, label: Green }
+                    - { value: ground, label: Meadow green }
+                    - { value: soft, label: Sage }
+                    - { value: anchor, label: Bottle green }
+      - name: hear
+        label: Hear when homes are available
+        type: object
+        fields:
+          - { name: title, label: Heading, type: string }
+          - { name: text, label: Text, type: text, description: "`{email}` shows the contact email from Site settings." }
+
+  - name: support
+    label: Support us
+    type: file
+    path: content/support.yml
+    fields:
+      - { name: title, label: Page title, type: string, description: Shown in the browser tab and in search results. }
+      - { name: description, label: Search description, type: text, description: One or two sentences shown under the page title in search results. }
+      - name: hero
+        label: Top of the page
+        type: object
+        description: "`**bold**`, `*emphasis*` and `[link text](page.html)` work in any text."
+        fields:
+          - { name: kicker, label: Small heading, type: string }
+          - { name: title, label: Headline, type: string }
+          - { name: lede, label: Introduction, type: text }
+      - name: routes
+        label: The four ways to help
+        type: object
+        fields:
+          - name: cards
+            label: Routes
+            type: object
+            list: { max: 4, collapsible: { collapsed: true, summary: "{title}" } }
+            fields:
+              - { name: title, label: Heading, type: string }
+              - { name: text, label: Text, type: text }
+              - { name: link_label, label: Link text, type: string }
+              - { name: link, label: Link address, type: string, description: "`#give`, `#house`, `#skills` or `#partner` jumps to that part of this page." }
+              - name: icon
+                label: Icon
+                type: select
+                options: { values: [home, key, wrench, phone, tag, gift, doc, hourglass, loop, bank, lock, shield, stairs, cog, layers, question, eye, lanes, users, scales, chart, check, calendar, heart, link, pound, pin, sun, box] }
+              - name: colour
+                label: Icon colour
+                type: select
+                description: Leave empty for the plain cream badge.
+                options:
+                  values:
+                    - { value: door, label: Brick red }
+                    - { value: mid, label: Green }
+                    - { value: ground, label: Meadow green }
+                    - { value: soft, label: Sage }
+                    - { value: anchor, label: Bottle green }
+      - name: give
+        label: "Give, or make a grant"
+        type: object
+        fields:
+          - { name: title, label: Heading, type: string }
+          - { name: intro, label: Introduction, type: text }
+          - name: stats
+            label: What gifts and grants would do
+            type: object
+            description: Check these against the current model run.
+            list: { max: 4, collapsible: { collapsed: true, summary: "{figure}" } }
+            fields:
+              - { name: figure, label: Figure, type: string }
+              - { name: label, label: Opening words, type: string, description: Shown in bold. Include the full stop. }
+              - { name: text, label: Text, type: text }
+          - { name: small, label: Small print, type: text }
+          - { name: text, label: Text, type: text, description: Leave a blank line between paragraphs. }
+      - name: house
+        label: Offer a house
+        type: object
+        fields:
+          - { name: title, label: Heading, type: string }
+          - { name: text, label: Text, type: text }
+      - name: skills
+        label: Lend your skills
+        type: object
+        fields:
+          - { name: title, label: Heading, type: string }
+          - { name: intro, label: Introduction, type: text }
+          - { name: points, label: Skills, type: text, list: true }
+          - { name: after, label: Text under the list, type: text, description: Leave a blank line between paragraphs. }
+      - name: partner
+        label: Work with us
+        type: object
+        fields:
+          - { name: title, label: Heading, type: string }
+          - { name: text, label: Text, type: text }
+      - name: invest
+        label: "What about investing?"
+        type: object
+        fields:
+          - { name: title, label: Heading, type: string }
+          - { name: notice, label: Notice, type: text, description: Says that no investment is open. Do not turn this into an invitation. }
+      - name: contact
+        label: Get in touch
+        type: object
+        fields:
+          - { name: title, label: Heading, type: string }
+          - { name: text, label: Text, type: text, description: "`{email}` shows the contact email from Site settings." }
+
+  - name: press
+    label: Press
+    type: file
+    path: content/press.yml
+    fields:
+      - { name: title, label: Page title, type: string, description: Shown in the browser tab and in search results. }
+      - { name: description, label: Search description, type: text, description: One or two sentences shown under the page title in search results. }
+      - name: hero
+        label: Top of the page
+        type: object
+        description: "`**bold**`, `*emphasis*` and `[link text](page.html)` work in any text."
+        fields:
+          - { name: kicker, label: Small heading, type: string }
+          - { name: title, label: Headline, type: string }
+          - { name: lede, label: Introduction, type: text }
+      - name: describe
+        label: How to describe us
+        type: object
+        fields:
+          - { name: title, label: Heading, type: string }
+          - { name: intro, label: Introduction, type: text, description: "`{legal_name}` comes from Site settings." }
+          - { name: sentence_label, label: Label above the sentence, type: string }
+          - { name: sentence, label: The sentence journalists can copy, type: text }
+          - { name: sentence_button, label: Copy button, type: string }
+          - { name: paragraph_label, label: Label above the paragraph, type: string }
+          - { name: paragraph, label: The paragraph journalists can copy, type: text }
+          - { name: paragraph_button, label: Copy button, type: string }
+      - name: facts
+        label: Key facts
+        type: object
+        fields:
+          - { name: title, label: Heading, type: string }
+          - { name: intro, label: Introduction, type: text }
+          - name: stats
+            label: Headline figures
+            type: object
+            list: { max: 4, collapsible: { collapsed: true, summary: "{figure}" } }
+            fields:
+              - { name: figure, label: Figure, type: string }
+              - { name: text, label: Text, type: text }
+          - name: rows
+            label: Facts
+            type: object
+            list: { collapsible: { collapsed: true, summary: "{label}" } }
+            fields:
+              - { name: label, label: Label, type: string }
+              - { name: text, label: Fact, type: text }
+      - name: questions
+        label: Questions we are asked
+        type: object
+        fields:
+          - { name: title, label: Heading, type: string }
+          - name: entries
+            label: Questions
+            type: object
+            list: { collapsible: { collapsed: true, summary: "{question}" } }
+            fields:
+              - { name: question, label: Question, type: string }
+              - { name: answer, label: Answer, type: text }
+      - name: contact
+        label: Press contact
+        type: object
+        fields:
+          - { name: title, label: Heading, type: string }
+          - { name: text, label: Contact, type: text, description: "`{press_contact}` shows the press contact from Site settings." }
+          - { name: note, label: Note under it, type: string }
+
+  - name: about
+    label: About
+    type: file
+    path: content/about.yml
+    fields:
+      - { name: title, label: Page title, type: string, description: Shown in the browser tab and in search results. }
+      - { name: description, label: Search description, type: text, description: One or two sentences shown under the page title in search results. }
+      - name: hero
+        label: Top of the page
+        type: object
+        description: "`**bold**`, `*emphasis*` and `[link text](page.html)` work in any text."
+        fields:
+          - { name: kicker, label: Small heading, type: string }
+          - { name: title, label: Headline, type: string }
+          - { name: lede, label: Introduction, type: text }
+      - name: purpose
+        label: What we are for
+        type: object
+        fields:
+          - { name: quote, label: Large quotation, type: text, description: "Put `*stars*` round the words to show in red." }
+          - { name: title, label: Heading, type: string }
+          - { name: text, label: Text, type: text, description: Leave a blank line between paragraphs. }
+      - name: principles
+        label: What we hold ourselves to
+        type: object
+        fields:
+          - { name: title, label: Heading, type: string }
+          - name: cards
+            label: Principles
+            type: object
+            list: { collapsible: { collapsed: true, summary: "{title}" } }
+            fields:
+              - { name: title, label: Heading, type: string }
+              - { name: text, label: Text, type: text }
+              - name: icon
+                label: Icon
+                type: select
+                options: { values: [home, key, wrench, phone, tag, gift, doc, hourglass, loop, bank, lock, shield, stairs, cog, layers, question, eye, lanes, users, scales, chart, check, calendar, heart, link, pound, pin, sun, box] }
+              - name: colour
+                label: Icon colour
+                type: select
+                description: Leave empty for the plain cream badge.
+                options:
+                  values:
+                    - { value: door, label: Brick red }
+                    - { value: mid, label: Green }
+                    - { value: ground, label: Meadow green }
+                    - { value: soft, label: Sage }
+                    - { value: anchor, label: Bottle green }
+      - name: constitution
+        label: How we are constituted
+        type: object
+        fields:
+          - { name: title, label: Heading, type: string }
+          - name: facts
+            label: Facts
+            type: object
+            description: "`{legal_name}` and `{legal_form}` come from Site settings."
+            list: { collapsible: { collapsed: true, summary: "{label}" } }
+            fields:
+              - { name: label, label: Label, type: string }
+              - { name: text, label: Text, type: text }
+      - name: people
+        label: People
+        type: object
+        fields:
+          - { name: title, label: Heading, type: string }
+          - name: members
+            label: Board members and team
+            type: object
+            description: "While this list is empty the page shows a highlighted 'To confirm' note."
+            list: true
+            fields:
+              - { name: name, label: Name, type: string }
+              - { name: role, label: Role, type: string }
+      - name: contact
+        label: Contact
+        type: object
+        fields:
+          - { name: title, label: Heading, type: string }
+          - name: facts
+            label: Contact routes
+            type: object
+            description: "`{email}` shows the contact email from Site settings."
+            list: { collapsible: { collapsed: true, summary: "{label}" } }
+            fields:
+              - { name: label, label: Label, type: string }
+              - { name: text, label: Text, type: text }
+
+  - name: legal
+    label: Important information
+    type: file
+    path: content/legal.yml
+    fields:
+      - { name: title, label: Page title, type: string, description: Shown in the browser tab and in search results. }
+      - { name: description, label: Search description, type: text, description: One or two sentences shown under the page title in search results. }
+      - name: hero
+        label: Top of the page
+        type: object
+        description: "`**bold**`, `*emphasis*` and `[link text](page.html)` work in any text. Have a solicitor check any change to this page."
+        fields:
+          - { name: kicker, label: Small heading, type: string }
+          - { name: title, label: Headline, type: string }
+          - { name: lede, label: Introduction, type: text }
+      - name: sections
+        label: Sections
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{title}" } }
+        fields:
+          - { name: title, label: Heading, type: string }
+          - name: anchor
+            label: Link name
+            type: string
+            description: "Lets other pages link straight to this section. Don't change one that is already linked to."
+            pattern: { regex: "^[a-z0-9-]+$", message: "Lower-case letters, numbers and dashes only." }
+          - { name: text, label: Text, type: text, description: Leave a blank line between paragraphs. }
+
+  - name: site
+    label: Site settings
+    type: file
+    path: content/site.yml
+    fields:
+      - { name: name, label: Public name, type: string }
+      - { name: legal_name, label: Registered legal name, type: string }
+      - name: legal_form
+        label: Legal form and registration number
+        type: string
+        description: "For example: a community benefit society registered with the Financial Conduct Authority, number 1234. While empty, pages show a highlighted 'To confirm' note."
+      - { name: email, label: Contact email, type: string, description: "While empty, pages show a highlighted 'To confirm' note." }
+      - { name: press_contact, label: Press contact, type: text, description: "Name, email and phone. While empty, the press page shows a 'To confirm' note." }
+      - name: reviewed
+        label: Last reviewed
+        type: string
+        description: "For example, December 2026. Shown on the home page, in the footer and wherever a text says `{reviewed}`."
+      - name: draft_note
+        label: Draft notice
+        type: string
+        description: "Shown in a strip at the top of every page. While it has text, search engines are asked not to list the site. Clear it at launch."
+      - { name: tagline, label: Line under the name in the footer, type: string }
+      - { name: footer_contact, label: Contact line in the footer, type: string }
+      - { name: legal_line, label: Legal line at the foot of every page, type: text, description: Have a solicitor check any change. }
+      - name: pages
+        label: Page names
+        type: object
+        description: "Used in the menu, the footer and the house that shows the four layers."
+        fields:
+          - { name: index, label: Home page, type: string }
+          - { name: how_it_works, label: How it works, type: string }
+          - { name: finance, label: The finance, type: string }
+          - { name: model, label: The working model, type: string }
+          - { name: tenants, label: For tenants, type: string }
+          - { name: support, label: Support us, type: string }
+          - { name: press, label: Press, type: string }
+          - { name: about, label: About, type: string }
+          - { name: legal, label: Important information, type: string }
+      - name: layers
+        label: The four layers
+        type: object
+        description: "In order: home page, how it works, the finance, the working model."
+        list: { min: 4, max: 4 }
+        fields:
+          - { name: time, label: Reading time, type: string }
+          - { name: who, label: Who it is for, type: text }
+      - name: labels
+        label: Small labels
+        type: object
+        fields:
+          - { name: skip, label: Skip link, type: string }
+          - { name: menu, label: Menu button, type: string }
+          - { name: layer, label: "The word 'Layer'", type: string }
+          - { name: up, label: Link up a layer, type: string }
+          - { name: down, label: Link down a layer, type: string }
+          - { name: deepest, label: Line on the deepest layer, type: string }
+          - { name: pack, label: Technical pack link, type: string }

@@ -1,0 +1,116 @@
+title: Stroud Housing Commons
+description: A community land trust in Stroud that plans to buy ordinary houses, keep them in common ownership for good and let them below market rent to people who need a home.
+hero:
+  kicker: Community land trust · Stroud, Gloucestershire
+  title: Homes in Stroud, held in common *for good*
+  lede: We plan to buy ordinary houses, keep them in community ownership for good, and let them below the market rent to people who need a home.
+  film_button: Watch the film · 1 min 27 sec
+  find_button: Find the part that is for you
+idea:
+  title: The idea, in three lines
+  cards:
+  - title: Bought once
+    text: The commons buys ordinary terraced and semi-detached houses outright. No mortgage sits on the home, so rent is not spent on bank interest.
+    picture: bought
+  - title: Held for good
+    text: We aim to keep each house in common ownership. It is not bought to be sold on, and nobody gains when its price rises.
+    picture: held
+  - title: Let for less
+    text: Homes are let below the local market rent to people who need them, and kept in good repair by a paid local steward.
+    picture: let
+film:
+  name: A home for generations
+  title: Imagine growing up here.
+  kicker: A short film · 1 min 27 sec
+  description: A home for generations, an animated story set in Stroud
+  transcript_label: Read the transcript
+  transcript: |-
+    *Birdsong and music. A mother and her son stop to greet a neighbour outside a corner shop in Stroud.*
+
+    You know that walk to the corner shop? Five minutes there, half an hour back. You always bump into someone, don’t you?
+
+    *A house is up for sale. A removals van passes.*
+
+    But what if you can’t afford the rent on the street you grew up on? Here in Stroud, we’d like to buy houses together, and rent them out for less than the going rate.
+
+    *The boy waters a sapling in the back garden. He kicks a football into the flowers as the tree grows.*
+
+    Imagine you move in when your little boy’s five. You plant an apple tree together. For years, there’s a football in the flower bed.
+
+    *Now grown up, the son waves goodbye. His parents carry boxes along a row of bungalows.*
+
+    Then one day, he’s off. Maybe you find a smaller place in the commons, just round the corner. And you leave a note on the kitchen table.
+
+    *A hand leaves a note beside a key and an apple. A little tree grows in the margin.*
+
+    > Dear next family,
+    > We planted that tree when our youngest was five. He’s twenty-eight now. They’re cooking apples, by the way. We hope you’ll be as happy here as we were.
+
+    *A father lifts his daughter to pick an apple. We see the same house with and without a sale board.*
+
+    Now, that house could go back on the market. We’d like to keep it in the commons. So the next family can put down roots here too.
+
+    It starts with one house.
+
+    *Windows light up across the neighbourhood. The film closes with the words “Stroud Housing Commons. Our aim is to keep homes in common for good.”*
+  link_label: How the commons would work
+  link: how-it-works.html
+why:
+  quote: Everyone needs a roof over their head. We treat housing as something *to be provided*.
+  title: Why hold homes this way
+  text: |-
+    A private landlord’s rent has to cover a mortgage, a profit and the hope of selling at a gain. A commons home carries none of these. That is what lets the rent be lower while the house is properly looked after.
+
+    Each house that comes into the commons is one more home that stays available to Stroud.
+  link_label: See why the rent can be lower
+  link: how-it-works.html#why
+layers:
+  title: Read as far as you need
+  intro: This site is built like a house with four floors. Each floor down goes further than the last. Stop when you have what you came for.
+routes:
+  title: Find the part that is for you
+  cards:
+  - title: Looking for a home
+    text: Who the homes are for, how rents are set and how each home is looked after.
+    link_label: For tenants
+    link: tenants.html
+    picture: key
+  - title: Wanting to help
+    text: Give, make a grant, offer a house or lend your skills.
+    link_label: Support us
+    link: support.html
+    picture: gift
+  - title: Writing about it
+    text: The facts, a description you can quote and who to call.
+    link_label: Press
+    link: press.html
+    picture: press
+  - title: Assessing it
+    text: For funders, lenders and their advisers. Start with how the money works.
+    link_label: The finance
+    link: finance.html
+    picture: assess
+status:
+  title: Where we are
+  intro: '{reviewed}'
+  rows:
+  - label: Homes in the commons
+    headline: Working towards the first
+    text: We are in our founding stage.
+    chip: In progress
+    state: design
+  - label: Lettings
+    headline: Not open yet
+    text: No homes are available to apply for.
+    chip: Closed
+    state: closed
+  - label: Gifts and grants
+    headline: Welcome now
+    text: Start-up support makes the first homes possible.
+    chip: Open
+    state: open
+  - label: Investment
+    headline: No offer open
+    text: The financing is still being designed and reviewed.
+    chip: Closed
+    state: closed

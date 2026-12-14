@@ -1,0 +1,48 @@
+title: Important information
+description: 'The status of this website and of Stroud Housing Commons: not an offer or invitation to invest, not advice, and how figures from the working model should be read.'
+hero:
+  kicker: Last reviewed {reviewed}
+  title: Important information
+  lede: What this website is, what it is not, and how to read the figures on it.
+sections:
+- anchor: not-an-offer
+  title: This website is not an offer
+  text: |-
+    This website explains what Stroud Housing Commons is, how it plans to work and how it is designed to be financed. It is published for general information.
+
+    Nothing on it is an offer, invitation or inducement to invest, to lend or to buy shares, and nothing on it should be relied on in deciding whether to do so. No investment in Stroud Housing Commons is open. We are not accepting money, applications or commitments to invest.
+- anchor: future-offer
+  title: If an offer is made
+  text: |-
+    Any future offer of community shares, loan notes or any other investment would be made only through a formal offer document, to the people it is addressed to, and in line with the law that applies to that kind of offer at the time, including the rules on financial promotions. Its terms may differ from anything described on this website.
+
+    The financing described here is a design under professional review. Its legal form, who could take it up and whether it can be offered at all are not settled.
+- anchor: status
+  title: Who we are and how we are regulated
+  text: |-
+    Stroud Housing Commons is the public name of {legal_name}, {legal_form}.
+
+    Registration of a society is not authorisation. The society is not authorised by the Financial Conduct Authority to carry on regulated activities, and the content of this website has not been approved by a person authorised under the Financial Services and Markets Act 2000.
+
+    Money put into a society of this kind would be at risk. Cover from the Financial Services Compensation Scheme and access to the Financial Ombudsman Service should not be assumed.
+- anchor: advice
+  title: Not advice
+  text: Nothing on this website is financial, investment, tax, pension or legal advice. Anyone considering a financial commitment of any kind should take independent advice from a suitably qualified person.
+- anchor: figures
+  title: Figures from the working model
+  text: |-
+    Figures described as coming from the working model are illustrations. They rest on the assumptions set out on [the working model](model.html) page, including inflation, rent levels, costs and the pace at which homes are bought. They are not forecasts or promises, and the model is revised as evidence and advice arrive.
+
+    Rent levels described as aims are aims. They are not commitments to any resident.
+- anchor: homes
+  title: Homes and tenancies
+  text: No homes are open for applications. Nothing on this website is an offer of a tenancy.
+- anchor: charity
+  title: Gifts and charity status
+  text: The society intends to register as a charity. Until that registration is in place it does not describe itself as a charity, and gifts to it do not qualify for Gift Aid.
+- anchor: privacy
+  title: Privacy
+  text: |-
+    This website sets no cookies and uses no analytics. Its typefaces are loaded from Google Fonts, which means your browser contacts Google’s servers when a page loads.
+
+    If you write to us, we use your details only to reply and for the purpose you wrote about.

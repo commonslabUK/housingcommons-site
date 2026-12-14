@@ -1,0 +1,21 @@
+{{#with hero}}
+<section class="band band--tint phero">
+  <div class="wrap">
+    <div>
+      {{> hero-text}}
+    </div>
+    {{spot:doc}}
+  </div>
+</section>
+{{/with}}
+
+<div class="band legal-page">
+  <div class="wrap">
+{{#each sections}}
+    <section id="{{anchor|attr}}">
+      <h2>{{title}}</h2>
+      {{text|paras}}
+    </section>
+{{/each}}
+  </div>
+</div>

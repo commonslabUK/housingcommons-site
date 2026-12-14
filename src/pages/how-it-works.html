@@ -1,0 +1,76 @@
+{{#with hero}}
+<section class="band band--soft phero">
+  <div class="wrap">
+    <div>
+      {{> hero-text}}
+    </div>
+    {{house:mini}}
+  </div>
+</section>
+{{/with}}
+
+{{#with steps}}
+<section class="band">
+  <div class="wrap">
+    {{> head}}
+    <ol class="walk">
+{{#each steps}}
+      <li><div class="walk-art">{{scene:@index}}</div><div class="walk-text"><h3>{{title}}</h3><p>{{text}}</p></div></li>
+{{/each}}
+    </ol>
+  </div>
+</section>
+{{/with}}
+
+{{#with why}}
+<section class="band band--tint" id="why">
+  <div class="wrap">
+    {{> head}}
+    <figure class="compare">
+{{#each sides}}
+      <div class="stack">
+        <h3>{{title}}</h3>
+        <p class="kicker">{{kicker}}</p>
+        <ul class="blocks">
+{{#each blocks}}
+          <li{{#if style}} class="{{style|attr}}"{{/if}}>{{text}}</li>
+{{/each}}
+        </ul>
+      </div>
+{{/each}}
+      <figcaption>{{caption}}</figcaption>
+    </figure>
+    <div class="cards" style="margin-top:2.5rem">
+{{#each cards}}
+      {{> card}}
+{{/each}}
+    </div>
+  </div>
+</section>
+{{/with}}
+
+{{#with roles}}
+<section class="band">
+  <div class="wrap">
+    {{> head}}
+    <div class="cards">
+{{#each cards}}
+      {{> card}}
+{{/each}}
+    </div>
+  </div>
+</section>
+{{/with}}
+
+{{#with open}}
+<section class="band band--tint">
+  <div class="wrap split">
+    {{> head}}
+    <ul class="plain todo">
+{{#each points}}
+      <li>{{.}}</li>
+{{/each}}
+    </ul>
+  </div>
+</section>
+{{/with}}

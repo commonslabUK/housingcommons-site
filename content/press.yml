@@ -1,0 +1,63 @@
+title: Press
+description: Facts, a quotable description and contact details for journalists writing about Stroud Housing Commons.
+hero:
+  kicker: Press
+  title: For journalists
+  lede: The facts, a description you can quote, and answers to the questions we are asked most.
+describe:
+  title: How to describe us
+  intro: Please call us Stroud Housing Commons. Our registered legal name is {legal_name}.
+  sentence_label: In a sentence
+  sentence: Stroud Housing Commons is a community land trust that plans to buy ordinary houses in Stroud, keep them in common ownership for good and let them below market rent to people who need a home.
+  sentence_button: Copy this sentence
+  paragraph_label: In a paragraph
+  paragraph: Stroud Housing Commons is a community land trust in Stroud, Gloucestershire. It plans to buy ordinary terraced and semi-detached houses one at a time, without mortgages, and to keep them permanently in community ownership. Homes will be let below the local market rent, on the basis of need, and looked after by a paid local steward. Because no mortgage is serviced and no profit is taken out, more of each rent can go on the home. The trust is in its founding stage and is working towards its first home.
+  paragraph_button: Copy this paragraph
+facts:
+  title: Key facts
+  intro: Figures are from our working model as at {reviewed}. They describe a plan, and they are not forecasts.
+  stats:
+  - figure: 85–90%
+    text: of the local market rate is the planned rent. It is never above 95%.
+  - figure: '302'
+    text: homes in 50 years is where the working plan reaches, starting at one to four a year.
+  - figure: '4'
+    text: visits a year to each home by a paid steward.
+  rows:
+  - label: Where
+    text: Stroud and the surrounding valleys, Gloucestershire.
+  - label: Stage
+    text: Founding. Working towards the first home. No homes are open for applications.
+  - label: Homes
+    text: Ordinary terraces and semis, bought one at a time and kept.
+  - label: Rents
+    text: Planned at 85 to 90% of the local market rate, never above 95%. The long-term aim is 50 to 60%.
+  - label: Upkeep
+    text: A paid steward for each home, with four visits a year, and a yearly budget for major repairs.
+  - label: Pace
+    text: One to four homes a year for the first thirteen years. The working plan reaches 302 homes in 50 years.
+  - label: Who lives there
+    text: People who need a home, chosen through a fair, weighted selection process. Households on Universal Credit are welcome.
+  - label: Money
+    text: Gifts and grants are welcome now. No investment offer is open.
+questions:
+  title: Questions we are asked
+  entries:
+  - question: Is this a housing association?
+    answer: 'It is a community land trust: a local, member-owned society set up to hold land and homes for the benefit of its community. It is much smaller than a housing association and grows one house at a time.'
+  - question: How can the rent be lower?
+    answer: There is no mortgage on the homes and nobody takes a profit. The homes are kept, so there is no expectation of selling at a gain to pay for. [How it works](how-it-works.html) sets out the steps.
+  - question: Where does the money come from?
+    answer: From gifts and grants, community shares and very long-term lending secured on the homes. The lending and share designs are still under legal review. [The finance](finance.html) gives the detail and its status.
+  - question: Is it a tontine?
+    answer: No. In a tontine, survivors inherit the shares of subscribers who die. In our design nothing passes from one lender to another. A lender would be paid an income for their own lifetime, and when it ends the value stays in the homes.
+  - question: Can people invest?
+    answer: No investment is open. If an offer is made in future it will be through a formal offer document. Please do not describe the commons as open for investment.
+  - question: Is it a charity?
+    answer: It intends to register as a charity. That registration is not yet in place.
+  - question: What happens to a house in the long run?
+    answer: It stays in common ownership and stays let. Once the finance on it has ended, its rent can support lower rents and more homes.
+contact:
+  title: Press contact
+  text: '{press_contact}'
+  note: We do not have photographs of homes to share yet.

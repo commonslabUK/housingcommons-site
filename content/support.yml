@@ -1,0 +1,65 @@
+title: Support us
+description: 'Ways to support Stroud Housing Commons: give, make a grant, offer a house, lend your skills or work with us.'
+hero:
+  kicker: Support us
+  title: Support the commons
+  lede: The first homes are the hardest. Four kinds of help make them possible, and each is welcome now.
+routes:
+  cards:
+  - title: Give, or make a grant
+    text: Start-up support before rents cover the running of the commons.
+    link_label: What it pays for
+    link: '#give'
+    icon: gift
+    colour: door
+  - title: Offer a house
+    text: Sell to us so your house stays a home for local people.
+    link_label: Offer a house
+    link: '#house'
+    icon: home
+  - title: Lend your skills
+    text: Help us get the organisation right.
+    link_label: Skills we need
+    link: '#skills'
+    icon: wrench
+    colour: mid
+  - title: Work with us
+    text: For councils, housing providers, employers and landowners.
+    link_label: Work with us
+    link: '#partner'
+    icon: link
+    colour: ground
+give:
+  title: Give, or make a grant
+  intro: The commons needs a modest amount of start-up support before rents cover its running costs. In our working model, gifts and grants would do two things.
+  stats:
+  - figure: About £37,000
+    label: Build a tenant-protection reserve.
+    text: Held from the start so that a serious problem in one tenancy does not put the others at risk.
+  - figure: About £65,000
+    label: Replace early borrowing.
+    text: In the first years, running costs are ahead of rents. The model shows that gap peaking at about this level before rents catch up. Money given here means less has to be borrowed.
+  small: These are working figures as at {reviewed} and will change as the first purchases are agreed. We intend to register as a charity. Until that is in place, gifts do not qualify for Gift Aid.
+  text: Grant-makers can ask for the budget behind these figures. [The finance](finance.html) and [the working model](model.html) set out how the whole plan fits together.
+house:
+  title: Offer a house
+  text: If you own a house in or near Stroud and would like it to stay a home for local people when you sell, talk to us. We are interested in ordinary terraces and semis, including houses that are already let.
+skills:
+  title: Lend your skills
+  intro: We would value time from people who know one of these well.
+  points:
+  - surveying, building and the trades
+  - housing management and tenancy law
+  - conveyancing, charity law and financial regulation
+  - bookkeeping, audit and treasury
+  - running a member-owned organisation
+  after: Looking after the homes themselves is paid work, done by the steward. Volunteers help us get the organisation right.
+partner:
+  title: Work with us
+  text: We would like to hear from councils, housing providers, employers, community organisations and landowners in the Stroud area who see a use for homes held this way.
+invest:
+  title: What about investing?
+  notice: No investment is open, and we cannot accept money or commitments to invest. [The finance](finance.html) explains how the commons is designed to be financed and what has to be settled first.
+contact:
+  title: Get in touch
+  text: Write to {email} and say which kind of help you have in mind.

@@ -1,0 +1,109 @@
+title: How it works
+description: One house followed through six steps, from purchase to a permanent home in common ownership, and the reasons its rent can be lower.
+hero:
+  kicker: Layer 2 of 4 · 10 minutes
+  title: How it works
+  lede: Six steps take a house out of the market and keep it as a home. This page follows one house through them.
+steps:
+  title: One house, step by step
+  steps:
+  - title: A house comes into the commons
+    text: We look for ordinary terraces and semis in and around Stroud, the kind of house that suits a household on a modest income. The commons buys it outright, with money raised before the purchase. Some owners may prefer to sell to us so that their house stays a home for local people.
+  - title: It is made ready
+    text: 'The house is surveyed and brought up to standard: safe gas and electrics, working alarms, a sound roof and windows. Known repairs are costed before we buy.'
+  - title: Someone who needs it moves in
+    text: Homes are let on need, through a fair, weighted selection process. They are open to households a letting agent would often turn away, including people who receive Universal Credit. Giving or lending money to the commons does not buy anyone a place.
+  - title: The rent is set below the market
+    text: We compare each house with similar homes let nearby. The rent starts no higher than 95% of that market rate, and our working plan is 85 to 90%. The aim is 80%, and in time 50 to 60%. Those lower figures depend on the commons growing. They are aims, and we do not promise them.
+  - title: The home is looked after
+    text: A paid local steward is responsible for each home. That means four visits a year, the yearly gas check and the periodic electrical test, small repairs, and being the person a resident can call. A separate budget covers the big items that wear out, such as roofs, boilers and kitchens.
+  - title: The house stays
+    text: The people whose money bought the house are paid from its rent over many years. When those payments end, the house is still there and still let. From then on its rent can go towards lower rents and more homes.
+why:
+  title: Why the rent can be lower
+  intro: Compare what each rent has to pay for.
+  sides:
+  - title: A typical private let
+    kicker: The rent has to cover
+    blocks:
+    - text: A mortgage
+      style: cost
+    - text: The owner’s profit
+      style: cost
+    - text: The hope of selling at a gain
+      style: cost
+    - text: Repairs and running costs
+  - title: A commons home
+    kicker: The rent has to cover
+    blocks:
+    - text: None of those three, so the rent can be lower
+      style: gap
+    - text: Fair, limited payments to those who financed the home
+      style: keep
+    - text: Running the commons
+    - text: Repairs, safety checks and a paid steward
+  caption: A diagram of the idea. The blocks are not drawn to scale.
+  cards:
+  - title: No mortgage
+    text: Homes are bought outright, so rent is not spent on bank interest.
+    icon: bank
+    colour: door
+  - title: No profit taken out
+    text: Nobody owns a stake that grows with house prices. Rent pays for the home, its upkeep, the running of the commons and fair, limited payments to those who financed it.
+    icon: pound
+    colour: door
+  - title: Costs shared as it grows
+    text: One organisation runs many homes, so each home carries a smaller share of the overheads.
+    figure: In the working model, running costs take 88% of rent at 11 homes and 32% at 302.
+    icon: users
+    colour: mid
+  - title: Homes outlast their finance
+    text: The finance on each home comes to an end. The home does not, and it keeps earning rent for the commons.
+    icon: hourglass
+    colour: mid
+roles:
+  title: Who does what
+  intro: Four groups, each with a clear part to play.
+  cards:
+  - title: The commons
+    text: Owns the homes, chooses residents, sets rents and raises the money. It is a member-owned society and answers to its members.
+    icon: home
+    colour: anchor
+    rows:
+    - label: Receives
+      text: Rent, gifts and long-term finance.
+    - label: Pays
+      text: The steward, and the people who financed the homes.
+  - title: The steward
+    text: Looks after homes and residents day to day. Stewardship is a paid job. The plan does not rely on volunteers to keep homes in repair.
+    icon: wrench
+    colour: ground
+    rows:
+    - label: Gives
+      text: Visits, safety checks and repairs.
+    - label: Gets
+      text: A fee from the rent.
+  - title: Residents
+    text: Have a home at a fair rent, from a landlord whose purpose is to house them.
+    icon: key
+    rows:
+    - label: Pay
+      text: Rent below the market.
+    - label: Get
+      text: A well-kept home and someone to call.
+  - title: People who finance the homes
+    text: Give, or lend for the long term. Their claim is limited. They do not own the houses.
+    icon: gift
+    colour: soft
+    rows:
+    - label: Give
+      text: Gifts, or long-term finance.
+    - label: Get
+      text: Lenders are paid from rent in a set order.
+open:
+  title: What is still being worked out
+  intro: We are at the start. Three things are not settled yet, and we would rather say so.
+  points:
+  - The legal detail of how the homes are financed is under professional review. [The finance](finance.html) explains the design and its status.
+  - We intend to register as a charity. That registration is not yet in place.
+  - The process for applying for a home will be published before the first home is let.

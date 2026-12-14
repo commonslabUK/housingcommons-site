@@ -1,0 +1,139 @@
+title: The finance
+description: 'How Stroud Housing Commons is financed: where the money comes from, where the rent goes, what protects the homes and what could go wrong. Information only, not an offer.'
+hero:
+  kicker: Layer 3 of 4 · In depth
+  title: How the money works
+  lede: 'A house costs a great deal at the start and pays its way slowly. The commons matches that with patient money: gifts, community shares and very long-term lending secured on the homes.'
+  notice: '**This page is information, published so that the design can be examined.** It is not an offer or invitation to invest, and no investment is open. We are not accepting money or commitments to invest. See [important information](legal.html).'
+sources:
+  title: Where the money comes from
+  intro: Each source does a different job. Only the first is open today.
+  house:
+  - name: Lifetime lending
+    text: Would pay most of the price of each home.
+    chip: In design, under legal review
+    state: design
+  - name: Community shares
+    text: Would pay part of the price.
+    chip: No offer open
+    state: closed
+  - name: Rent credit shares
+    text: Would pay a smaller part.
+    chip: Early design
+    state: design
+  base:
+    name: Gifts and grants
+    text: 'The footing: start-up costs and reserves.'
+    chip: Welcome now
+    state: open
+  read_title: How to read the picture
+  read:
+  - label: The house.
+    text: Three kinds of long-term money would together pay for each home.
+  - label: The footing.
+    text: Gifts and grants get the commons started, before rents cover its running.
+  - label: A backstop, not shown.
+    text: A modest bank or social loan could cover gaps in timing. The plan keeps it small, and no facility is agreed.
+  caption: How the price of a home would be made up. The picture is not drawn to scale, and the split between the sources is not settled.
+detail:
+  title: Each source in detail
+  col_source: Source
+  col_what: What it is
+  col_pays: What it pays for
+  col_status: Status
+  rows:
+  - source: Gifts and grants
+    what: Money given with nothing owed in return.
+    pays: Start-up costs and reserves, before rents cover the running of the commons.
+    chip: Welcome now
+    state: open
+  - source: Community shares
+    what: Shares in the society, bought by local people and supporters. They cannot be sold on and do not rise in value. Interest would be modest, limited by the society’s rules, and paid only when the society can afford it.
+    pays: Part of the price of each home.
+    chip: No offer open
+    state: closed
+  - source: Lifetime lending, secured on the homes
+    what: A person would lend once and be paid a yearly income for the rest of their life, rising with inflation. The loan would be secured by a charge over the homes for the amount lent. When the lender dies the payments stop, nothing passes to other lenders, and the value stays in the commons.
+    pays: Most of the price of each home.
+    chip: In design, under legal review
+    state: design
+  - source: Rent credit shares
+    what: A share that the commons would buy back over time from a set part of the rent.
+    pays: A smaller part of each purchase.
+    chip: Early design
+    state: design
+  - source: A bank or social lender
+    what: A modest loan that ranks ahead of everyone else.
+    pays: A backstop for gaps in timing. The plan keeps it small.
+    chip: No facility agreed
+    state: closed
+history:
+  title: An old idea, reworked
+  intro: Paying people an income for life in return for money that builds something shared is an old way to finance a town.
+  timeline:
+  - when: '1769'
+    text: Georgian Bath builds its [Upper Assembly Rooms](https://en.wikipedia.org/wiki/Bath_Assembly_Rooms) with a scheme of this kind, called a tontine.
+  - when: '1805'
+    text: Bath’s [Theatre Royal](https://en.wikipedia.org/wiki/Theatre_Royal,_Bath) is financed the same way.
+  - when: Today
+    text: Our design keeps the income for life and leaves out the part that made tontines notorious.
+  text: In a tontine, the shares of subscribers who died passed to the survivors. That feature made tontines notorious, and it is the part we leave out. In our design a lender’s income would depend only on their own age when they lend. Nobody gains when another lender dies. That value stays in the homes, and the homes stay in common ownership.
+rent:
+  title: Where the rent goes
+  intro: Rent is spent in a set order. Each call on it is met before the next.
+  steps:
+  - title: The home
+    text: Repairs, safety checks, insurance, and the steward who looks after the house and its residents.
+  - title: Payments due to lenders
+    text: These are scheduled payments. They do not depend on there being a surplus.
+  - title: Share interest and the running of the commons
+    text: Interest on community shares, and the small central team that buys homes, keeps the accounts and answers to members.
+  - title: Anything left
+    text: Reserves come first. How any further surplus is divided between lower rents and the people who financed the homes has still to be settled, within charity law.
+safeguards:
+  title: What protects the homes and the people who finance them
+  cards:
+  - title: Homes owned outright
+    text: The plan puts no mortgage on a home, so no mortgage lender can call in a loan on it.
+    icon: home
+  - title: A charge for the amount lent
+    text: Lifetime lenders would hold a charge over the homes for the pounds they lent. Only a bank loan would rank ahead of them.
+    icon: lock
+  - title: Scheduled payments and a reserve
+    text: Payments to lenders fall due each year. A cash reserve is held and sized so that they can be made.
+    icon: shield
+  - title: Growth at a pace the commons can carry
+    text: A new home is bought only when the cash, the security for lenders and the money for its repairs are all in place.
+    icon: stairs
+risks:
+  title: What could go wrong
+  intro: Anyone weighing up a design like this should understand these points first.
+  points:
+  - label: Capital would be at risk.
+    text: Money put into the commons could be lost, and could not be taken out on demand.
+  - label: No compensation scheme should be assumed.
+    text: Cover from the Financial Services Compensation Scheme has not been established.
+  - label: The early decades depend on growth.
+    text: The plan relies on new homes and new money coming in. If that stopped, the commons would stop buying and would need to borrow against its homes to keep its commitments.
+  - label: House prices matter.
+    text: In the model, a sustained fall of 20% leaves lenders’ capital less than fully covered by the homes for some years.
+  - label: Security is a last resort.
+    text: Enforcing a charge means selling homes that people live in. It would be slow, and nobody wants it.
+  - label: Rents and costs can drift apart.
+    text: If rents grow more slowly than costs for many years, less is left for everything else.
+  - label: The design may change.
+    text: Legal and regulatory review could alter the lifetime lending, limit who can hold it, or rule it out.
+status:
+  title: What has to be settled before any offer
+  intro: We will not open an offer of any kind until each of these is settled in writing.
+  points:
+  - Whether lifetime lending is ordinary borrowing by the society or a regulated activity, and what follows from the answer.
+  - The society’s updated rules, and its registration as a charity.
+  - Written tax and pension advice.
+  after: If an offer is made, it will be through a formal offer document, and its terms may differ from the design described here.
+funders:
+  title: For funders and their advisers
+  text: |-
+    If you are assessing the commons for a foundation, a social lender or as a professional adviser, the next layer sets out the working model: its assumptions, the buying plan, the stress tests and the questions still open.
+
+    The full technical pack, with year-by-year projections, is shared on request with institutions and professional advisers. Write to {email}.

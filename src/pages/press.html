@@ -1,0 +1,67 @@
+{{#with hero}}
+<section class="band band--tint phero">
+  <div class="wrap">
+    <div>
+      {{> hero-text}}
+    </div>
+    {{spot:press}}
+  </div>
+</section>
+{{/with}}
+
+{{#with describe}}
+<section class="band" id="describe">
+  <div class="wrap split">
+    {{> head}}
+    <div>
+      <div class="quote"><p class="kicker">{{sentence_label}}</p><p id="press-sentence">{{sentence}}</p><button class="copy" type="button" data-copy="press-sentence">{{sentence_button}}</button></div>
+      <div class="quote"><p class="kicker">{{paragraph_label}}</p><p id="press-paragraph">{{paragraph}}</p><button class="copy" type="button" data-copy="press-paragraph">{{paragraph_button}}</button></div>
+    </div>
+  </div>
+</section>
+{{/with}}
+
+{{#with facts}}
+<section class="band band--tint" id="facts">
+  <div class="wrap">
+    {{> head}}
+    <dl class="stats" style="margin-bottom:2.25rem">
+{{#each stats}}
+      {{> stat}}
+{{/each}}
+    </dl>
+    <div class="table-scroll"><table style="min-width:520px">
+      <tbody>
+{{#each rows}}
+        <tr><th>{{label}}</th><td>{{text}}</td></tr>
+{{/each}}
+      </tbody>
+    </table></div>
+  </div>
+</section>
+{{/with}}
+
+{{#with questions}}
+<section class="band" id="questions">
+  <div class="wrap split">
+    {{> head}}
+    <div class="qa">
+{{#each entries}}
+      <div><h3>{{question}}</h3><p>{{answer}}</p></div>
+{{/each}}
+    </div>
+  </div>
+</section>
+{{/with}}
+
+{{#with contact}}
+<section class="band band--anchor" id="contact">
+  <div class="wrap split">
+    {{> head}}
+    <div class="prose">
+      {{text|paras}}
+      <p class="small">{{note}}</p>
+    </div>
+  </div>
+</section>
+{{/with}}

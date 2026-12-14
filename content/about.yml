@@ -1,0 +1,60 @@
+title: About
+description: Who is behind Stroud Housing Commons, what it stands for, how it is constituted and how to get in touch.
+hero:
+  kicker: About
+  title: About the commons
+  lede: A community land trust for Stroud, set up to take homes out of the market one at a time and keep them for the people who live here.
+purpose:
+  quote: A stock of ordinary houses, owned in common and *never traded*.
+  title: What we are for
+  text: |-
+    Stroud has many people who work here, grew up here or care for someone here and cannot find a decent home at a rent they can manage. We think part of the answer is a stock of ordinary houses that are owned in common and never traded.
+
+    A commons, in the old sense, is something a community holds and looks after together for the use of its members. We are applying that to housing.
+principles:
+  title: What we hold ourselves to
+  cards:
+  - title: Everyone is weighed together
+    text: Residents, the people who finance the homes and the people who look after them all have to be treated fairly. No one group is allowed to carry the others.
+    icon: scales
+  - title: Stewardship is paid work
+    text: Keeping homes in good repair is a job. We budget for it and do not lean on volunteers to do it.
+    icon: wrench
+    colour: ground
+  - title: No quiet fixes
+    text: We do not adjust rents, repair standards or staffing behind the scenes to make a plan look viable.
+    icon: eye
+    colour: mid
+  - title: Money buys no place
+    text: Giving or lending to the commons does not move anyone, or their family, up the list for a home.
+    icon: key
+    colour: door
+  - title: Honest numbers
+    text: What we do not know is shown as unknown. We publish where the plan is weakest as well as where it is strong.
+    icon: chart
+    colour: soft
+constitution:
+  title: How we are constituted
+  facts:
+  - label: Legal name
+    text: '{legal_name}. Stroud Housing Commons is the name we use in public.'
+  - label: Legal form
+    text: '{legal_form}'
+  - label: Rules
+    text: The society’s rules are being updated from the standard rules for community land trusts.
+  - label: Charity status
+    text: We intend to register as a charity. That registration is not yet in place.
+  - label: Stewardship
+    text: Day-to-day care of homes and residents is planned to sit with a separate stewardship organisation, paid a fee by the commons.
+people:
+  title: People
+  members: []
+contact:
+  title: Contact
+  facts:
+  - label: General
+    text: '{email}'
+  - label: Press
+    text: See the [press page](press.html#contact).
+  - label: Technical pack
+    text: Institutions and professional advisers assessing the commons can ask for the working model’s projections and assumptions. Write to the general address and tell us who you act for.

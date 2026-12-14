@@ -1,0 +1,215 @@
+title: The working model
+description: 'The nuts and bolts of the Stroud Housing Commons model: how it is built, its working assumptions, the buying plan, stress tests, legal position and open questions. Information only, not an offer.'
+hero:
+  kicker: Layer 4 of 4 · Nuts and bolts
+  title: The working model
+  lede: What the model is, what it assumes, what it shows and where it is weakest.
+  notice: '**Figures on this page are illustrations from a working model as it stood in {reviewed}.** They are not forecasts, and the model changes as evidence and advice arrive. Nothing here is an offer or invitation to invest, and no investment is open. See [important information](legal.html).'
+question:
+  title: The question the model answers
+  intro: An honest answer may be that a given combination does not work. The model is built to show that when it happens.
+  quote: Which buying pace, service cost and capital terms can support affordable rents, well-kept homes, fairly treated capital providers and paid stewardship? And how much start-up support does that take?
+method:
+  title: How it is built
+  engine:
+    title: One engine
+    text: A single year-by-year projection over 50 years covers every home, cost and payment. Every report reads from it.
+    views:
+    - title: The commons
+      text: Owns the homes.
+    - title: The steward
+      text: Looks after them.
+    - title: The financers
+      text: Give and lend.
+    combined_title: The combined view
+    combined_text: Payments between the three cancel out.
+    caption: Three views that must reconcile. Each is reported separately, then together.
+  cards:
+  - title: Missing means missing
+    text: An input without evidence is shown as missing. A zero is either an explicit assumption or something observed.
+    icon: question
+  - title: No quiet fixes
+    text: Rent, repair standards, staffing and capital terms are never adjusted behind the scenes to make the numbers work.
+    icon: eye
+  - title: Money kept in its lanes
+    text: Money raised to buy homes cannot hide a loss on running them. Work that cannot be funded is shown as unfunded.
+    icon: lanes
+assumptions:
+  title: Working assumptions
+  col_topic: Topic
+  col_assumption: Working assumption
+  col_basis: Basis
+  rows:
+  - topic: Homes
+    assumption: 'Terraced and semi-detached houses in and around Stroud, in three price bands: about 40% lower, 40% middle and 20% higher.'
+    basis: Land Registry sales matched to energy-certificate records.
+  - topic: Cost of a home
+    assumption: £275,000 to £300,000, including buying costs and first works.
+    basis: Planning bands. Each purchase needs its own survey and valuation.
+  - topic: Rent at letting
+    assumption: 85 to 90% of comparable local market rent, and never above 95%.
+    basis: Policy. Local asking-rent evidence is provisional, and street-level comparables are needed for each purchase.
+  - topic: Rent increases
+    assumption: CPIH inflation plus 0.5 percentage points a year.
+    basis: Working assumption. Each year’s rent is a board decision.
+  - topic: Inflation and growth
+    assumption: CPIH 3% a year. Running costs 2.5%, pay 2%, building-works costs 3.5%. House values tested at 3% and 4%.
+    basis: Working inputs.
+  - topic: Empty homes and arrears
+    assumption: 14 days empty between tenancies, a change of tenant every 4 years, and 0.5% of rent not collected.
+    basis: Working allowances. First preparation of a newly bought house is counted separately.
+  - topic: Stewardship
+    assumption: 34 to 40 hours a home each year, plus about £1,500 a home for safety checks, materials and trades.
+    basis: Task-by-task budget. The lower figure assumes savings between 20 and 100 homes.
+  - topic: Major repairs
+    assumption: £1,790 a home each year in October 2026 prices.
+    basis: A schedule of each component’s replacement cost and lifespan.
+  - topic: Central team
+    assumption: One coordinator at the start, with a central budget of about £46,500 a year. A second role is phased in between 45 and 90 homes.
+    basis: Itemised budget, not quotes.
+  - topic: Tenant-protection reserve
+    assumption: £36,850 from the start.
+    basis: Sized to absorb two severe tenancy failures.
+plan:
+  title: 302 homes in 50 years, bought one at a time and kept
+  intro: The plan buys one to four homes a year for the first thirteen years, then up to eight a year once the commons has shown it can buy, let and look after them. Two faster paces have been tested. They would need more capital and a larger buying team.
+  chart_title: Homes owned, at three buying paces
+  legend:
+  - 'The plan: up to 8 a year'
+  - 'Tested: up to 16 a year'
+  - 'Tested: up to 40 a year'
+  chart_description: Line chart of homes owned over 50 years at three buying paces. The plan reaches 302 homes, the faster tested paces 570 and 1,337.
+  table_title: Homes owned by year
+  years:
+  - '5'
+  - '10'
+  - '13'
+  - '20'
+  - '30'
+  - '50'
+  rows:
+  - label: The plan
+    homes:
+    - '11'
+    - '24'
+    - '33'
+    - '63'
+    - '142'
+    - '302'
+  - label: Up to 16 a year
+    homes:
+    - '11'
+    - '24'
+    - '33'
+    - '93'
+    - '250'
+    - '570'
+  - label: Up to 40 a year
+    homes:
+    - '11'
+    - '24'
+    - '33'
+    - '147'
+    - '537'
+    - 1,337
+  caption: Working model, continuing-purchase case, as read in November 2026. Hover or tap the chart for any year.
+  note: '**What this means.** A purchase goes ahead only when the cash, the security for lenders and the money for repairs are all in place. The pace is a result of those conditions as much as a target.'
+scale:
+  title: Running costs fall as the commons grows
+  intro: The central team is shared across more homes, and stewardship becomes more efficient between 20 and 100 homes.
+  bars:
+  - label: At 11 homes
+    percent: 88
+  - label: At 302 homes
+    percent: 32
+  caption: Running costs as a share of rent. Working model.
+capital:
+  title: Capital structure
+  intro: Who would be paid first if things went wrong, and the terms behind that order.
+  ranking:
+  - position: First
+    text: Any bank or social lender. Kept small.
+  - position: Second
+    text: Lifetime lenders’ charges, against the value left after that loan.
+  - position: Last
+    text: Community shares. These are risk capital.
+  facts:
+  - label: What funds a purchase
+    text: Most of each purchase would come from lifetime lending. A smaller part would come from community shares or rent credit shares. The model tests that smaller part between nothing and 40%.
+  - label: Ranking
+    text: Any bank or social lender ranks first and is kept small. Lifetime lenders’ charges rank second, against the value left after that loan. Community shares are risk capital and rank last.
+  - label: The charge
+    text: It would cover the whole amount lent, at its original value in pounds, for the lender’s lifetime, and fall away on death. If a lender died before payments had started, the amount lent would be refunded.
+  - label: Payments to lenders
+    text: Set when the loan is made, according to the lender’s age, and then linked to CPIH. The design includes a minimum level of payment below which lenders could enforce their charge.
+  - label: Share interest
+    text: Discretionary, limited by the society’s rules, and paid after lenders. The model allows no interest on a home’s shares for its first two years.
+  - label: Reserve
+    text: A cash reserve is held, sized so that scheduled payments are made and a shared minimum balance is kept.
+  - label: Money raised before buying
+    text: Capital for a purchase is raised first and kept apart from running costs until the purchase completes.
+  - label: Rates and terms
+    text: Payment rates, share interest and the terms of any offer are not published here. They are in the technical pack, and would be set out in an offer document.
+stress:
+  title: Stress tests
+  intro: These results are from the runs of November 2026 and will be repeated as the model changes. Passing a test shows that the arithmetic holds under that test. It does not prove the plan is safe.
+  stats:
+  - figure: 84%
+    text: of lenders’ original capital is covered by the homes at the lowest point, after a 20% fall in house values.
+  - figure: £1.8m
+    text: of new equity would be needed if the commons closed to new money after year 10 and house values also fell 20%.
+  - figure: £9,000
+    text: is about the size of urgent, uninsured repair that rent alone cannot meet under the current rules.
+  facts:
+  - label: What was tested
+    text: A pause in new funding, a rent freeze, a squeeze on costs and a recession, each started in every year of the plan. A fall in house values. Lenders living longer than official tables suggest. Thirty-five further runs that changed one assumption at a time, or a few together.
+  - label: What the plan carries
+    text: Funding pauses, rent freezes, cost squeezes and recessions at any starting year. It does so by drawing on its reserve and, in the harder cases, by borrowing against its homes.
+  - label: What moves the results most
+    text: Lenders being older on average than planned. Rent growing half a point below inflation instead of half a point above. Payments to lenders starting two years earlier. Lower general inflation. Running-cost lines matter much less.
+  - label: House values
+    text: A 20% fall leaves lenders’ original capital 84% covered by the homes at the lowest point.
+  - label: Closing to new money
+    text: If the commons closed to new funding after year 10 it would carry a loan against its homes for decades. Closure at that point together with a 20% fall in house values would need about £1.8m of new equity.
+  - label: A large uninsured repair
+    text: Under the current rules an urgent, uninsured repair above about £9,000 cannot be met from rent alone. Whether reserves may be used for this is an open policy question.
+  - label: Not yet run
+    text: A full run-off to the last surviving lender after closure. The model covers 50 years of a growing commons.
+legal:
+  title: Legal and regulatory position
+  facts:
+  - label: The society
+    text: '{name} is the public name of {legal_name}, {legal_form}. Its rules are being updated, and it intends to register as a charity.'
+  - label: Stewardship
+    text: Planned as a separate organisation, paid a fee by the commons. The working plan has it form as a co-operative at about 20 homes.
+  - label: Lifetime lending
+    text: Intended to be a secured loan note issued by the society. Whether a note that pays an income for life is ordinary borrowing or regulated annuity business has not been settled. We are taking specialist advice and expect to ask the Financial Conduct Authority for guidance. If it is regulated business it would need an authorised provider, and the design would change.
+  - label: Promotion
+    text: Until that is settled we are not promoting lifetime lending, and this site does not invite anyone to take it up.
+  - label: Community shares
+    text: Any offer would be made through an offer document that follows good practice for community share offers.
+  - label: Tax and pensions
+    text: The model assumes no tax relief for anyone who invests. Written tax and pension advice is awaited.
+  - label: Compensation
+    text: No compensation-scheme cover has been established.
+open:
+  title: What is still open
+  intro: The questions the model cannot yet answer.
+  points:
+  - label: Opening cash and funding commitments.
+    text: None is assumed. The model shows them as missing.
+  - label: Demand.
+    text: How much lenders and shareholders would in fact put in has not been tested.
+  - label: Rent evidence.
+    text: Each purchase needs comparables from its own street.
+  - label: The cost of buying and of making offers.
+    text: Legal fees, valuations and offer documents are not yet quoted.
+  - label: The steward’s fee.
+    text: The cost-plus basis and its limits are not settled.
+  - label: Reserves.
+    text: How they should grow with the number of homes, and what they may be used for.
+  - label: Surplus.
+    text: How any surplus is shared, within charity law.
+pack:
+  title: The technical pack
+  text: 'Institutions and professional advisers assessing the commons can ask for the technical pack: the year-by-year projections, the full assumptions with their sources, and the stress-test records. Write to {email} and tell us who you act for.'

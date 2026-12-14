@@ -1,0 +1,185 @@
+{{#with hero}}
+<section class="band band--anchor phero">
+  <div class="wrap">
+    <div>
+      {{> hero-text}}
+{{#if notice}}
+      <div class="notice" role="note">{{icon:doc}}
+        <p>{{notice}}</p>
+      </div>
+{{/if}}
+    </div>
+    {{house:mini}}
+  </div>
+</section>
+{{/with}}
+
+{{#with question}}
+<section class="band" id="question">
+  <div class="wrap split">
+    {{> head}}
+    <blockquote class="pull">{{quote}}</blockquote>
+  </div>
+</section>
+{{/with}}
+
+{{#with method}}
+<section class="band band--tint" id="method">
+  <div class="wrap">
+    {{> head}}
+    <div class="split">
+      <figure>
+        <div class="engine">
+{{#with engine}}
+          <div class="box"><b>{{title}}</b><span>{{text}}</span></div>
+          <div class="join">{{icon:down}}</div>
+          <div class="views">
+{{#each views}}
+            <div class="box"><b>{{title}}</b><span>{{text}}</span></div>
+{{/each}}
+          </div>
+          <div class="join">{{icon:down}}</div>
+          <div class="box box--sum"><b>{{combined_title}}</b><span>{{combined_text}}</span></div>
+        </div>
+        <figcaption>{{caption}}</figcaption>
+{{/with}}
+      </figure>
+      <div class="cards" style="grid-template-columns:1fr">
+{{#each cards}}
+        {{> card}}
+{{/each}}
+      </div>
+    </div>
+  </div>
+</section>
+{{/with}}
+
+{{#with assumptions}}
+<section class="band" id="assumptions">
+  <div class="wrap">
+    {{> head}}
+    <div class="table-scroll"><table class="stack">
+      <thead><tr><th>{{col_topic}}</th><th>{{col_assumption}}</th><th>{{col_basis}}</th></tr></thead>
+      <tbody>
+{{#each rows}}
+        <tr><th>{{topic}}</th><td data-label="{{@root.assumptions.col_assumption|attr}}">{{assumption}}</td><td data-label="{{@root.assumptions.col_basis|attr}}">{{basis}}</td></tr>
+{{/each}}
+      </tbody>
+    </table></div>
+  </div>
+</section>
+{{/with}}
+
+{{#with plan}}
+<section class="band band--tint" id="plan">
+  <div class="wrap">
+    {{> head}}
+    <div class="figure">
+      <h3>{{chart_title}}</h3>
+      <ul class="legend">
+{{#each legend}}
+        <li><i style="background:var(--s{{@index}})"></i>{{.}}</li>
+{{/each}}
+      </ul>
+      <div class="chart" id="pace-chart" data-label="{{chart_description|attr}}"></div>
+      <div class="table-scroll"><table style="min-width:520px">
+        <thead><tr><th>{{table_title}}</th>{{#each years}}<th class="num">{{.}}</th>{{/each}}</tr></thead>
+        <tbody>
+{{#each rows}}
+          <tr><th>{{label}}</th>{{#each homes}}<td class="num">{{.}}</td>{{/each}}</tr>
+{{/each}}
+        </tbody>
+      </table></div>
+      <p class="caption">{{caption}}</p>
+    </div>
+    <p class="note">{{note}}</p>
+  </div>
+</section>
+{{/with}}
+
+{{#with scale}}
+<section class="band" id="scale">
+  <div class="wrap split">
+    {{> head}}
+    <figure>
+      <div class="bars">
+{{#each bars}}
+        <div class="bar-row"><span class="lab">{{label}}</span><div class="bar-track"><div class="bar-fill" style="width:{{percent|attr}}%">{{percent}}%</div></div></div>
+{{/each}}
+      </div>
+      <figcaption>{{caption}}</figcaption>
+    </figure>
+  </div>
+</section>
+{{/with}}
+
+{{#with capital}}
+<section class="band band--tint" id="capital">
+  <div class="wrap">
+    {{> head}}
+    <ol class="rank">
+{{#each ranking}}
+      <li><b class="pos">{{position}}</b><span>{{text}}</span></li>
+{{/each}}
+    </ol>
+    <dl class="facts">
+{{#each facts}}
+      {{> fact}}
+{{/each}}
+    </dl>
+  </div>
+</section>
+{{/with}}
+
+{{#with stress}}
+<section class="band" id="stress">
+  <div class="wrap">
+    {{> head}}
+    <dl class="stats" style="margin-bottom:2.25rem">
+{{#each stats}}
+      {{> stat}}
+{{/each}}
+    </dl>
+    <dl class="facts">
+{{#each facts}}
+      {{> fact}}
+{{/each}}
+    </dl>
+  </div>
+</section>
+{{/with}}
+
+{{#with legal}}
+<section class="band band--tint" id="legal">
+  <div class="wrap">
+    {{> head}}
+    <dl class="facts">
+{{#each facts}}
+      {{> fact}}
+{{/each}}
+    </dl>
+  </div>
+</section>
+{{/with}}
+
+{{#with open}}
+<section class="band" id="open">
+  <div class="wrap split">
+    {{> head}}
+    <ul class="plain todo">
+{{#each points}}
+      {{> point}}
+{{/each}}
+    </ul>
+  </div>
+</section>
+{{/with}}
+
+{{#with pack}}
+<section class="band band--anchor" id="pack">
+  <div class="wrap split">
+    {{> head}}
+    <p>{{text}}</p>
+  </div>
+</section>
+{{/with}}

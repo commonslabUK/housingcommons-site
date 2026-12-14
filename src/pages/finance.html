@@ -1,0 +1,145 @@
+{{#with hero}}
+<section class="band band--mid phero">
+  <div class="wrap">
+    <div>
+      {{> hero-text}}
+{{#if notice}}
+      <div class="notice" role="note">{{icon:doc}}
+        <p>{{notice}}</p>
+      </div>
+{{/if}}
+    </div>
+    {{house:mini}}
+  </div>
+</section>
+{{/with}}
+
+{{#with sources}}
+<section class="band" id="sources">
+  <div class="wrap">
+    {{> head}}
+    <figure class="fund">
+      <div class="fund-house">
+        {{art:roof}}
+        <ol>
+{{#each house}}
+          <li class="f{{@index}}"><b>{{name}}</b><span class="say">{{text}}</span>{{> chip}}</li>
+{{/each}}
+        </ol>
+{{#with base}}
+        <div class="fund-base"><b>{{name}}</b><span class="say">{{text}}</span>{{> chip}}</div>
+{{/with}}
+      </div>
+      <div class="fund-side">
+        <h3>{{read_title}}</h3>
+        <ul class="plain">
+{{#each read}}
+          {{> point}}
+{{/each}}
+        </ul>
+      </div>
+      <figcaption>{{caption}}</figcaption>
+    </figure>
+  </div>
+</section>
+{{/with}}
+
+{{#with detail}}
+<section class="band band--tint" id="detail">
+  <div class="wrap">
+    {{> head}}
+    <div class="table-scroll"><table class="stack">
+      <thead><tr><th>{{col_source}}</th><th>{{col_what}}</th><th>{{col_pays}}</th><th>{{col_status}}</th></tr></thead>
+      <tbody>
+{{#each rows}}
+        <tr><th>{{source}}</th><td data-label="{{@root.detail.col_what|attr}}">{{what}}</td><td data-label="{{@root.detail.col_pays|attr}}">{{pays}}</td><td data-label="{{@root.detail.col_status|attr}}">{{> chip}}</td></tr>
+{{/each}}
+      </tbody>
+    </table></div>
+  </div>
+</section>
+{{/with}}
+
+{{#with history}}
+<section class="band" id="history">
+  <div class="wrap">
+    {{> head}}
+    <ol class="timeline">
+{{#each timeline}}
+      <li><span class="yr">{{when}}</span><p>{{text}}</p></li>
+{{/each}}
+    </ol>
+    <div class="prose" style="margin-top:2rem">
+      {{text|paras}}
+    </div>
+  </div>
+</section>
+{{/with}}
+
+{{#with rent}}
+<section class="band band--tint" id="rent">
+  <div class="wrap">
+    {{> head}}
+    <ol class="cascade">
+{{#each steps}}
+      <li style="--i:{{@index0}}"><h3>{{title}}</h3><p>{{text}}</p></li>
+{{/each}}
+    </ol>
+  </div>
+</section>
+{{/with}}
+
+{{#with safeguards}}
+<section class="band" id="safeguards">
+  <div class="wrap">
+    {{> head}}
+    <div class="cards">
+{{#each cards}}
+      {{> card}}
+{{/each}}
+    </div>
+  </div>
+</section>
+{{/with}}
+
+{{#with risks}}
+<section class="band band--tint" id="risks">
+  <div class="wrap">
+    {{> head}}
+    <div class="risks">
+      <ul class="plain">
+{{#each points}}
+        {{> point}}
+{{/each}}
+      </ul>
+    </div>
+  </div>
+</section>
+{{/with}}
+
+{{#with status}}
+<section class="band" id="status">
+  <div class="wrap split">
+    {{> head}}
+    <div class="prose">
+      <ul class="plain todo">
+{{#each points}}
+        <li>{{.}}</li>
+{{/each}}
+      </ul>
+      {{after|paras}}
+    </div>
+  </div>
+</section>
+{{/with}}
+
+{{#with funders}}
+<section class="band band--anchor" id="funders">
+  <div class="wrap split">
+    {{> head}}
+    <div class="prose">
+      {{text|paras}}
+    </div>
+  </div>
+</section>
+{{/with}}

@@ -1,0 +1,48 @@
+# Builds the website and publishes it to GitHub Pages.
+# Runs after every change on main: edits saved in Pages CMS, and code changes.
+# Takes about a minute from save to live.
+name: Build and publish the site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python build.py
+      # Never stops a publish: a list for whoever looks at the run, shown in its summary.
+      - name: Wording and set-up worth a second look
+        run: |
+          echo "### Worth a second look" >> "$GITHUB_STEP_SUMMARY"
+          python build.py --check >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

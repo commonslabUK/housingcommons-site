@@ -1,0 +1,37 @@
+name: Stroud Housing Commons
+legal_name: Stroud Land Commons CLT Ltd
+legal_form: ''
+email: ''
+press_contact: ''
+reviewed: December 2026
+draft_note: Draft site, not yet launched. The wording is still being checked.
+tagline: Homes in Stroud, held in common for good.
+footer_contact: 'Contact: {email}'
+legal_line: '{name} is the public name of {legal_name}, {legal_form}. Nothing on this website is an offer or invitation to invest, and nothing here is financial advice. No investment is open. Any future offer would be made only through a formal offer document. Figures described as coming from the working model are illustrations, not forecasts. [Important information](legal.html). Last reviewed {reviewed}.'
+pages:
+  index: The idea
+  how_it_works: How it works
+  finance: The finance
+  model: The working model
+  tenants: For tenants
+  support: Support us
+  press: Press
+  about: About
+  legal: Important information
+layers:
+- time: 1 minute
+  who: For anyone. What the commons is and why.
+- time: 10 minutes
+  who: For neighbours, supporters and the curious. One house, followed step by step.
+- time: In depth
+  who: For funders and lenders. Where the money comes from, where the rent goes and what could go wrong.
+- time: Nuts and bolts
+  who: For investment teams and advisers. Assumptions, the buying plan, stress tests and open questions.
+labels:
+  skip: Skip to the content
+  menu: Menu
+  layer: Layer
+  up: Back up a layer
+  down: Go a layer deeper
+  deepest: This is the deepest public layer
+  pack: Ask for the technical pack

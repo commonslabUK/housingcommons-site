@@ -1,0 +1,91 @@
+{{#with hero}}
+<section class="band band--tint phero">
+  <div class="wrap">
+    <div>
+      {{> hero-text}}
+{{#if notice}}
+      <div class="notice" role="note">{{icon:calendar}}
+        <p>{{notice}}</p>
+      </div>
+{{/if}}
+    </div>
+    {{spot:key}}
+  </div>
+</section>
+{{/with}}
+
+{{#with expect}}
+<section class="band">
+  <div class="wrap">
+    {{> head}}
+    <div class="cards">
+{{#each cards}}
+      {{> card}}
+{{/each}}
+    </div>
+  </div>
+</section>
+{{/with}}
+
+{{#with who}}
+<section class="band band--tint">
+  <div class="wrap split">
+    {{> head}}
+    <div class="prose">
+      <ul class="plain">
+{{#each points}}
+        <li>{{.}}</li>
+{{/each}}
+      </ul>
+      {{after|paras}}
+    </div>
+  </div>
+</section>
+{{/with}}
+
+{{#with rent}}
+<section class="band" id="rent">
+  <div class="wrap">
+    {{> head}}
+{{#with scale}}
+    <figure class="scale">
+      <div class="scale-track" role="img" aria-label="{{description|attr}}" style="--low:{{plan_low|attr}}%;--high:{{plan_high|attr}}%;--cap:{{ceiling|attr}}%">
+        <i class="below"></i><i class="plan"></i><i class="cap"></i>
+      </div>
+      <div class="scale-ends"><span>{{start}}</span><span>{{end}}</span></div>
+      <ul class="keys">
+        <li><i style="background:var(--door)"></i>{{plan_label}}</li>
+        <li><i style="background:var(--ink);width:4px"></i>{{ceiling_label}}</li>
+      </ul>
+    </figure>
+{{/with}}
+    <dl class="facts" style="margin-top:2.25rem">
+{{#each facts}}
+      {{> fact}}
+{{/each}}
+    </dl>
+  </div>
+</section>
+{{/with}}
+
+{{#with repairs}}
+<section class="band band--tint">
+  <div class="wrap">
+    {{> head}}
+    <div class="cards">
+{{#each cards}}
+      {{> card}}
+{{/each}}
+    </div>
+  </div>
+</section>
+{{/with}}
+
+{{#with hear}}
+<section class="band band--anchor" id="hear">
+  <div class="wrap split">
+    {{> head}}
+    <p>{{text}}</p>
+  </div>
+</section>
+{{/with}}

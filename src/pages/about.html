@@ -1,0 +1,78 @@
+{{#with hero}}
+<section class="band band--tint phero">
+  <div class="wrap">
+    <div>
+      {{> hero-text}}
+    </div>
+    {{spot:people}}
+  </div>
+</section>
+{{/with}}
+
+{{#with purpose}}
+<section class="band" id="purpose">
+  <div class="wrap split">
+    <p class="pull">{{quote}}</p>
+    <div class="prose">
+      <h2>{{title}}</h2>
+      {{text|paras}}
+    </div>
+  </div>
+</section>
+{{/with}}
+
+{{#with principles}}
+<section class="band band--tint" id="principles">
+  <div class="wrap">
+    {{> head}}
+    <div class="cards">
+{{#each cards}}
+      {{> card}}
+{{/each}}
+    </div>
+  </div>
+</section>
+{{/with}}
+
+{{#with constitution}}
+<section class="band" id="constitution">
+  <div class="wrap">
+    {{> head}}
+    <dl class="facts">
+{{#each facts}}
+      {{> fact}}
+{{/each}}
+    </dl>
+  </div>
+</section>
+{{/with}}
+
+{{#with people}}
+<section class="band band--tint" id="people">
+  <div class="wrap split">
+    {{> head}}
+{{#if members}}
+    <dl class="facts">
+{{#each members}}
+      <dt>{{name}}</dt><dd>{{role}}</dd>
+{{/each}}
+    </dl>
+{{else}}
+    <p><mark class="tbc">board members and team</mark></p>
+{{/if}}
+  </div>
+</section>
+{{/with}}
+
+{{#with contact}}
+<section class="band band--anchor" id="contact">
+  <div class="wrap">
+    {{> head}}
+    <dl class="facts">
+{{#each facts}}
+      {{> fact}}
+{{/each}}
+    </dl>
+  </div>
+</section>
+{{/with}}

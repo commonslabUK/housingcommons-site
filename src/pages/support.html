@@ -1,0 +1,91 @@
+{{#with hero}}
+<section class="band band--tint phero">
+  <div class="wrap">
+    <div>
+      {{> hero-text}}
+    </div>
+    {{spot:gift}}
+  </div>
+</section>
+{{/with}}
+
+{{#with routes}}
+<section class="band">
+  <div class="wrap">
+    <div class="routes">
+{{#each cards}}
+      <a class="route" href="{{link|attr}}"><span class="badge{{#if colour}} badge--{{colour|attr}}{{/if}}">{{icon:@icon}}</span><h3>{{title}}</h3><p>{{text}}</p><span class="more">{{link_label}}{{icon:down}}</span></a>
+{{/each}}
+    </div>
+  </div>
+</section>
+{{/with}}
+
+{{#with give}}
+<section class="band band--tint" id="give">
+  <div class="wrap">
+    {{> head}}
+    <dl class="stats">
+{{#each stats}}
+      {{> stat}}
+{{/each}}
+    </dl>
+    <div class="prose" style="margin-top:1.5rem">
+      <p class="small">{{small}}</p>
+      {{text|paras}}
+    </div>
+  </div>
+</section>
+{{/with}}
+
+{{#with house}}
+<section class="band" id="house">
+  <div class="wrap split">
+    {{> head}}
+    <p>{{text}}</p>
+  </div>
+</section>
+{{/with}}
+
+{{#with skills}}
+<section class="band band--tint" id="skills">
+  <div class="wrap split">
+    {{> head}}
+    <div class="prose">
+      <ul class="plain">
+{{#each points}}
+        <li>{{.}}</li>
+{{/each}}
+      </ul>
+      {{after|paras}}
+    </div>
+  </div>
+</section>
+{{/with}}
+
+{{#with partner}}
+<section class="band" id="partner">
+  <div class="wrap split">
+    {{> head}}
+    <p>{{text}}</p>
+  </div>
+</section>
+{{/with}}
+
+{{#with invest}}
+<section class="band band--tint" id="invest">
+  <div class="wrap split">
+    {{> head}}
+    <div class="notice" role="note">{{icon:doc}}<p>{{notice}}</p></div>
+  </div>
+</section>
+{{/with}}
+
+{{#with contact}}
+<section class="band band--anchor" id="contact">
+  <div class="wrap split">
+    {{> head}}
+    <p>{{text}}</p>
+  </div>
+</section>
+{{/with}}
