@@ -3,8 +3,8 @@ description: 'What living in a Stroud Housing Commons home will be like: who the
 hero:
   kicker: For tenants
   title: Living in a commons home
-  lede: A well-kept house at a rent below the market, from a landlord whose purpose is to house you.
-  notice: '**No homes are open for applications yet.** We are working towards our first. This page explains what a commons home will be like, so that you know what to expect when homes become available.'
+  lede: A well-kept house at a rent below the market. As a tenant you are part of the commons, with rights and responsibilities.
+  notice: '**No homes are open for applications yet.** We have our first house and are working on the next. This page explains what a commons home will be like, so that you know what to expect when homes become available.'
 expect:
   title: What you can expect
   cards:
@@ -19,10 +19,29 @@ expect:
     text: Your steward is a named local person, and the first person to call when something needs attention.
     icon: phone
     colour: mid
-  - title: A landlord who keeps the house
-    text: We buy homes to keep them and let them. We do not buy to sell at a gain.
+  - title: A home that stays a home
+    text: The commons buys homes to keep them and let them. It does not buy to sell at a gain.
     icon: home
     colour: ground
+commons:
+  title: Part of the commons
+  intro: A commons is something a community holds and looks after together. As a tenant you are part of it, with rights and responsibilities.
+  sides:
+  - title: Your rights
+    points:
+    - A well-kept home, and a named steward to call.
+    - A rent set below the market and reviewed once a year.
+    - A home the commons means to keep. It is not bought to be sold at a gain.
+    icon: check
+    colour: door
+  - title: Your responsibilities
+    points:
+    - Pay the rent, and tell us early if that becomes hard.
+    - Look after the home, and tell your steward when something needs fixing.
+    - Be a good neighbour.
+    icon: users
+    colour: mid
+  after: Your tenancy agreement will set these out in full.
 who:
   title: Who the homes are for
   intro: Homes are let to people who need them. We use a fair, weighted selection process, which means each application is considered against the same published factors.
@@ -30,7 +49,7 @@ who:
   - We welcome people who receive Universal Credit or other benefits.
   - You do not need to have rented through a letting agent before.
   - Giving or lending money to the commons does not buy a place for anyone, or for their family.
-  after: We will publish how to apply, and how applications are weighed, before the first home is let.
+  after: We will publish how to apply, and how applications are weighed, before homes are opened for applications.
 rent:
   title: Your rent
   scale:
@@ -63,4 +82,4 @@ repairs:
     colour: soft
 hear:
   title: Hear when homes are available
-  text: Write to {email} and we will let you know when the first homes are open for applications. We will use your details only for that.
+  text: Write to {email} and we will let you know when homes are open for applications. We will use your details only for that.

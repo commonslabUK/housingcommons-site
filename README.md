@@ -54,6 +54,12 @@ The site explains the organisation and how it is designed to be financed. It mus
 
 Before launch: fill in the "To confirm" facts, have a solicitor read the finance, working model and important information pages, check the figures against the current model, then clear the draft notice.
 
+### Voice
+
+- **A commons, not a landlord.** Do not call the organisation a landlord. People who rent a commons home are tenants and part of the commons, with rights and responsibilities.
+- **Homes first, and not only homes.** The commons buys houses, and will also buy shops and community spaces.
+- **Plain words.** Say "houses", "terraces and semis". Go easy on "ordinary".
+
 ## How it's built
 
 | Path | What it is |

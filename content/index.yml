@@ -1,13 +1,15 @@
 title: Stroud Housing Commons
 description: >-
-  A community land trust in Stroud that plans to buy houses, keep them in common
-  ownership and let them below market rent to people who need a home.
+  A community land trust in Stroud that buys houses, shops and community spaces
+  and keeps them in common ownership. Homes are let below market rent to people
+  who need one.
 hero:
   kicker: Community land trust · Stroud, Gloucestershire
   title: Homes in Stroud, held in common *for good*
   lede: >-
-    We plan to buy ordinary houses, keep them in community ownership for good,
-    and let them below the market rent to people who need a home.
+    We buy houses, keep them in community ownership and let them below the
+    market rent to people who need a home. Our first house is in the commons,
+    and we are working on the next.
   film_button: Watch the film · 1 min 27 sec
   find_button: Find the part that is for you
 idea:
@@ -143,8 +145,10 @@ status:
   intro: "{reviewed}"
   rows:
     - label: Homes in the commons
-      headline: Working towards the first
-      text: We are in our founding stage.
+      headline: One so far
+      text: >-
+        Our first house is in the commons. We are working on the second, and aim
+        to add two or three in 2027.
       chip: In progress
       state: design
     - label: Lettings

@@ -183,7 +183,7 @@ legal:
   - label: Stewardship
     text: Planned as a separate organisation, paid a fee by the commons. The working plan has it form as a co-operative at about 20 homes.
   - label: Lifetime lending
-    text: Intended to be a secured loan note issued by the society. Whether a note that pays an income for life is ordinary borrowing or regulated annuity business has not been settled. We are taking specialist advice and expect to ask the Financial Conduct Authority for guidance. If it is regulated business it would need an authorised provider, and the design would change.
+    text: Intended to be a secured loan note issued by the society. Whether a note that pays an income for life counts as borrowing or as regulated annuity business has not been settled. We are taking specialist advice and expect to ask the Financial Conduct Authority for guidance. If it is regulated business it would need an authorised provider, and the design would change.
   - label: Promotion
     text: Until that is settled we are not promoting lifetime lending, and this site does not invite anyone to take it up.
   - label: Community shares
@@ -196,6 +196,8 @@ open:
   title: What is still open
   intro: The questions the model cannot yet answer.
   points:
+  - label: Shops and community spaces.
+    text: The commons will also buy these. They are not in the model yet. Every figure on this page is for houses.
   - label: Opening cash and funding commitments.
     text: None is assumed. The model shows them as missing.
   - label: Demand.

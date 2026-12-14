@@ -8,7 +8,7 @@ steps:
   title: One house, step by step
   steps:
   - title: A house comes into the commons
-    text: We look for ordinary terraces and semis in and around Stroud, the kind of house that suits a household on a modest income. The commons buys it outright, with money raised before the purchase. Some owners may prefer to sell to us so that their house stays a home for local people.
+    text: We look for terraces and semis in and around Stroud, the kind of house that suits a household on a modest income. The commons buys it outright, with money raised before the purchase. Some owners may prefer to sell to us so that their house stays a home for local people.
   - title: It is made ready
     text: 'The house is surveyed and brought up to standard: safe gas and electrics, working alarms, a sound roof and windows. Known repairs are costed before we buy.'
   - title: Someone who needs it moves in
@@ -84,7 +84,7 @@ roles:
     - label: Gets
       text: A fee from the rent.
   - title: Residents
-    text: Have a home at a fair rent, from a landlord whose purpose is to house them.
+    text: Have a home at a fair rent. They are part of the commons, with rights and responsibilities.
     icon: key
     rows:
     - label: Pay
@@ -102,8 +102,9 @@ roles:
       text: Lenders are paid from rent in a set order.
 open:
   title: What is still being worked out
-  intro: We are at the start. Three things are not settled yet, and we would rather say so.
+  intro: It is early days. Four things are not settled yet, and we would rather say so.
   points:
   - The legal detail of how the homes are financed is under professional review. [The finance](finance.html) explains the design and its status.
   - We intend to register as a charity. That registration is not yet in place.
-  - The process for applying for a home will be published before the first home is let.
+  - How to apply for a home will be published before homes are opened for applications.
+  - The commons will also buy shops and community spaces. This page is about the homes. How shops and spaces are let and looked after will be added here.

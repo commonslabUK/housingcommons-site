@@ -8,10 +8,10 @@ describe:
   title: How to describe us
   intro: Please call us Stroud Housing Commons. Our registered legal name is {legal_name}.
   sentence_label: In a sentence
-  sentence: Stroud Housing Commons is a community land trust that plans to buy ordinary houses in Stroud, keep them in common ownership for good and let them below market rent to people who need a home.
+  sentence: Stroud Housing Commons is a community land trust that buys houses in Stroud, keeps them in common ownership and lets them below market rent to people who need a home.
   sentence_button: Copy this sentence
   paragraph_label: In a paragraph
-  paragraph: Stroud Housing Commons is a community land trust in Stroud, Gloucestershire. It plans to buy ordinary terraced and semi-detached houses one at a time, without mortgages, and to keep them permanently in community ownership. Homes will be let below the local market rent, on the basis of need, and looked after by a paid local steward. Because no mortgage is serviced and no profit is taken out, more of each rent can go on the home. The trust is in its founding stage and is working towards its first home.
+  paragraph: Stroud Housing Commons is a community land trust in Stroud, Gloucestershire. It buys terraced and semi-detached houses one at a time, without mortgages, and keeps them permanently in community ownership. Homes are let below the local market rent, on the basis of need, and looked after by a paid local steward. Because no mortgage is serviced and no profit is taken out, more of each rent can go on the home. The trust has its first house and is working on the next. It will also buy shops and community spaces.
   paragraph_button: Copy this paragraph
 facts:
   title: Key facts
@@ -27,9 +27,9 @@ facts:
   - label: Where
     text: Stroud and the surrounding valleys, Gloucestershire.
   - label: Stage
-    text: Founding. Working towards the first home. No homes are open for applications.
-  - label: Homes
-    text: Ordinary terraces and semis, bought one at a time and kept.
+    text: Early. The first house is in the commons and we are working on the next. No homes are open for applications.
+  - label: What we buy
+    text: Terraces and semis, bought one at a time and kept. Shops and community spaces will follow.
   - label: Rents
     text: Planned at 85 to 90% of the local market rate, never above 95%. The long-term aim is 50 to 60%.
   - label: Upkeep

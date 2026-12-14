@@ -677,6 +677,37 @@ content:
                     - { value: ground, label: Meadow green }
                     - { value: soft, label: Sage }
                     - { value: anchor, label: Bottle green }
+      - name: commons
+        label: Part of the commons
+        type: object
+        description: What a tenant can count on, and what the commons asks in return.
+        fields:
+          - { name: title, label: Heading, type: string }
+          - { name: intro, label: Introduction, type: text }
+          - name: sides
+            label: Rights and responsibilities
+            type: object
+            description: Two cards, side by side.
+            list: { min: 2, max: 2, collapsible: { collapsed: true, summary: "{title}" } }
+            fields:
+              - { name: title, label: Heading, type: string }
+              - { name: points, label: Points, type: text, list: true }
+              - name: icon
+                label: Icon
+                type: select
+                options: { values: [home, key, wrench, phone, tag, gift, doc, hourglass, loop, bank, lock, shield, stairs, cog, layers, question, eye, lanes, users, scales, chart, check, calendar, heart, link, pound, pin, sun, box] }
+              - name: colour
+                label: Icon colour
+                type: select
+                description: Leave empty for the plain cream badge.
+                options:
+                  values:
+                    - { value: door, label: Brick red }
+                    - { value: mid, label: Green }
+                    - { value: ground, label: Meadow green }
+                    - { value: soft, label: Sage }
+                    - { value: anchor, label: Bottle green }
+          - { name: after, label: Text under the cards, type: text }
       - name: who
         label: Who the homes are for
         type: object

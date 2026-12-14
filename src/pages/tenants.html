@@ -27,6 +27,22 @@
 </section>
 {{/with}}
 
+{{#with commons}}
+<section class="band band--soft" id="commons">
+  <div class="wrap">
+    {{> head}}
+    <div class="cards">
+{{#each sides}}
+      <div class="card"><span class="badge{{#if colour}} badge--{{colour|attr}}{{/if}}">{{icon:@icon}}</span><h3>{{title}}</h3><ul class="plain">{{#each points}}<li>{{.}}</li>{{/each}}</ul></div>
+{{/each}}
+    </div>
+{{#if after}}
+    <p class="after-cards">{{after}}</p>
+{{/if}}
+  </div>
+</section>
+{{/with}}
+
 {{#with who}}
 <section class="band band--tint">
   <div class="wrap split">

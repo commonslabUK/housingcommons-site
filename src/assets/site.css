@@ -389,7 +389,9 @@ figcaption, .caption { font-size: .92rem; color: var(--muted); margin-top: .9rem
 .plain li::before { content: ""; position: absolute; left: .15rem; top: 1.55rem; width: 1rem; height: 3px; background: var(--accent); border-radius: 2px; }
 .plain.todo li::before { top: 1.15rem; width: 1.1rem; height: 1.1rem; background: transparent; border: 2.5px solid var(--muted); border-radius: 4px; }
 .risks { background: var(--surface); border: 1.5px solid var(--line); border-top: 8px solid var(--door); border-radius: 0 0 16px 16px; padding: clamp(.6rem, 2vw, 1.2rem) clamp(1.1rem, 3vw, 2rem); max-width: 54rem; }
-.risks .plain li:first-child { border-top: 0; }
+.risks .plain li:first-child, .card .plain li:first-child { border-top: 0; }
+.card .plain li:last-child { border-bottom: 0; padding-bottom: 0; }
+.after-cards { margin: 1.5rem 0 0; }
 .risks .plain li:last-child { border-bottom: 0; }
 .facts { margin: 0; display: grid; grid-template-columns: minmax(9rem, 15rem) minmax(0, 1fr); max-width: 58rem; }
 .facts dt, .facts dd { padding: .95rem 0; border-top: 1.5px solid var(--line); margin: 0; }
