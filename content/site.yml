@@ -30,6 +30,8 @@ layers:
 labels:
   skip: Skip to the content
   menu: Menu
+  theme_dark: Switch to dark mode
+  theme_light: Switch to light mode
   layer: Layer
   up: Back up a layer
   down: Go a layer deeper

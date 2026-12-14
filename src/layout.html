@@ -11,24 +11,22 @@
 {{/if}}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&family=Young+Serif&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&family=Fraunces:opsz,wght,SOFT@9..144,400..700,100&display=swap">
 <link rel="stylesheet" href="assets/site.css">
-<script>document.documentElement.classList.add('js');</script>
+<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('shc-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
 </head>
 <body data-page="{{page|attr}}">
 <a class="skip" href="#main">{{@site.labels.skip}}</a>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
-  <filter id="rough" x="-3%" y="-3%" width="106%" height="106%">
-    <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="7" result="n"/>
-    <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/>
-  </filter>
-</defs></svg>
 {{#if @site.draft_note}}
 <p class="draft-note">{{@site.draft_note}}</p>
 {{/if}}
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="index.html">{{art:mark}}<span>{{@site.name}}</span></a>
+    <button class="theme-btn" type="button" aria-pressed="false" data-dark="{{@site.labels.theme_dark|attr}}" data-light="{{@site.labels.theme_light|attr}}" aria-label="{{@site.labels.theme_dark|attr}}" title="{{@site.labels.theme_dark|attr}}">
+      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.6A8.2 8.2 0 0 1 9.4 3.8a8.3 8.3 0 1 0 10.8 10.8Z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.2v2.6M12 19.2v2.6M2.2 12h2.6M19.2 12h2.6M5 5l1.9 1.9M17.1 17.1 19 19M5 19l1.9-1.9M17.1 6.9 19 5"/></svg>
+    </button>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">{{@site.labels.menu}}</button>
     <nav class="site-nav" id="site-nav" aria-label="Main">{{nav}}</nav>
   </div>

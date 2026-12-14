@@ -1,7 +1,12 @@
 """Pictures for the Stroud Housing Commons site, drawn as inline SVG.
 
-The illustrations use fixed colours, like prints: they look the same in the light and
-dark themes. The small line icons use currentColor and follow the text around them.
+Pen and wash. Each thing is painted first in loose, flat colour and then drawn over in ink,
+one stroke to an edge, the way a person sketches with a fineliner: lines bow a little and
+run past their corners, and the colour does not sit exactly inside them. The wobble comes
+from each shape's own position, so every build draws the same picture.
+
+The illustrations use fixed colours, like prints: they look the same on the light and the
+dark site. The small line icons use currentColor and follow the text around them.
 build.py places them with {{art:hero}}, {{scene:3}}, {{room:2}}, {{spot:key}} and
 {{icon:home}}.
 """
@@ -12,10 +17,13 @@ import random
 ANCHOR, INK, MID, SKY = "#06372A", "#08281F", "#00674E", "#CFEBE9"
 DOOR, EMBER, SOFT = "#B4381F", "#D26A47", "#D6E7D2"
 SUN, GLOW, CREAM = "#F9B281", "#FFE3C9", "#FFF8EA"
-STONE, STONE_D, ROOF = "#F0DDB6", "#D2B983", "#17493D"
+STONE, STONE_D, ROOF = "#F0DDB6", "#D2B983", "#4A8272"
 GREEN, GREEN_L, GREEN_D = "#397949", "#A4DAAB", "#245239"
 SKIN = ("#8A5A44", "#F1C7A5", "#C68B62")
 BIRD = "#2F5A50"
+# the ink: darkest for what is near, paler for what is far away
+PEN, PEN_MID, PEN_FAR = "#12332B", "#2F5F52", "#5E8A7C"
+SHADE, BRICK, PANE, RUST = "#C9AE7B", "#A88F5E", "#9CC3B8", "#A8462B"
 
 
 def R(x, y, w, h, fill, rx=0, extra=""):
@@ -24,7 +32,7 @@ def R(x, y, w, h, fill, rx=0, extra=""):
 
 
 def C(cx, cy, r, fill, extra=""):
-    return f'<circle cx="{cx:g}" cy="{cy:g}" r="{r:g}" fill="{fill}"{extra}/>'
+    return f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}" fill="{fill}"{extra}/>'
 
 
 def P(d, fill, extra=""):
@@ -32,7 +40,7 @@ def P(d, fill, extra=""):
 
 
 def L(d, stroke, w=2, extra=""):
-    return (f'<path d="{d}" fill="none" stroke="{stroke}" stroke-width="{w:g}" '
+    return (f'<path d="{d}" fill="none" stroke="{stroke}" stroke-width="{w:.2g}" '
             f'stroke-linecap="round" stroke-linejoin="round"{extra}/>')
 
 
@@ -52,33 +60,126 @@ def pop(body, delay=0):
     return f'<g class="pop" style="--d:{delay:g}s">{"".join(body)}</g>'
 
 
-# --------------------------------------------------------------------------- drawing by hand
-# Everything below is built from these parts, so a house, a tree or a person is drawn the
-# same way wherever it appears. Shapes are nudged a little off true, the way a hand would
-# leave them. The nudges come from the shape's own position, so every build draws the same.
-
-LINE, SLATE, SHADE = "#1F4A3F", "#2E6B5B", "#C9AE7B"
-PANE, PANE_HI, FRAME = "#2B5F55", "#7FB3A6", "#FFFDF6"
-
+# --------------------------------------------------------------------------- pen and wash
+# The parts every picture is made from. A wash is colour; a stroke is one pull of the pen.
 
 def _rnd(*key):
     return random.Random(hash(tuple(int(round(float(k) * 10)) for k in key)) & 0xFFFFFFFF)
 
 
-def W(x, y, w, h, fill, amp=1.0, extra=""):
-    """A rectangle drawn by hand: its corners are nudged and its edges bow slightly."""
-    r = _rnd(x, y, w, h)
-    j = lambda: (r.random() * 2 - 1) * amp
-    pts = [(x + j(), y + j()), (x + w + j(), y + j()), (x + w + j(), y + h + j()), (x + j(), y + h + j())]
-    d = f"M{pts[0][0]:.1f},{pts[0][1]:.1f}"
-    for i in range(4):
-        (x0, y0), (x1, y1) = pts[i], pts[(i + 1) % 4]
-        d += f" Q{(x0 + x1) / 2 + j() * .6:.1f},{(y0 + y1) / 2 + j() * .6:.1f} {x1:.1f},{y1:.1f}"
+def stroke(a, b, r, over=1.6, bow=.014, jit=.6):
+    """One pen stroke from a to b: it bows slightly and starts and ends a little off the mark."""
+    (x0, y0), (x1, y1) = a, b
+    dx, dy = x1 - x0, y1 - y0
+    ln = math.hypot(dx, dy) or 1.0
+    ux, uy = dx / ln, dy / ln
+    over, jit = min(over, ln * .2), min(jit, ln * .08)
+    o0, o1 = r.uniform(-.4, 1) * over, r.uniform(-.4, 1) * over
+    b1, b2 = r.uniform(-1, 1) * max(.4, ln * bow), r.uniform(-1, 1) * max(.4, ln * bow)
+    j = lambda: r.uniform(-jit, jit)
+    return (f"M{x0 - ux * o0 + j():.1f},{y0 - uy * o0 + j():.1f} "
+            f"C{x0 + dx * .3 - uy * b1:.1f},{y0 + dy * .3 + ux * b1:.1f} "
+            f"{x0 + dx * .7 - uy * b2:.1f},{y0 + dy * .7 + ux * b2:.1f} "
+            f"{x1 + ux * o1 + j():.1f},{y1 + uy * o1 + j():.1f} ")
+
+
+def edges(pts, r, closed=True, **kw):
+    """A shape drawn edge by edge, each a separate stroke, so the corners cross."""
+    n = len(pts)
+    return "".join(stroke(pts[i], pts[(i + 1) % n], r, **kw) for i in range(n if closed else n - 1))
+
+
+def quad(x, y, w, h, lean=0.0):
+    return [(x + lean, y), (x + w + lean, y), (x + w, y + h), (x, y + h)]
+
+
+def wash(pts, fill, r, slip=1.2, amp=.8, extra=""):
+    """Colour laid in with a brush: it slips a little off the drawn line."""
+    ox, oy = r.uniform(-slip, slip), r.uniform(-slip, slip)
+    q = [(x + ox + r.uniform(-amp, amp), y + oy + r.uniform(-amp, amp)) for x, y in pts]
+    d = f"M{q[0][0]:.1f},{q[0][1]:.1f}"
+    for i in range(len(q)):
+        (x0, y0), (x1, y1) = q[i], q[(i + 1) % len(q)]
+        d += f" Q{(x0 + x1) / 2 + r.uniform(-amp, amp):.1f},{(y0 + y1) / 2 + r.uniform(-amp, amp):.1f} {x1:.1f},{y1:.1f}"
     return P(d + "Z", fill, extra)
 
 
+def pen(d, w=1.7, col=PEN, o=1.0):
+    return L(d, col, w, f' opacity="{o:g}"' if o < 1 else "")
+
+
+def box(x, y, w, h, fill, r, lw=1.7, slip=1.0, col=PEN):
+    q = quad(x, y, w, h)
+    return wash(q, fill, r, slip, slip * .7) + pen(edges(q, r), lw, col)
+
+
+def tube(a, b, wd, fill, r, lw=1.6, col=PEN, closed=True):
+    """A post, a rail, a handle: a thick line with a drawn edge."""
+    (x0, y0), (x1, y1) = a, b
+    ln = math.hypot(x1 - x0, y1 - y0) or 1.0
+    nx, ny = -(y1 - y0) / ln * wd / 2, (x1 - x0) / ln * wd / 2
+    q = [(x0 + nx, y0 + ny), (x1 + nx, y1 + ny), (x1 - nx, y1 - ny), (x0 - nx, y0 - ny)]
+    return wash(q, fill, r, .5, .4) + pen(edges(q, r, closed=closed, over=.8), lw, col)
+
+
+def smooth(pts, closed=False):
+    """A flowing line through the points."""
+    n = len(pts)
+    g = (lambda i: pts[i % n]) if closed else (lambda i: pts[max(0, min(n - 1, i))])
+    d = f"M{pts[0][0]:.1f},{pts[0][1]:.1f}"
+    for i in range(n if closed else n - 1):
+        p0, p1, p2, p3 = g(i - 1), g(i), g(i + 1), g(i + 2)
+        d += (f" C{p1[0] + (p2[0] - p0[0]) / 6:.1f},{p1[1] + (p2[1] - p0[1]) / 6:.1f} "
+              f"{p2[0] - (p3[0] - p1[0]) / 6:.1f},{p2[1] - (p3[1] - p1[1]) / 6:.1f} {p2[0]:.1f},{p2[1]:.1f}")
+    return d + ("Z " if closed else " ")
+
+
+def wline(pts, r, amp=1.0, step=36):
+    """A long line drawn freehand: it wanders a little either side of true."""
+    out = [pts[0]]
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        k = max(1, int(math.hypot(x1 - x0, y1 - y0) / step))
+        for i in range(1, k + 1):
+            t = i / k
+            out.append((x0 + (x1 - x0) * t + r.uniform(-amp, amp), y0 + (y1 - y0) * t + r.uniform(-amp, amp)))
+    return smooth(out)
+
+
+def loop(cx, cy, rx, ry=None, r=None, amp=.045, turns=1.08):
+    """A circle drawn in one go: not quite round, and the end runs past the start."""
+    ry = rx if ry is None else ry
+    r = r or _rnd(cx, cy, rx)
+    n = 9
+    a0, k0, drift = r.uniform(0, 2 * math.pi), 1 + r.uniform(-amp, amp), r.uniform(-amp, amp) * 1.4
+    m = int(n * turns) + 1
+    pts = []
+    for i in range(m + 1):
+        a = a0 + 2 * math.pi * i / n
+        k = k0 + drift * i / m + r.uniform(-amp, amp) * .4
+        pts.append((cx + math.cos(a) * rx * k, cy + math.sin(a) * ry * k))
+    return smooth(pts)
+
+
+def scallop(cx, cy, rx, ry, r, n=None, puff=.3, a0=None, sweep=2 * math.pi):
+    """A leafy or cloudy outline: a run of small arcs around a round shape."""
+    n = n or max(5, int((rx + ry) * .3))
+    a0 = r.uniform(0, 2 * math.pi) if a0 is None else a0
+    d, pa = "", a0
+    for i in range(n + 1):
+        a = a0 + sweep * i / n + (r.uniform(-.07, .07) if 0 < i < n else 0)
+        k = 1 + r.uniform(-.06, .06)
+        px, py = cx + math.cos(a) * rx * k, cy + math.sin(a) * ry * k
+        if i == 0:
+            d += f"M{px:.1f},{py:.1f}"
+        else:
+            am, kk = (a + pa) / 2, 1 + puff * r.uniform(.7, 1.3)
+            d += f" Q{cx + math.cos(am) * rx * kk:.1f},{cy + math.sin(am) * ry * kk:.1f} {px:.1f},{py:.1f}"
+        pa = a
+    return d + " "
+
+
 def blob(cx, cy, rx, ry, fill, n=9, amp=.14, extra=""):
-    """A soft uneven round shape: a tree's crown, a bush, a puff of smoke."""
+    """A soft uneven round wash: a tree's crown, a bush, the sun."""
     r = _rnd(cx, cy, rx, ry)
     pts = []
     for i in range(n):
@@ -94,165 +195,216 @@ def blob(cx, cy, rx, ry, fill, n=9, amp=.14, extra=""):
     return P(d + "Z", fill, extra)
 
 
-def ink(d, w=1.3, col=LINE, o=1.0):
-    return L(d, col, w, f' opacity="{o:g}"' if o < 1 else "")
+def hatch(x, y, w, h, r, gap=4.0, slant=.6):
+    """Shading: quick parallel strokes across a patch."""
+    d, t = "", -h * slant + r.uniform(0, gap)
+    while t < w:
+        x0, y0, x1, y1 = x + t, y + h, x + t + h * slant, y
+        if x0 < x:
+            y0 -= (x - x0) / slant
+            x0 = x
+        if x1 > x + w:
+            y1 += (x1 - x - w) / slant
+            x1 = x + w
+        if y0 - y1 > 1.2:
+            d += f"M{x0 + r.uniform(-.4, .4):.1f},{y0 + r.uniform(-.7, .7):.1f} L{x1 + r.uniform(-.4, .4):.1f},{y1 + r.uniform(-.7, .7):.1f} "
+        t += gap * r.uniform(.75, 1.25)
+    return d
 
 
 def strokes(x, y, w, h, n, col, lw=1.1, o=.5, lean=0.0, length=(5, 11)):
-    """Short pencil marks scattered over an area: stone courses, slates, grass."""
+    """Short marks scattered over an area: the lie of a field, rough grass."""
     r = _rnd(x, y, w, h, n)
     d = ""
     for _ in range(n):
         px, py, ln = x + r.random() * w, y + r.random() * h, r.uniform(*length)
-        d += f"M{px:.1f},{py:.1f} l{ln:.1f},{ln * lean + r.uniform(-.5, .5):.1f} "
-    return ink(d, lw, col, o)
+        d += f"M{px:.1f},{py:.1f} q{ln * .5:.1f},{ln * lean * .5 - r.uniform(.3, 1.2):.1f} {ln:.1f},{ln * lean + r.uniform(-.5, .5):.1f} "
+    return pen(d, lw, col, o)
 
 
 def tufts(points, col=GREEN_D, lw=1.5, o=.9):
     """Tufts of grass at (x, y, size) points, drawn as one path."""
-    d = "".join(f"M{x:.0f},{y:.0f} l{-3 * s:.1f},{-7 * s:.1f} M{x:.0f},{y:.0f} l{.5 * s:.1f},{-9 * s:.1f} "
-                f"M{x:.0f},{y:.0f} l{3.5 * s:.1f},{-6.5 * s:.1f} " for x, y, s in points)
-    return ink(d, lw, col, o)
+    d = "".join(f"M{x:.0f},{y:.0f} q{-1 * s:.1f},{-4 * s:.1f} {-3 * s:.1f},{-7 * s:.1f} M{x:.0f},{y:.0f} l{.5 * s:.1f},{-9 * s:.1f} "
+                f"M{x:.0f},{y:.0f} q{1 * s:.1f},{-4 * s:.1f} {3.5 * s:.1f},{-6.5 * s:.1f} " for x, y, s in points)
+    return pen(d, lw, col, o)
 
 
-def tree(x, base, h, dark=GREEN_D, mid=GREEN, light="#5FA56B", trunk="#5B4630"):
-    """A broadleaf tree: a short trunk and a crown built from three uneven shapes."""
-    r, cy = h * .36, base - h * .62
-    o = [P(f"M{x - h * .045:.1f},{base:.1f} L{x - h * .03:.1f},{base - h * .42:.1f} "
-           f"L{x + h * .03:.1f},{base - h * .42:.1f} L{x + h * .05:.1f},{base:.1f}Z", trunk),
-         ink(f"M{x:.1f},{base - h * .4:.1f} l{-h * .12:.1f},{-h * .13:.1f} M{x:.1f},{base - h * .36:.1f} "
-             f"l{h * .13:.1f},{-h * .12:.1f}", max(1.2, h * .03), trunk),
-         blob(x, cy, r, r * .92, dark, 10, .13),
-         blob(x - r * .34, cy + r * .12, r * .62, r * .56, mid, 8, .15),
-         blob(x + r * .3, cy - r * .3, r * .5, r * .44, light, 8, .15)]
-    k = _rnd(x, base, h)
-    d1 = d2 = ""
-    for i in range(max(8, int(h / 3.5))):
-        a, q = k.uniform(0, 2 * math.pi), k.uniform(.15, .82) * r
-        ax, ay, ln = x + math.cos(a) * q, cy + math.sin(a) * q * .9, h * k.uniform(.03, .055)
-        s = f"M{ax:.1f},{ay:.1f} l{ln:.1f},{-ln * .8:.1f} "
-        if i % 2:
-            d1 += s
-        else:
-            d2 += s
-    o.append(ink(d1, max(1, h * .028), light, .9))
-    o.append(ink(d2, max(1, h * .028), INK, .22))
-    return "".join(o)
-
-
-def bush(x, base, w, col=GREEN_D, hi=GREEN):
-    return blob(x, base - w * .26, w * .5, w * .3, col, 8, .16) + blob(x - w * .12, base - w * .3, w * .22, w * .16, hi, 7, .15)
-
-
-def slates(x, y, w, h, rows, col=SLATE, o=.9, top_inset=0.0):
-    """A slate roof slope: courses, with a few slates picked out. top_inset narrows the top
-    of the slope on each side, for a hipped roof (or a gable: half the width)."""
-    d = ""
-    r = _rnd(x, y, w, rows)
-    step = h / rows
-    edge = lambda yy: (1 - (yy - y) / h) * top_inset
+def slates(x, y, w, h, rows, r, inset=0.0):
+    """A slate roof as a pen hints at it: broken course lines and a few upright ticks.
+    inset narrows the top of the slope on each side, for a hipped roof or a gable."""
+    d, step = "", h / rows
     for i in range(1, rows):
         yy = y + step * i
-        e = edge(yy)
-        d += f"M{x + e + 1:.1f},{yy + r.uniform(-.5, .5):.1f} L{x + w - e - 1:.1f},{yy + r.uniform(-.5, .5):.1f} "
+        e = (1 - (yy - y) / h) * inset
+        xx, x1 = x + e + 2 + r.uniform(0, 6), x + w - e - 2
+        while xx < x1 - 4:
+            ln = min(r.uniform(.12, .3) * w, x1 - xx)
+            d += stroke((xx, yy), (xx + ln, yy + r.uniform(-.6, .6)), r, over=0, jit=.4)
+            xx += ln + r.uniform(3, 9)
     for i in range(rows):
-        e = edge(y + step * i) + 3
-        xx = x + e + (i % 2) * step * .7 + r.uniform(0, 3)
-        while xx < x + w - e:
-            if r.random() < .55:
-                d += f"M{xx:.1f},{y + step * i + 1:.1f} v{step - 1.5:.1f} "
-            xx += step * 1.45
-    return ink(d, .9, col, o)
+        yy = y + step * i
+        e = (1 - (yy - y) / h) * inset + 4
+        for _ in range(max(1, int((w - 2 * e) / (step * 3.2)))):
+            xx = x + e + r.random() * max(1, w - 2 * e)
+            d += f"M{xx:.1f},{yy + 1.2:.1f} l{r.uniform(-.5, .5):.1f},{step - 2.4:.1f} "
+    return d
 
 
-def window(x, y, w, h, lit, bar=STONE, sill=True, panes=(2, 2), extra=None):
-    """A sash window: frame, glazing bars, stone lintel and sill; lit or dark."""
+def bricks(x, y, w, h, n, r, s=1.0):
+    """A few stones picked out on a wall."""
+    d = ""
+    for _ in range(n):
+        px, py, a = x + r.random() * max(1, w - 10 * s), y + r.random() * h, r.uniform(5, 9) * s
+        d += f"M{px:.1f},{py:.1f} h{a:.1f} M{px + a * .45:.1f},{py + 3.4 * s:.1f} h{a * r.uniform(.7, 1.1):.1f} "
+    return d
+
+
+def tree(x, base, h, dark=GREEN_D, mid=GREEN, light="#5FA56B", trunk="#6B5238", col=PEN):
+    """A broadleaf tree: a trunk with a fork, and a crown drawn as a run of leafy arcs."""
+    r = _rnd(x, base, h)
+    rad, cy = h * .36, base - h * .62
+    lw = max(1.0, min(1.9, h * .03))
+    o = [P(f"M{x - h * .05:.1f},{base:.1f} L{x - h * .03:.1f},{base - h * .42:.1f} "
+           f"L{x + h * .03:.1f},{base - h * .42:.1f} L{x + h * .055:.1f},{base:.1f}Z", trunk),
+         blob(x + r.uniform(-1, 1), cy + r.uniform(-1, 1), rad, rad * .92, mid, 10, .12),
+         blob(x + rad * .3, cy + rad * .34, rad * .56, rad * .46, dark, 8, .15),
+         blob(x - rad * .3, cy - rad * .3, rad * .52, rad * .44, light, 8, .15)]
+    inner = ""
+    for _ in range(max(3, int(h / 11))):
+        a, q, u = r.uniform(0, 2 * math.pi), r.uniform(.1, .7) * rad, h * r.uniform(.07, .11)
+        ax, ay = x + math.cos(a) * q - u / 2, cy + math.sin(a) * q * .9
+        inner += f"M{ax:.1f},{ay:.1f} q{u * .5:.1f},{-u * .7:.1f} {u:.1f},{r.uniform(-.1, .1) * u:.1f} "
+    line = (stroke((x - h * .05, base), (x - h * .03, base - h * .38), r, over=0) + stroke((x + h * .055, base), (x + h * .03, base - h * .38), r, over=0)
+            + f"M{x:.1f},{base - h * .3:.1f} l{-h * .1:.1f},{-h * .13:.1f} M{x:.1f},{base - h * .26:.1f} l{h * .11:.1f},{-h * .13:.1f} "
+            + scallop(x, cy, rad, rad * .92, r, puff=.26))
+    return "".join(o) + pen(inner, lw * .75, col, .6) + pen(line, lw, col)
+
+
+def bush(x, base, w, fill=GREEN_D, hi=GREEN, col=PEN, lw=1.3):
+    r = _rnd(x, base, w)
+    return (blob(x, base - w * .24, w * .5, w * .3, fill, 8, .14) + blob(x - w * .12, base - w * .3, w * .22, w * .16, hi, 7, .15)
+            + pen(scallop(x, base - w * .2, w * .5, w * .34, r, n=max(4, int(w / 6)), a0=math.pi * .97, sweep=math.pi * 1.06), lw, col))
+
+
+def cloud(x, y, w, line=PEN_FAR):
+    r = _rnd(x, y, w)
+    h = w * .5
+    return (P(f"M{x - w:.1f},{y:.1f} C{x - w:.1f},{y - h * 1.5:.1f} {x + w:.1f},{y - h * 1.5:.1f} {x + w:.1f},{y:.1f}Z", "#FFFFFF", ' opacity=".8"')
+            + pen(scallop(x, y, w, h, r, n=5, a0=math.pi, sweep=math.pi, puff=.2) + stroke((x - w * .92, y + .8), (x + w * .92, y + .8), r, over=3), 1.2, line))
+
+
+def window(x, y, w, h, lit, sill=True, panes=(2, 2), extra=None, s=1.0):
+    """A sash window: the glass washed in, then frame, glazing bars, lintel and sill in ink."""
     r = _rnd(x, y, w, h)
+    q = quad(x, y, w, h, r.uniform(-.5, .5) * s)
+    o, fine = [wash(q, GLOW if lit else PANE, r, .7 * s, .5 * s)], ""
+    if lit:       # curtains drawn back
+        o.append(P(f"M{x:.1f},{y:.1f} h{w * .36:.1f} q{-w * .05:.1f},{h * .5:.1f} {-w * .36:.1f},{h * .8:.1f}Z", SUN, ' opacity=".8"'))
+        fine += f"M{x + w * .36:.1f},{y + 1:.1f} q{-w * .05:.1f},{h * .5:.1f} {-w * .34:.1f},{h * .78:.1f} "
+        if r.random() < .6:
+            o.append(P(f"M{x + w:.1f},{y:.1f} h{-w * .32:.1f} q{w * .05:.1f},{h * .5:.1f} {w * .32:.1f},{h * .72:.1f}Z", SUN, ' opacity=".8"'))
+            fine += f"M{x + w * .68:.1f},{y + 1:.1f} q{w * .05:.1f},{h * .5:.1f} {w * .3:.1f},{h * .7:.1f} "
+    else:         # sky caught in the glass
+        o.append(pen(f"M{x + w * .16:.1f},{y + h * .46:.1f} l{w * .3:.1f},{-h * .34:.1f} M{x + w * .24:.1f},{y + h * .64:.1f} l{w * .2:.1f},{-h * .22:.1f}",
+                     1.2 * s, "#FFFFFF", .75))
     cols, rows = panes
-    o = [R(x - 2.2, y - 3.6, w + 4.4, 3.2, SHADE, rx=.8),                         # lintel
-         R(x - 1.4, y - 1.2, w + 2.8, h + 2.4, FRAME, rx=1),                       # frame
-         R(x, y, w, h, GLOW if lit else PANE)]
-    if lit:
-        o.append(P(f"M{x},{y} h{w * .34:.1f} q{-w * .06:.1f},{h * .55:.1f} {-w * .34:.1f},{h * .78:.1f}Z", SUN, ' opacity=".75"'))
-        if r.random() < .5:
-            o.append(P(f"M{x + w},{y} h{-w * .3:.1f} q{w * .05:.1f},{h * .5:.1f} {w * .3:.1f},{h * .7:.1f}Z", SUN, ' opacity=".75"'))
-    else:
-        o.append(P(f"M{x + w * .12:.1f},{y + h * .5:.1f} L{x + w * .55:.1f},{y + 1} h{w * .2:.1f} L{x + w * .12:.1f},{y + h * .82:.1f}Z",
-                   PANE_HI, ' opacity=".5"'))
-    d = "".join(f"M{x + w * c / cols:.1f},{y} v{h} " for c in range(1, cols))
-    d += "".join(f"M{x},{y + h * k / rows:.1f} h{w} " for k in range(1, rows))
-    o.append(L(d, FRAME, max(1.1, w * .07)))
+    for c in range(1, cols):
+        fine += stroke((x + w * c / cols, y), (x + w * c / cols, y + h), r, over=0, jit=.3)
+    for k in range(1, rows):
+        fine += stroke((x, y + h * k / rows), (x + w, y + h * k / rows), r, over=0, jit=.3)
+    out = edges(q, r, over=1.3 * s) + stroke((x - 1.5 * s, y - 2.8 * s), (x + w + 1.5 * s, y - 2.8 * s), r, over=1)
+    o += [pen(fine, 1.0 * s, PEN, .85), pen(out, 1.5 * s)]
     if sill:
-        o.append(R(x - 3.2, y + h + 1, w + 6.4, 3.4, SHADE, rx=1))
-        o.append(ink(f"M{x - 3},{y + h + 4.6:.1f} h{w + 6}", .8, LINE, .35))
+        o.append(pen(stroke((x - 3 * s, y + h + 2.2 * s), (x + w + 3 * s, y + h + 2.2 * s), r, over=1), 2.4 * s))
     if extra == "box":      # a window box in flower
-        o.append(R(x - 2, y + h - 1.5, w + 4, 5, "#7A4A32", rx=1.2))
-        for i in range(int(w / 3.4)):
-            fx = x + 1 + i * 3.4 + r.uniform(-.6, .6)
-            o.append(C(fx, y + h - 3 + r.uniform(-1, 1), 1.9, (DOOR, SUN, CREAM, EMBER)[i % 4]))
-            o.append(C(fx + 1.4, y + h - 1.4, 1.5, GREEN))
+        bq = quad(x - 2 * s, y + h - 1, w + 4 * s, 5.5 * s)
+        o.append(wash(bq, "#8A5638", r, .5, .4))
+        for i in range(int(w / (3.6 * s))):
+            fx = x + 1 + i * 3.6 * s + r.uniform(-.6, .6)
+            o.append(C(fx + 1.4 * s, y + h - 1.8 * s, 1.7 * s, GREEN))
+            o.append(C(fx, y + h - 3.6 * s + r.uniform(-1, 1), 2 * s, (DOOR, SUN, CREAM, EMBER)[i % 4]))
+        o.append(pen(edges(bq, r, over=.8) + scallop(x + w / 2, y + h - 2.6 * s, w * .52, 3.8 * s, r, n=max(4, int(w / 5)),
+                                                     a0=math.pi, sweep=math.pi, puff=.5), 1.1 * s))
     elif extra == "cat" and not lit:
-        cx, cy = x + w * .64, y + h - 1
-        o.append(P(f"M{cx - 4:.1f},{cy} q-.6,-7 3.4,-7.4 l-.4,-3.2 l2.2,1.9 l2.4,-1.6 l-.2,3.4 q2.2,2.4 1.4,6.9Z", CREAM))
+        cx, cy = x + w * .64, y + h - .5
+        cat = f"M{cx - 4:.1f},{cy:.1f} q-.6,-7 3.4,-7.4 l-.4,-3.2 l2.2,1.9 l2.4,-1.6 l-.2,3.4 q2.2,2.4 1.4,6.9"
+        o += [P(cat + "Z", CREAM), pen(cat, 1.0 * s)]
     return "".join(o)
 
 
-def door(x, y, w, h, col, fanlight=True, step=True):
+def door(x, y, w, h, col, fanlight=True, step=True, s=1.0):
     """A panelled front door with a fanlight over it and a step below."""
-    o = []
+    r = _rnd(x, y, w, h)
+    o, fine, out = [], "", ""
     if fanlight:
-        o += [R(x - 2, y - h * .2 - 3, w + 4, 3, SHADE, rx=.8), R(x - 1.2, y - h * .2, w + 2.4, h * .2 + 1, FRAME),
-              R(x, y - h * .2 + 1.2, w, h * .2 - 2.2, PANE), L(f"M{x + w / 2:.1f},{y - h * .2 + 1.2:.1f} v{h * .2 - 2.2:.1f}", FRAME, 1)]
-    o += [R(x - 1.2, y, w + 2.4, h, FRAME), R(x, y + 1, w, h - 1, col, rx=.8)]
-    pw, g = w * .32, w * .12
-    dark = ' fill-opacity=".22"'
+        fh = h * .19
+        fq = quad(x, y - fh - 1, w, fh)
+        o.append(wash(fq, PANE, r, .5 * s, .4 * s))
+        out += edges(fq, r, over=1.0 * s)
+        for tx in (.12, .5, .88):
+            fine += stroke((x + w / 2, y - 1), (x + w * tx, y - fh - 1), r, over=0, jit=.3)
+    q = quad(x, y, w, h)
+    o.append(wash(q, col, r, .9 * s, .6 * s))
+    out += edges(q, r, over=1.4 * s)
+    pw, g = w * .3, w * .13
     for px in (x + g, x + w - g - pw):
-        o.append(R(px, y + h * .1, pw, h * .32, INK, rx=.6, extra=dark))
-        o.append(R(px, y + h * .5, pw, h * .36, INK, rx=.6, extra=dark))
-    o.append(R(x + w * .3, y + h * .445, w * .4, 1.3, GLOW, rx=.6))
-    o.append(C(x + w * .84, y + h * .5, max(1.1, w * .07), GLOW))
+        fine += edges(quad(px, y + h * .1, pw, h * .3), r, over=.5, jit=.3) + edges(quad(px, y + h * .52, pw, h * .34), r, over=.5, jit=.3)
+    fine += stroke((x + w * .32, y + h * .455), (x + w * .68, y + h * .455), r, over=0)
+    o += [pen(fine, .9 * s, PEN, .7), pen(out, 1.6 * s), C(x + w * .84, y + h * .5, max(1.1, w * .065), GLOW),
+          C(x + w * .84, y + h * .5, max(.5, w * .028), PEN)]
     if step:
-        o.append(R(x - 4, y + h - 1, w + 8, 4, SHADE, rx=1))
+        sq = quad(x - 4 * s, y + h - .5, w + 8 * s, 4 * s)
+        o += [wash(sq, SHADE, r, .5, .4), pen(edges(sq, r, over=1), 1.2 * s)]
     return "".join(o)
 
 
-def chimney(x, y, w, h, pots=2):
+def chimney(x, y, w, h, pots=2, s=1.0):
     """A stone stack with a cap and clay pots. x, y is the top-left of the stack."""
-    o = [W(x, y, w, h, STONE_D, .6), R(x - 1.6, y - 1, w + 3.2, 3.4, SHADE, rx=.8),
-         ink(f"M{x + 1},{y + h * .4:.1f} h{w - 2} M{x + 1},{y + h * .7:.1f} h{w - 2}", .8, LINE, .3)]
-    pw = min(6, (w - 3) / pots)
+    r = _rnd(x, y, w, h)
+    q = quad(x, y, w, h)
+    o = [wash(q, STONE_D, r, .7 * s, .5 * s)]
+    out = (stroke(q[0], q[3], r, over=1) + stroke(q[1], q[2], r, over=1) + stroke((x - 2 * s, y), (x + w + 2 * s, y), r, over=.8)
+           + stroke((x - 1.6 * s, y + 2.8 * s), (x + w + 1.6 * s, y + 2.8 * s), r, over=.8))
+    fine = hatch(x + w * .55, y + 4 * s, w * .42, h - 5 * s, r, gap=2.6 * s, slant=.5)
+    pw = min(6 * s, (w - 3 * s) / pots)
     for i in range(pots):
-        px = x + 1.5 + i * (w - 3 - pw) / max(1, pots - 1) if pots > 1 else x + (w - pw) / 2
-        o.append(P(f"M{px:.1f},{y - 1} l.7,{-pw * 1.6:.1f} h{pw - 1.4:.1f} l.7,{pw * 1.6:.1f}Z", EMBER))
-        o.append(R(px - .3, y - 1 - pw * 1.75, pw + .6, 2, DOOR, rx=.8))
-    return "".join(o)
+        px = x + 1.5 * s + i * (w - 3 * s - pw) / max(1, pots - 1) if pots > 1 else x + (w - pw) / 2
+        pq = [(px, y - .5), (px + .8 * s, y - pw * 1.7), (px + pw - .8 * s, y - pw * 1.7), (px + pw, y - .5)]
+        o.append(wash(pq, EMBER, r, .4 * s, .3 * s))
+        out += edges(pq, r, closed=False, over=.6)
+    return "".join(o) + pen(fine, .8 * s, PEN, .55) + pen(out, 1.4 * s)
 
 
 def person(x, base, h, col, skin=0, hair=None, arm=0):
     """A figure in a coat. arm: 0 by the side, 1 raised in a wave, -1 holding a hand out low."""
+    r = _rnd(x, base, h)
     hair = hair or (INK, "#7A4A32", "#3B2A20")[skin % 3]
-    r = h * .105
-    hy = base - h + r
-    sh, hem = base - h + 2 * r + h * .03, base - h * .3
-    sw, hw = h * .15, h * .19
-    o = [R(x - h * .085, hem - 1, h * .07, h * .3, INK, rx=h * .02), R(x + h * .015, hem - 1, h * .07, h * .3, INK, rx=h * .02),
-         P(f"M{x - h * .12:.1f},{base:.1f} h{h * .13:.1f} v{-h * .035:.1f} h{-h * .09:.1f}Z M{x - .02 * h:.1f},{base:.1f} "
-           f"h{h * .14:.1f} v{-h * .035:.1f} h{-h * .1:.1f}Z", INK),
-         P(f"M{x - sw:.1f},{sh + h * .05:.1f} Q{x - sw:.1f},{sh:.1f} {x - sw * .5:.1f},{sh:.1f} H{x + sw * .5:.1f} "
-           f"Q{x + sw:.1f},{sh:.1f} {x + sw:.1f},{sh + h * .05:.1f} L{x + hw:.1f},{hem:.1f} H{x - hw:.1f}Z", col)]
-    aw = max(1.6, h * .075)
-    if arm == 1:
-        o.append(L(f"M{x + sw * .8:.1f},{sh + h * .06:.1f} l{h * .13:.1f},{-h * .17:.1f}", col, aw))
-        o.append(C(x + sw * .8 + h * .14, sh - h * .13, aw * .62, SKIN[skin]))
-    elif arm == -1:
-        o.append(L(f"M{x + sw * .8:.1f},{sh + h * .07:.1f} l{h * .12:.1f},{h * .2:.1f}", col, aw))
-        o.append(C(x + sw * .8 + h * .125, sh + h * .29, aw * .62, SKIN[skin]))
-    else:
-        o.append(L(f"M{x + sw * .85:.1f},{sh + h * .07:.1f} l{h * .02:.1f},{h * .24:.1f}", col, aw, ' stroke-opacity=".0"'))
-    o.append(ink(f"M{x - sw * .2:.1f},{sh + h * .1:.1f} L{x - sw * .1:.1f},{hem - h * .03:.1f}", max(.8, h * .018), INK, .25))
-    o += [R(x - r * .35, hy + r * .7, r * .7, r * .7, SKIN[skin]), C(x, hy, r, SKIN[skin]),
-          P(f"M{x - r * 1.05:.1f},{hy + r * .1:.1f} A{r * 1.05:.1f},{r * 1.05:.1f} 0 0 1 {x + r * 1.05:.1f},{hy + r * .1:.1f} "
-            f"Q{x + r * .3:.1f},{hy - r * .55:.1f} {x - r * .5:.1f},{hy - r * .2:.1f} Q{x - r * .9:.1f},{hy - r * .1:.1f} {x - r * 1.05:.1f},{hy + r * .1:.1f}Z", hair)]
+    hr = h * .1
+    hy = base - h + hr * 1.05
+    sh, hem = hy + hr * 1.3, base - h * .3
+    sw, hw = h * .135, h * .185
+    lw, aw = max(1.0, min(1.8, h * .032)), max(1.8, h * .075)
+    o = [pen(stroke((x - h * .065, hem - 1), (x - h * .075, base - 1), r, over=0) + stroke((x + h * .055, hem - 1), (x + h * .065, base - 1), r, over=0)
+             + f"M{x - h * .075:.1f},{base - .5:.1f} h{-h * .06:.1f} M{x + h * .065:.1f},{base - .5:.1f} h{h * .065:.1f} ", max(1.6, h * .06), INK)]
+    coat = [(x - sw, sh + h * .035), (x - sw * .45, sh), (x + sw * .45, sh), (x + sw, sh + h * .035), (x + hw, hem), (x - hw, hem)]
+    lsh, rsh = (x - sw * .92, sh + h * .06), (x + sw * .92, sh + h * .06)
+    right = {1: (x + sw + h * .13, sh - h * .12), -1: (x + sw + h * .12, sh + h * .22)}.get(arm, (x + sw + h * .035, sh + h * .3))
+    arms = ((lsh, (x - sw - h * .035, sh + h * .3)), (rsh, right))
+    for a, b in arms:
+        o += [L(stroke(a, b, r, over=0, bow=.05, jit=0), col, aw), C(b[0], b[1], aw * .55, SKIN[skin])]
+    o.append(wash(coat, col, r, .5, max(.3, h * .01)))
+    line = edges(coat, r, over=.6) + stroke((x + r.uniform(-.01, .02) * h, sh + h * .03), (x + h * .01, hem), r, over=0)
+    for a, b in arms:        # the outer line of each sleeve
+        k = (-1 if b[0] < x else 1) * aw * .5
+        line += stroke((a[0] + k, a[1]), (b[0] + k, b[1]), r, over=0, bow=.05)
+    o.append(pen(line, lw))
+    o += [blob(x, hy, hr, hr * 1.08, SKIN[skin], 8, .04),
+          P(f"M{x - hr * 1.08:.1f},{hy + hr * .15:.1f} A{hr * 1.08:.1f},{hr * 1.12:.1f} 0 0 1 {x + hr * 1.08:.1f},{hy + hr * .15:.1f} "
+            f"Q{x + hr * .3:.1f},{hy - hr * .55:.1f} {x - hr * .5:.1f},{hy - hr * .2:.1f} Q{x - hr * .9:.1f},{hy - hr * .1:.1f} {x - hr * 1.08:.1f},{hy + hr * .15:.1f}Z", hair),
+          pen(loop(x, hy, hr * 1.04, hr * 1.12, r), lw)]
+    if h >= 44:              # big enough to have a face
+        o.append(C(x - hr * .34, hy + hr * .24, hr * .09, PEN) + C(x + hr * .38, hy + hr * .24, hr * .09, PEN)
+                 + pen(f"M{x - hr * .26:.1f},{hy + hr * .56:.1f} q{hr * .3:.1f},{hr * .22:.1f} {hr * .6:.1f},0", lw * .8))
     return "".join(o)
 
 
@@ -272,221 +424,242 @@ def mark():
 def _terrace_house(xl, slope, i):
     w = 74
     xr = xl + w
+    r = _rnd(xl, i, w)
     base_r, base_l = slope(xr), slope(xl)
     eaves = base_r - 100
     stone = (STONE, "#F6E7C6", "#E9D3A6")[i % 3]
     dcol = (DOOR, MID, DOOR, GREEN, DOOR, "#E69B72")[i % 6]
     lit = ((1, 0, 1), (0, 1, 1), (1, 1, 0), (0, 0, 1), (1, 0, 0), (1, 1, 1))[i % 6]
     extra = ("box", None, "cat", None, "box", None, None, "box", None)[i % 9]
-    o = [
-        chimney(xl - 8, eaves - 52, 16, 28),
-        # the wall, with a shadow under the eaves and a few courses of stone picked out
-        W(xl, eaves, w, base_l - eaves + 4, stone, .7),
-        R(xl, eaves, w, 5, SHADE, extra=' opacity=".55"'),
-        strokes(xl + 4, eaves + 8, w - 12, base_r - eaves - 12, 9, SHADE, 1, .7, 0, (4, 9)),
-        ink(f"M{xl + .5:.1f},{eaves + 2:.1f} V{base_l + 2:.1f}", 1.1, LINE, .28),
-        # the roof slope, its slates, ridge and gutter
-        W(xl - 2, eaves - 29, w + 4, 31, ROOF, .7),
-        slates(xl - 1, eaves - 28, w + 2, 28, 5),
-        R(xl - 2, eaves - 31, w + 4, 3.4, INK, rx=1.4),
-        R(xl - 3, eaves, w + 6, 2.6, "#0F3A30", rx=1.2),
-        ink(f"M{xr - 3:.1f},{eaves + 2.6:.1f} V{base_r - 2:.1f}", 1.6, "#0F3A30", .8),
-        window(xl + 10, eaves + 15, 19, 26, lit[0], stone),
-        window(xr - 32, eaves + 15, 19, 26, lit[1], stone, extra="cat" if extra == "cat" else None),
-        window(xl + 9, eaves + 58, 22, 28, lit[2], stone, extra="box" if extra == "box" else None),
-        door(xr - 32, base_r - 37, 19, 44, dcol),
-    ]
+    lean = r.uniform(-.9, .9)
+    wall = [(xl + lean, eaves), (xr + lean, eaves), (xr, base_r + 6), (xl, base_l + 6)]
+    roof = [(xl - 2 + lean, eaves + 1), (xl + 2 + lean, eaves - 30), (xr + lean, eaves - 30), (xr + 3 + lean, eaves + 1)]
+    o = [chimney(xl - 8, eaves - 55, 16, 31), wash(wall, stone, r, 1.1, .8), wash(roof, ROOF, r, 1.0, .7),
+         pen(slates(xl, eaves - 29, w, 29, 5, r) + hatch(xl + 1, eaves + 4.5, w - 2, 5, r, gap=3.4, slant=.7), .9, PEN, .6),
+         pen(bricks(xl + 5, eaves + 14, w - 10, base_r - eaves - 24, 7, r), 1, BRICK, .9)]
+    out = (stroke(roof[1], roof[2], r) + stroke(roof[0], roof[1], r, over=.6) + stroke(roof[3], roof[2], r, over=.6)
+           + stroke((xl - 3, eaves + 1), (xr + 3, eaves + 1), r, over=1) + stroke((xl - 2, eaves + 3.8), (xr + 3, eaves + 3.8), r, over=.6)
+           + stroke(wall[0], wall[3], r, over=0) + stroke(wall[1], wall[2], r, over=0)
+           + stroke((xr - 4, eaves + 4), (xr - 4.5, base_r), r, over=0))
+    o.append(pen(out, 1.7))
+    j = lambda: r.uniform(-1.2, 1.2)
+    o += [window(xl + 10 + j(), eaves + 15 + j(), 19, 26, lit[0]),
+          window(xr - 32 + j(), eaves + 15 + j(), 19, 26, lit[1], extra="cat" if extra == "cat" else None),
+          window(xl + 9 + j(), eaves + 58 + j(), 22, 28, lit[2], extra="box" if extra == "box" else None),
+          door(xr - 32, base_r - 37, 19, 44, dcol)]
     if i % 3 == 1:      # a pot plant by the door
-        o.append(R(xr - 43, base_r - 5, 7, 8, EMBER, rx=1) + blob(xr - 39.5, base_r - 10, 6, 6, GREEN, 7, .2))
+        px, py = xr - 43, base_r - 3
+        o += [wash([(px, py), (px + 7, py), (px + 6, py + 8), (px + 1, py + 8)], EMBER, r, .3, .3), blob(px + 3.5, py - 5, 6, 6, GREEN, 7, .2),
+              pen(scallop(px + 3.5, py - 5, 6, 6, r, n=6) + edges([(px, py), (px + 1, py + 8), (px + 6, py + 8), (px + 7, py)], r, closed=False, over=.3), 1)]
     return "".join(o)
 
 
 def _mill(x, y):
     """A Stroud cloth mill: four storeys of stone, a slate roof, a stair tower and a stack."""
-    stone, dark = "#D4BF9C", "#B59F7C"
+    stone, dark, slate = "#D9C7A6", "#B59F7C", "#6E9C8E"
     w, h = 236, 84
-    o = [
-        # the stack, banded, with a flared cap
-        P(f"M{x + w + 26},{y + h + 4} L{x + w + 31},{y - 96} h12 L{x + w + 48},{y + h + 4}Z", "#C9A98B"),
-        R(x + w + 28.5, y - 101, 17, 6, dark, rx=1.5),
-        ink(f"M{x + w + 30.6},{y - 70} h12.8 M{x + w + 29.8},{y - 40} h14.6 M{x + w + 28.6},{y - 8} h17", 1.2, dark, .9),
-        # roof and walls
-        P(f"M{x - 5},{y + 1} L{x + 7},{y - 20} H{x + w - 7} L{x + w + 5},{y + 1}Z", "#4F8273"),
-        slates(x - 3, y - 19, w + 6, 19, 3, "#3C6F61", .8, 11),
-        R(x + 5, y - 22, w - 10, 3, "#3C6F61", rx=1.2),
-        W(x, y, w, h + 4, stone, .8),
-        R(x, y, w, 4, dark, extra=' opacity=".6"'),
-        ink(f"M{x + 2},{y + 23} h{w - 4} M{x + 2},{y + 44} h{w - 4} M{x + 2},{y + 65} h{w - 4}", .9, dark, .75),
-        strokes(x + 4, y + 6, w - 12, h - 8, 26, dark, .9, .6, 0, (3, 7)),
-    ]
-    panes, bars = {True: "", False: ""}, ""
+    r = _rnd(x, y, w)
+    arch = lambda ax, ay, aw, ah: f"M{ax:.1f},{ay + ah:.1f} v{-ah * .75:.1f} q{aw / 2:.1f},{-ah * .32:.1f} {aw:.1f},0 v{ah * .75:.1f}"
+    # the stack, banded, with a flared cap
+    sx = x + w + 26
+    stack = [(sx, y + h + 4), (sx + 5, y - 96), (sx + 17, y - 96), (sx + 22, y + h + 4)]
+    cap = quad(sx + 3, y - 102, 16, 6)
+    o = [wash(stack, "#D2B49A", r, .8, .5), wash(cap, dark, r, .4, .3),
+         pen(hatch(sx + 12.5, y - 92, 7, h + 92, r, gap=5, slant=.35), .9, PEN_MID, .55),
+         pen(stroke(stack[0], stack[1], r) + stroke(stack[3], stack[2], r) + edges(cap, r, over=.8)
+             + "".join(stroke((sx + a, y + k), (sx + 22 - a, y + k), r, over=0) for a, k in ((4.4, -70), (3.6, -40), (2.5, -8))), 1.4, PEN_MID)]
+    # roof and walls
+    roof = [(x - 5, y + 1), (x + 7, y - 20), (x + w - 7, y - 20), (x + w + 5, y + 1)]
+    wall = quad(x, y, w, h + 4)
+    fine = (slates(x - 3, y - 19, w + 6, 19, 3, r, inset=11) + hatch(x + 1, y + 2, w - 2, 4.5, r, gap=4, slant=.7)
+            + "".join(stroke((x + 2, y + k), (x + w - 2, y + k), r, over=0, bow=.004) for k in (23, 44, 65)))
+    o += [wash(roof, slate, r, .8, .6), wash(wall, stone, r, 1, .7), pen(fine, .9, PEN_MID, .65)]
+    lit, unlit, lines = "", "", ""
     for row in range(4):
         for col in range(13):
-            wx, wy = x + 9 + col * 17.2, y + 7.5 + row * 21
+            wx, wy = x + 9 + col * 17.2 + r.uniform(-.5, .5), y + 7.5 + row * 21 + r.uniform(-.5, .5)
             if 97 < wx - x < 135:
                 continue
-            on = (row * 5 + col * 3) % 4 != 0
-            panes[on] += f"M{wx:.1f},{wy + 12:.1f} v-9 q3.4,-3.6 6.8,0 v9Z "
-            bars += f"M{wx + 3.4:.1f},{wy + 1.6:.1f} v10.4 M{wx:.1f},{wy + 7:.1f} h6.8 "
-    o += [P(panes[True], GLOW), P(panes[False], "#7C9C90"), ink(bars, .7, stone, .9)]
+            a = arch(wx, wy, 6.8, 12)
+            if (row * 5 + col * 3) % 4:
+                lit += a + "Z "
+            else:
+                unlit += a + "Z "
+            lines += a + f" M{wx - .9:.1f},{wy + 12.6:.1f} h8.6 "
+    o += [P(lit, GLOW), P(unlit, "#8FB3A7"), pen(lines, .9, PEN_MID),
+          pen(edges(roof, r, closed=False) + stroke((x - 6, y + 1), (x + w + 6, y + 1), r, over=1)
+              + stroke(wall[0], wall[3], r, over=0) + stroke(wall[1], wall[2], r, over=0), 1.5, PEN_MID)]
     # the stair tower, with its clock
     tx = x + 100
-    o += [P(f"M{tx - 3},{y - 28} L{tx + 18},{y - 52} L{tx + 39},{y - 28}Z", "#4F8273"),
-          L(f"M{tx + 18},{y - 52} v-9", "#3C6F61", 1.6), C(tx + 18, y - 62, 2, SUN),
-          W(tx, y - 28, 36, h + 32, "#DCC8A6", .7), R(tx, y - 28, 36, 4, dark, extra=' opacity=".6"'),
-          C(tx + 18, y - 10, 7.5, FRAME), C(tx + 18, y - 10, 7.5, "none", f' stroke="{dark}" stroke-width="1.2"'),
-          ink(f"M{tx + 18},{y - 10} v-4.6 M{tx + 18},{y - 10} l3.4,2", 1, LINE),
-          P(f"M{tx + 12},{y + h + 4} v-17 q6,-7 12,0 v17Z", "#6E5038")]
-    for k in range(3):
-        o.append(P(f"M{tx + 14.2},{y + 21 + k * 21} v-9 q3.8,-4 7.6,0 v9Z", GLOW if k != 1 else "#7C9C90"))
+    tq, tcap = quad(tx, y - 28, 36, h + 32), [(tx - 3, y - 28), (tx + 18, y - 52), (tx + 39, y - 28)]
+    lights = [arch(tx + 14.2, y + 9 + k * 21, 7.6, 12) for k in range(3)]
+    entry = arch(tx + 12, y + h - 14, 12, 18)
+    o += [wash(tcap, slate, r, .7, .5), wash(tq, "#E2D0AF", r, .8, .6), blob(tx + 18, y - 10, 7.4, 7.4, "#FFFDF6", 8, .03),
+          P(entry + "Z", "#7A5A40"), P("".join(a + "Z " for a in lights), GLOW),
+          pen(edges(tcap, r, closed=False) + stroke((tx - 4, y - 28), (tx + 40, y - 28), r, over=1) + stroke(tq[0], tq[3], r, over=0)
+              + stroke(tq[1], tq[2], r, over=0) + loop(tx + 18, y - 10, 7.6, 7.6, r)
+              + f"M{tx + 18},{y - 10} v-4.6 M{tx + 18},{y - 10} l3.4,2 M{tx + 18},{y - 52} v-9 " + entry + " " + " ".join(lights), 1.3, PEN_MID),
+          C(tx + 18, y - 62, 2, SUN)]
     return "".join(o)
 
 
 def _viaduct(x, y, n, far):
     """A railway viaduct across the valley, a long way off, with a short train on it."""
-    span, o = 31, []
-    deck = f"M{x},{y} h{span * n} v9 h{-span * n}Z "
-    arches = "".join(f"M{x + k * span + 4},{y + 44} v-24 q{(span - 8) / 2:.1f},-17 {span - 8},0 v24Z " for k in range(n))
-    o.append(f'<path d="M{x},{y + 7} h{span * n} v37 h{-span * n}Z {arches}" fill="{far}" fill-rule="evenodd"/>')
-    o.append(P(deck, far))
-    o.append(ink(f"M{x},{y + 9.5} h{span * n}", 1, "#7FA897", .8))
+    span, r = 31, _rnd(x, y, n)
+    holes = "".join(f"M{x + k * span + 4},{y + 44} v-24 q{(span - 8) / 2:.1f},-17 {span - 8},0 v24Z " for k in range(n))
+    o = [f'<path d="M{x},{y} h{span * n} v44 h{-span * n}Z {holes}" fill="{far}" fill-rule="evenodd"/>']
+    d = stroke((x, y), (x + span * n, y), r, bow=.003) + stroke((x, y + 8.5), (x + span * n, y + 8.5), r, bow=.003)
+    for k in range(n):
+        ax = x + k * span + 4 + r.uniform(-.5, .5)
+        d += f"M{ax:.1f},{y + 44} v-24 q{(span - 8) / 2:.1f},{-17 + r.uniform(-1, 1):.1f} {span - 8},0 v24 "
     tx = x + span * 1.3
-    for k, c in enumerate(("#B4381F", "#E6DDC2", "#E6DDC2")):
-        o.append(R(tx + k * 25, y - 9, 23, 9, c, rx=1.6))
-        o.append(ink(f"M{tx + k * 25 + 3},{y - 5.5} h17", 1.6, "#5F8F80", .9))
-    return "".join(o)
+    for k, c in enumerate((DOOR, "#E6DDC2", "#E6DDC2")):
+        q = quad(tx + k * 25, y - 9.5, 23, 9)
+        o.append(wash(q, c, r, .4, .3))
+        d += edges(q, r, over=.6) + stroke((tx + k * 25 + 3, y - 6), (tx + k * 25 + 20, y - 6), r, over=0)
+    return "".join(o) + pen(d, 1.1, PEN_FAR)
 
 
 def _sheep(x, y, s=1.0, flip=1):
-    return (blob(x, y, 7 * s, 4.6 * s, CREAM, 8, .12) + blob(x + 6.4 * s * flip, y - 1.6 * s, 2.6 * s, 2.3 * s, INK, 6, .1)
-            + ink(f"M{x - 3 * s:.1f},{y + 3.6 * s:.1f} v{3.4 * s:.1f} M{x + 3 * s:.1f},{y + 3.6 * s:.1f} v{3.4 * s:.1f}", 1.3 * s, INK))
+    r = _rnd(x, y, s)
+    return (pen(f"M{x - 3 * s:.1f},{y + 3 * s:.1f} v{4 * s:.1f} M{x + 3 * s:.1f},{y + 3 * s:.1f} v{4 * s:.1f}", 1.3 * s, PEN)
+            + blob(x, y, 7 * s, 4.6 * s, CREAM, 8, .12) + blob(x + 6.6 * s * flip, y - 1.6 * s, 2.6 * s, 2.3 * s, INK, 6, .1)
+            + pen(scallop(x, y, 7 * s, 4.6 * s, r, n=8, puff=.22), 1.0 * s, PEN))
+
+
+def _bicycle(bx, by):
+    r = _rnd(bx, by)
+    d = (loop(bx - 9, by - 7, 6.5, 6.5, r) + loop(bx + 9, by - 7, 6.5, 6.5, r)
+         + f"M{bx - 9},{by - 7} l6,-9 h9 l3,9 M{bx - 3},{by - 16} l5,9 h-11 M{bx + 6},{by - 16} l-1.5,-3.5 h4 M{bx - 4},{by - 18} h4 ")
+    return f'<g transform="rotate(-18 {bx:.1f} {by:.1f})">{pen(d, 1.4)}</g>'
 
 
 def hero():
     """Morning over a Stroud valley: a terrace climbing the hill, a mill and the canal below."""
     sx, sy = 1180, 470
-    o = []
-    for r, col in ((900, "#DCEEE6"), (680, "#E6F1E3"), (480, "#F0F3DE"),
-                   (320, "#FAEFD4"), (190, EMBER), (138, SUN), (92, GLOW)):
-        o.append(C(sx, sy, r, col))
-    # a few fine rays, and birds
+    r = _rnd(16, 9, 0)
+    o = [C(sx, sy, rr, col) for rr, col in ((900, "#DCEEE6"), (680, "#E6F1E3"), (480, "#F0F3DE"), (320, "#FAEFD4"))]
+    o += [C(sx, sy, 190, EMBER), C(sx + 3, sy - 2, 138, SUN), C(sx - 2, sy + 3, 92, GLOW),
+          pen(loop(sx, sy, 193, 193, r, amp=.008), 2, RUST, .75)]
     rays = ""
     for k in range(28):
-        a = math.pi * (0.94 + k * 0.047)
-        r0, r1 = 202 + (k % 3) * 7, 226 + (k % 4) * 9
-        rays += f"M{sx + math.cos(a) * r0:.1f},{sy + math.sin(a) * r0:.1f} L{sx + math.cos(a) * r1:.1f},{sy + math.sin(a) * r1:.1f} "
-    o.append(ink(rays, 2.2, EMBER, .5))
-    o.append(L("M905,360 q8,-10 16,0 q8,-10 16,0 M965,318 q7,-9 14,0 q7,-9 14,0 "
-               "M880,300 q6,-8 12,0 q6,-8 12,0", BIRD, 3))
+        a = math.pi * (0.94 + k * 0.047) + r.uniform(-.012, .012)
+        r0, r1 = 204 + r.uniform(0, 12), 228 + r.uniform(0, 30)
+        rays += stroke((sx + math.cos(a) * r0, sy + math.sin(a) * r0), (sx + math.cos(a) * r1, sy + math.sin(a) * r1), r, over=0, bow=.04)
+    o.append(pen(rays, 2, RUST, .6))
+    o.append(pen("M905,360 q8,-10 16,0 q8,-10 16,0 M965,318 q7,-9 14,0 q7,-9 14,0 M880,300 q6,-8 12,0 q6,-8 12,0", 2.6, BIRD))
 
     # ---- the far side of the valley: woods on the tops, fields, a church, two terraces
-    far, far_d, far_l = "#A9CDBC", "#8FBBA8", "#BBD9CA"
-    o.append(P("M0,712 C180,650 360,640 560,688 S900,640 1100,668 S1420,596 1600,640 V900 H0Z", far))
-    # woods on the tops: green canopies with a lit side and a shadow under them, so they read as trees
-    wood, wood_l, wood_d = "#7FB596", "#A3D0B2", "#5E9A7C"
-    woods = ((262, 668, 13), (282, 661, 17), (308, 657, 20), (336, 660, 16), (360, 668, 12),
-             (846, 668, 10), (862, 662, 13), (882, 666, 10),
-             (984, 664, 11), (1004, 659, 15), (1028, 659, 17), (1054, 666, 12))
-    o.append(ink("M250,679 h122 M838,675 h54 M974,675 h92", 3.2, wood_d, .55))
-    for x, y, r in woods:
-        o.append(blob(x, y, r, r * .82, wood, 8, .16))
-    for x, y, r in woods:
-        o.append(blob(x - r * .28, y - r * .3, r * .46, r * .36, wood_l, 6, .2))
-    o.append(ink("M120,702 C230,676 330,676 430,700 M470,694 C540,712 640,700 700,676 M560,740 C660,700 800,690 930,700 "
-                 "M40,742 C120,722 200,716 300,724", 2.2, far_d, .75))
-    o.append(strokes(40, 690, 1000, 70, 46, far_l, 1.6, .8, -.08, (10, 22)))
+    far, far_l = "#A9CDBC", "#BBD9CA"
+    ridge = "M0,712 C180,650 360,640 560,688 S900,640 1100,668 S1420,596 1600,640"
+    o += [P(ridge + " V900 H0Z", far), pen(ridge, 1.5, PEN_FAR)]
+    for x, y, rr in ((262, 668, 13), (360, 668, 12), (282, 661, 17), (336, 660, 16), (308, 657, 20),
+                     (846, 668, 10), (882, 666, 10), (862, 662, 13),
+                     (984, 664, 11), (1054, 666, 12), (1004, 659, 15), (1028, 659, 17)):
+        o += [blob(x, y, rr, rr * .82, "#7FB596", 8, .16), blob(x - rr * .28, y - rr * .3, rr * .46, rr * .36, "#A3D0B2", 6, .2),
+              pen(scallop(x, y, rr, rr * .82, _rnd(x, y), n=5, a0=math.pi * .95, sweep=math.pi * 1.1), 1.1, PEN_FAR)]
+    o.append(pen("M120,702 C230,676 330,676 430,700 M470,694 C540,712 640,700 700,676 M560,740 C660,700 800,690 930,700 "
+                 "M40,742 C120,722 200,716 300,724", 1.3, PEN_FAR, .9))
+    o.append(strokes(40, 690, 1000, 70, 46, far_l, 1.6, .9, -.08, (10, 22)))
     # the church
     cx, cy = 918, 648
-    o += [R(cx, cy - 2, 32, 18, "#E6DDC2"), P(f"M{cx - 2},{cy - 1} L{cx + 16},{cy - 15} L{cx + 34},{cy - 1}Z", "#5F8F80"),
-          R(cx + 30, cy - 20, 14, 38, "#EFE6CC"), P(f"M{cx + 28},{cy - 19} L{cx + 37},{cy - 58} L{cx + 46},{cy - 19}Z", "#5F8F80"),
-          L(f"M{cx + 37},{cy - 58} v-8 M{cx + 34},{cy - 62} h6", "#5F8F80", 1.4), R(cx + 34.5, cy - 9, 5, 8, "#5F8F80", rx=2.4),
-          R(cx + 6, cy + 3, 4, 8, "#5F8F80", rx=2), R(cx + 17, cy + 3, 4, 8, "#5F8F80", rx=2)]
+    rc = _rnd(cx, cy)
+    nave, nroof = quad(cx, cy - 2, 32, 18), [(cx - 2, cy - 1), (cx + 16, cy - 15), (cx + 34, cy - 1)]
+    tower, spire = quad(cx + 30, cy - 20, 14, 38), [(cx + 28, cy - 19), (cx + 37, cy - 58), (cx + 46, cy - 19)]
+    o += [wash(nave, "#E6DDC2", rc, .6, .5), wash(nroof, "#7FA99B", rc, .6, .5), wash(tower, "#EFE6CC", rc, .6, .5), wash(spire, "#7FA99B", rc, .6, .5),
+          pen(edges(nave, rc, over=1) + edges(nroof, rc, closed=False, over=1) + edges(tower, rc, over=1) + edges(spire, rc, closed=False, over=1)
+              + f"M{cx + 37},{cy - 58} v-8 M{cx + 34},{cy - 62} h6 M{cx + 34.5},{cy - 2} v-6 q2.5,-3 5,0 v6 "
+              + f"M{cx + 6},{cy + 11} v-6 q2,-2.5 4,0 v6 M{cx + 17},{cy + 11} v-6 q2,-2.5 4,0 v6 ", 1.2, PEN_MID)]
+    # two terraces across the valley
     for x0, y0, n, dy in ((70, 706, 8, -2.6), (360, 664, 8, 2.6)):
+        rt, d = _rnd(x0, y0), ""
+        x1, y1 = x0 + n * 19, y0 + (n - 1) * dy
+        o += [wash([(x0 - 1, y0), (x0 + 1, y0 - 7), (x1 - 1, y1 - 7), (x1 + 1, y1)], "#7FA99B", rt, .5, .4),
+              wash([(x0, y0), (x1, y1), (x1, y1 + 18), (x0, y0 + 18)], "#E6DDC2", rt, .5, .4)]
         for k in range(n):
             x, y = x0 + k * 19, y0 + k * dy
-            o.append(R(x + 1, y - 12, 4.5, 7, "#D2B983"))
-            o.append(P(f"M{x - 1},{y} l2,-7 h17 l2,7Z", "#5F8F80"))
-            o.append(R(x, y, 19, 18, "#E6DDC2"))
-            o.append(ink(f"M{x + .4:.1f},{y} v18", .8, "#B9AD8C", .9))
+            o.append(R(x + 1.5, y - 12, 4.5, 6, "#D2B983"))
             if k % 3 != 1:
                 o.append(R(x + 3.5, y + 4, 4.5, 6, GLOW))
-            o.append(R(x + 11.5, y + 9, 4, 9, ("#B4381F", "#00674E", "#5F8F80")[k % 3]))
+            o.append(R(x + 11.5, y + 9, 4, 9, (DOOR, MID, "#5F8F80")[k % 3]))
+            d += (stroke((x, y - 6), (x, y + 18), rt, over=.5) + stroke((x - 1, y), (x + 20, y), rt, over=.5) + stroke((x + 1, y - 7), (x + 18, y - 7), rt, over=.5)
+                  + edges(quad(x + 1.5, y - 12, 4.5, 5), rt, closed=False, over=.3) + edges(quad(x + 3.5, y + 4, 4.5, 6), rt, over=.3)
+                  + edges(quad(x + 11.5, y + 9, 4, 9), rt, closed=False, over=.3))
+        o.append(pen(d + stroke((x1, y1 - 6), (x1, y1 + 18), rt, over=.5), .9, PEN_FAR))
     o.append(_viaduct(96, 722, 9, "#C9BFA4"))
 
     # ---- the valley floor: fields and hedges, sheep, the canal, the mill
-    o.append(P("M0,776 C200,724 420,764 640,750 S1000,800 1240,836 V900 H0Z", "#6DAE8C"))
-    o.append(P("M0,790 C150,756 300,766 430,784 L300,900 H0Z", "#7BB896", ' opacity=".8"'))
+    floor = "M0,776 C200,724 420,764 640,750 S1000,800 1240,836"
+    o += [P(floor + " V900 H0Z", "#6DAE8C"), pen(floor, 1.5, PEN_MID, .85),
+          P("M0,790 C150,756 300,766 430,784 L300,900 H0Z", "#7BB896", ' opacity=".8"')]
     hedge = "#3F8A62"
-    o.append(ink("M0,806 C120,780 280,780 432,786 M432,786 C400,820 360,850 320,880 M150,778 C170,810 176,850 170,880", 5, hedge, .9))
+    o.append(L("M0,806 C120,780 280,780 432,786 M432,786 C400,820 360,850 320,880 M150,778 C170,810 176,850 170,880", hedge, 5, ' opacity=".9"'))
     for x, y in ((60, 794), (122, 786), (216, 783), (300, 784), (384, 787), (418, 806), (386, 838), (160, 812), (172, 850)):
-        o.append(blob(x, y, 9, 6.5, hedge, 7, .2))
-    o.append(strokes(20, 800, 420, 70, 40, "#5C9E7B", 1.6, .9, -.12, (8, 18)))
+        o += [blob(x, y, 9, 6.5, hedge, 7, .2), pen(scallop(x, y, 9, 6.5, _rnd(x, y), n=5, a0=math.pi * .9, sweep=math.pi * 1.2), 1.1, PEN_MID)]
+    o.append(strokes(20, 800, 420, 70, 40, "#4F9272", 1.5, .9, -.12, (8, 18)))
     for x, y, s, f in ((66, 812, .9, 1), (100, 822, .8, -1), (232, 806, .9, 1), (262, 818, .75, 1), (318, 806, .7, -1)):
         o.append(_sheep(x, y, s, f))
     # the canal, a footbridge and a narrowboat
-    water = "#BFE3DF"
-    o.append(P("M380,822 C520,802 720,802 912,826 L912,840 C720,816 520,816 388,836Z", water))
-    o.append(ink("M452,818 h22 M560,812 h30 M770,817 h26 M700,811 h14", 1.2, "#FFFFFF", .8))
-    o.append(ink("M388,836 C520,816 720,816 912,840", 1.6, "#4E9C7B", .8))
-    o += [R(596, 805, 62, 9, DOOR, rx=3), R(606, 798, 40, 8, CREAM, rx=1.5), R(610, 800, 5, 4, PANE), R(620, 800, 5, 4, PANE),
-          R(630, 800, 5, 4, PANE), ink("M596,812.5 h62", 1.4, INK, .5), R(648, 793, 3, 6, INK)]
-    o.append(P("M470,824 q26,-24 52,-5 v7 q-26,-17 -52,5Z", "#D4BF9C"))
-    o.append(ink("M470,818 q26,-24 52,-5", 1.4, "#B59F7C"))
+    o += [P("M380,822 C520,802 720,802 912,826 L912,840 C720,816 520,816 388,836Z", "#BFE3DF"),
+          pen("M452,818 h22 M560,812 h30 M770,817 h26 M700,811 h14", 1.2, "#FFFFFF", .85),
+          pen("M380,822 C520,802 720,802 912,826 M388,836 C520,816 720,816 912,840", 1.3, PEN_MID)]
+    rb = _rnd(596, 805)
+    hull, cabin = [(593, 805), (661, 805), (656, 814.5), (599, 814.5)], quad(606, 797.5, 40, 8)
+    o += [wash(hull, DOOR, rb, .5, .4), wash(cabin, CREAM, rb, .4, .3),
+          pen(edges(hull, rb, over=1) + edges(cabin, rb, closed=False, over=.8) + "".join(edges(quad(610 + k * 10, 800, 5, 3.6), rb, over=.3) for k in range(3))
+              + stroke((649.5, 797), (649.5, 791.5), rb, over=0), 1.2)]
+    o += [P("M470,824 q26,-24 52,-5 v7 q-26,-17 -52,5Z", "#D4BF9C"),
+          pen("M470,818 q26,-24 52,-5 M470,824 q26,-22 52,-4 M476,819 v-7 M487,811 v-7 M498,807 v-7 M509,808 v-7 M519,812 v-7 M474,811 q24,-20 47,-5", 1.2, PEN_MID)]
     o.append(_mill(548, 706))
     for x, base, h in ((176, 792, 54), (212, 798, 38), (40, 792, 46), (496, 806, 50), (524, 812, 34), (880, 826, 54)):
         o.append(tree(x, base, h))
     # smoke from one chimney
-    o.append(ink("M1071,632 q-12,-14 2,-26 q16,-12 4,-28 q-9,-13 6,-24", 9, "#FFFFFF", .5))
-    o.append(ink("M1071,632 q-12,-14 2,-26 q16,-12 4,-28 q-9,-13 6,-24", 3.5, "#FFFFFF", .5))
+    smoke = "q-12,-14 2,-26 q16,-12 4,-28 q-9,-13 6,-24"
+    o += [L("M1071,632 " + smoke, "#FFFFFF", 9, ' opacity=".55"'), pen("M1075,630 " + smoke, 1.1, PEN_FAR, .9)]
 
     # ---- the terrace, stepping up the hill
     slope = lambda x: 868 - (x - 900) * 0.326
     for i in range(9):
         o.append(_terrace_house(915 + i * 74, slope, i))
-    o.append(chimney(915 + 9 * 74 - 8, slope(1581) - 152, 16, 28))
-    # neighbours on the pavement, and a bicycle against a wall
-    o.append(person(1002, slope(1002) + 3, 34, DOOR, 0, arm=1))
-    o.append(person(1024, slope(1024) + 3, 23, SUN, 1))
-    o.append(person(1376, slope(1376) + 3, 34, MID, 2, arm=-1))
-    o.append(person(1396, slope(1396) + 3, 33, "#E69B72", 1, hair="#D9D2C4"))
-    bx, by = 1150, slope(1150) + 1
-    o.append(f'<g transform="rotate(-18 {bx} {by})" fill="none" stroke="{INK}" stroke-width="1.5" stroke-linecap="round">'
-             f'<circle cx="{bx - 9}" cy="{by - 7}" r="6.5"/><circle cx="{bx + 9}" cy="{by - 7}" r="6.5"/>'
-             f'<path d="M{bx - 9},{by - 7} l6,-9 h9 l3,9 M{bx - 3},{by - 16} l5,9 h-11 M{bx + 6},{by - 16} l-1.5,-3.5 h4 M{bx - 4},{by - 18} h4"/></g>')
+    o.append(chimney(915 + 9 * 74 - 8, slope(1581) - 155, 16, 31))
 
     # ---- the hill the street stands on, its pavement and kerb, gardens below
-    o.append(P("M520,900 C700,900 830,894 900,868 L1600,640 V900Z", GREEN))
-    o.append(P("M900,868 L1600,640 V652 L900,881Z", STONE_D))
-    o.append(ink("M900,880.5 L1600,651.5", 1.6, "#A8905F", .9))
-    slab = "".join(f"M{x},{slope(x) + 1:.1f} l1.6,10.6 " for x in range(930, 1600, 37))
-    o.append(ink(slab, 1, "#A8905F", .7))
+    o += [P("M520,900 C700,900 830,894 900,868 L1600,640 V900Z", GREEN), P("M900,868 L1600,640 V653 L900,882Z", STONE_D),
+          pen(wline([(898, 868.6), (1602, 639.4)], r, .5, 60), 1.7), pen(wline([(898, 882), (1602, 652.6)], r, .6, 60), 1.3),
+          pen("".join(f"M{x + r.uniform(-3, 3):.1f},{slope(x) + 1.5:.1f} l{r.uniform(.8, 2.4):.1f},11 " for x in range(930, 1600, 37)), 1, PEN, .5)]
+    # neighbours on the pavement, and a bicycle against a wall
+    o += [person(998, slope(998) + 8, 35, DOOR, 0, arm=1), person(980, slope(980) + 8, 24, SUN, 1),
+          person(1376, slope(1376) + 8, 35, MID, 2, arm=-1), person(1397, slope(1397) + 8, 34, "#E69B72", 1, hair="#D9D2C4"),
+          _bicycle(1150, slope(1150) + 6)]
     o.append(L("M1040,900 C1200,866 1420,800 1600,716 M1250,900 C1380,872 1500,838 1600,792", "#499357", 4))
-    o.append(strokes(960, 800, 620, 96, 60, "#2F6C3F", 1.6, .7, -.34, (8, 18)))
+    o.append(strokes(960, 800, 620, 96, 60, "#245239", 1.4, .7, -.34, (8, 18)))
     # a washing line in the garden
     lx, ly = 1296, 806
-    o += [L(f"M{lx},{ly + 44} v-46 M{lx + 118},{ly + 4} v-44", "#6E5038", 3),
-          ink(f"M{lx},{ly} Q{lx + 60},{ly - 8} {lx + 118},{ly - 38}", 1.2, INK, .8)]
+    rw = _rnd(lx, ly)
+    o += [tube((lx, ly + 44), (lx, ly - 2), 3.4, "#8A6A4A", rw, 1.1, closed=False), tube((lx + 118, ly + 4), (lx + 118, ly - 40), 3.4, "#8A6A4A", rw, 1.1, closed=False),
+          pen(f"M{lx},{ly} Q{lx + 60},{ly - 8} {lx + 118},{ly - 38}", 1.2)]
     for k, (c, wd, hg) in enumerate(((CREAM, 15, 19), (DOOR, 12, 15), (SUN, 17, 13), (CREAM, 10, 17), ("#7BBABB", 14, 16))):
         px = lx + 10 + k * 21
         py = ly - 1.5 - (k * 21 + 10) * .28 - (0 if k < 2 else (k - 1) * 1.6)
-        o.append(f'<g transform="rotate(-16 {px} {py})">{W(px, py, wd, hg, c, .8)}</g>')
+        q = [(px, py), (px + wd, py), (px + wd * rw.uniform(.9, 1.12), py + hg), (px - wd * rw.uniform(-.06, .12), py + hg)]
+        o.append(f'<g transform="rotate(-16 {px:.1f} {py:.1f})">{wash(q, c, rw, .5, .5)}{pen(edges(q, rw, over=.8), 1.1)}</g>')
     for x, base, h in ((1206, 872, 62), (1250, 878, 42), (1476, 800, 70), (1520, 808, 46), (1008, 906, 48)):
         o.append(tree(x, base, h, GREEN_D, "#2F6C3F", "#499357"))
     # ---- the near bank: long grass and flowers
-    o.append(P("M0,866 C300,836 620,888 900,890 S1340,880 1600,820 V900 H0Z", GREEN_D))
-    k = _rnd(1, 2, 3)
+    bank = "M0,866 C300,836 620,888 900,890 S1340,880 1600,820"
+    o += [P(bank + " V900 H0Z", GREEN_D), pen(bank, 1.6, PEN, .8)]
     pts = []
     for _ in range(46):
-        x = k.uniform(0, 1600)
-        y = 866 + 22 * math.sin(x / 190) + k.uniform(4, 30)
+        x = r.uniform(0, 1600)
+        y = 866 + 22 * math.sin(x / 190) + r.uniform(4, 30)
         if x > 900:
-            y = 890 - (x - 900) * .1 + k.uniform(2, 14)
-        pts.append((x, min(898, y + 10), k.uniform(.9, 1.5)))
+            y = 890 - (x - 900) * .1 + r.uniform(2, 14)
+        pts.append((x, min(898, y + 10), r.uniform(.9, 1.5)))
     o.append(tufts(pts, "#3F8A52"))
     for _ in range(26):
-        x = k.uniform(0, 900)
-        y = 880 + k.uniform(0, 16)
-        o.append(C(x, y, k.uniform(1.6, 2.6), (CREAM, SUN, CREAM, EMBER)[int(k.random() * 4)]))
+        x, y = r.uniform(0, 900), 874 + r.uniform(0, 12)
+        o.append(pen(f"M{x:.1f},{y:.1f} q{r.uniform(-2, 2):.1f},5 {r.uniform(-1, 1):.1f},10", 1.1, "#3F8A52")
+                 + C(x, y, r.uniform(1.8, 2.8), (CREAM, SUN, CREAM, EMBER)[int(r.random() * 4)]))
     return svg("0 0 1600 900", o, extra=' preserveAspectRatio="xMaxYMax slice"')
 
 
@@ -494,93 +667,115 @@ def hero():
 
 def _big_house(lit=False, door_col=DOOR, x=150, stone=STONE):
     w, eaves, base = 180, 118, 240
-    return "".join([
-        chimney(x + w - 58, eaves - 74, 24, 40),
-        P(f"M{x - 13},{eaves + 3} L{x + 20},{eaves - 62} H{x + w - 20} L{x + w + 13},{eaves + 3}Z", ROOF),
-        slates(x - 10, eaves - 59, w + 20, 60, 6, top_inset=31),
-        P(f"M{x - 13},{eaves + 3} L{x + 20},{eaves - 62} v6 L{x - 6},{eaves + 3}Z", "#0F3A30"),
-        P(f"M{x + w + 13},{eaves + 3} L{x + w - 20},{eaves - 62} v6 L{x + w + 6},{eaves + 3}Z", "#0F3A30"),
-        R(x + 18, eaves - 65, w - 36, 5, INK, rx=2),
-        W(x, eaves, w, base - eaves, stone, 1),
-        R(x, eaves, w, 7, SHADE, extra=' opacity=".55"'),
-        strokes(x + 6, eaves + 12, w - 22, base - eaves - 20, 16, SHADE, 1.3, .7, 0, (7, 15)),
-        R(x - 5, eaves, w + 10, 4, "#0F3A30", rx=2),
-        ink(f"M{x + w - 5},{eaves + 4} V{base - 3}", 2.4, "#0F3A30", .8),
-        window(x + 22, eaves + 20, 38, 34, lit, stone), window(x + w - 60, eaves + 20, 38, 34, lit, stone),
-        window(x + 22, eaves + 76, 38, 36, lit, stone, extra="box"), window(x + w - 60, eaves + 76, 38, 36, lit, stone),
-        door(x + w / 2 - 17, base - 60, 34, 60, door_col),
-    ])
+    r = _rnd(x, eaves, w)
+    roof = [(x - 13, eaves + 3), (x + 20, eaves - 62), (x + w - 20, eaves - 62), (x + w + 13, eaves + 3)]
+    wall = quad(x, eaves, w, base - eaves, r.uniform(-1, 1))
+    o = [chimney(x + w - 58, eaves - 77, 24, 43, s=1.4), wash(roof, ROOF, r, 1.6, 1.2), wash(wall, stone, r, 1.6, 1.2),
+         pen(slates(x - 10, eaves - 60, w + 20, 61, 6, r, inset=31) + hatch(x + 2, eaves + 8, w - 4, 8, r, gap=5, slant=.7), 1.1, PEN, .6),
+         pen(bricks(x + 8, eaves + 22, w - 16, base - eaves - 36, 12, r, 1.5), 1.2, BRICK, .9)]
+    out = (edges(roof, r, closed=False, over=2) + stroke((x - 15, eaves + 3), (x + w + 15, eaves + 3), r, over=1.5)
+           + stroke((x - 12, eaves + 7), (x + w + 12, eaves + 7), r, over=1) + stroke(wall[0], wall[3], r, over=0) + stroke(wall[1], wall[2], r, over=0)
+           + stroke((x + w - 7, eaves + 8), (x + w - 7.5, base - 2), r, over=0) + stroke((x + w - 10.5, eaves + 8), (x + w - 11, base - 2), r, over=0))
+    o.append(pen(out, 2.1))
+    o += [window(x + 22, eaves + 23, 38, 34, lit, s=1.35), window(x + w - 60, eaves + 22, 38, 34, lit, s=1.35),
+          window(x + 21, eaves + 78, 38, 36, lit, extra="box", s=1.35), window(x + w - 60, eaves + 79, 38, 36, lit, s=1.35),
+          door(x + w / 2 - 17, base - 58, 34, 58, door_col, s=1.35)]
+    return "".join(o)
 
 
 def _ground():
-    k = _rnd(4, 8, 0)
-    pts = [(k.uniform(4, 476), k.uniform(258, 296), k.uniform(.9, 1.4)) for _ in range(16)]
-    return (R(0, 236, 480, 64, GREEN) + R(0, 236, 480, 9, STONE_D) + ink("M0,245.5 h480", 1.2, "#A8905F", .8)
-            + ink("".join(f"M{x},237 l1.2,8 " for x in range(22, 480, 38)), 1, "#A8905F", .7)
-            + tufts(pts, GREEN_D, 1.6))
+    r = _rnd(4, 8, 0)
+    pts = [(r.uniform(4, 476), r.uniform(260, 296), r.uniform(.9, 1.4)) for _ in range(16)]
+    slab = "".join(f"M{x + r.uniform(-3, 3):.1f},237.5 l{r.uniform(.6, 2):.1f},8.5 " for x in range(22, 480, 38))
+    return (R(0, 236, 480, 64, GREEN) + R(0, 236, 480, 10.5, STONE_D)
+            + pen(wline([(-3, 236), (483, 236)], r, .7) + wline([(-3, 246.5), (483, 246.5)], r, .7), 1.6)
+            + pen(slab, 1, PEN, .5) + tufts(pts, GREEN_D, 1.6))
 
 
 def _backdrop(sky=SKY, sun=True):
+    r = _rnd(48, 30, 1)
     o = [R(0, 0, 480, 300, sky)]
     if sun:
-        o += [C(410, 62, 40, GLOW), C(410, 62, 26, SUN)]
-    o += [blob(96, 52, 30, 11, "#FFFFFF", 9, .12, ' opacity=".7"'), blob(124, 60, 24, 9, "#FFFFFF", 8, .12, ' opacity=".7"'),
-          blob(300, 34, 22, 8, "#FFFFFF", 8, .12, ' opacity=".6"')]
-    o.append(P("M0,214 C90,178 170,198 260,206 S420,168 480,190 V300 H0Z", GREEN_L))
-    o.append(ink("M30,214 C90,196 150,204 214,212 M300,204 C360,188 420,184 470,196", 3, "#7FC08A", .9))
-    for x, y, r in ((52, 206, 9), (68, 202, 11), (86, 207, 8), (392, 186, 10), (410, 182, 12), (430, 187, 9)):
-        o.append(blob(x, y, r, r * .85, "#7FC08A", 7, .16))
-    o.append(tree(36, 240, 70))
-    o.append(bush(128, 240, 34) + bush(352, 240, 30))
+        rays = ""
+        for k in range(14):
+            a = 2 * math.pi * k / 14 + r.uniform(-.06, .06)
+            e = r.uniform(50, 56)
+            rays += stroke((410 + math.cos(a) * 44, 62 + math.sin(a) * 44), (410 + math.cos(a) * e, 62 + math.sin(a) * e), r, over=0)
+        o += [blob(410, 62, 39, 39, GLOW, 10, .03), blob(411, 61, 26, 26, SUN, 9, .04), pen(loop(410, 62, 27, 27, r) + rays, 1.4, RUST, .8)]
+    o += [cloud(100, 60, 34), cloud(296, 40, 24)]
+    hill = "M0,214 C90,178 170,198 260,206 S420,168 480,190"
+    o += [P(hill + " V300 H0Z", GREEN_L), pen(hill, 1.5, PEN_MID, .9), pen("M30,214 C90,196 150,204 214,212 M300,204 C360,188 420,184 470,196", 1.2, PEN_MID, .6)]
+    for x, y, rr in ((52, 206, 9), (86, 207, 8), (68, 202, 11), (392, 186, 10), (430, 187, 9), (410, 182, 12)):
+        o += [blob(x, y, rr, rr * .85, "#7FC08A", 7, .16), pen(scallop(x, y, rr, rr * .85, _rnd(x, y), n=5, a0=math.pi * .95, sweep=math.pi * 1.1), 1.1, PEN_MID)]
+    o += [tree(36, 240, 70), bush(128, 240, 34), bush(352, 240, 30)]
     return o
 
 
-def _tick(x, y):
-    return C(x, y, 14, GREEN) + L(f"M{x - 6},{y} l4.5,4.5 l8,-9", CREAM, 3.2)
+def _tick(x, y, rad=14, fill=GREEN):
+    r = _rnd(x, y, rad)
+    return (blob(x, y, rad, rad, fill, 9, .04) + pen(loop(x, y, rad * 1.03, rad * 1.03, r), 1.5)
+            + pen(stroke((x - rad * .43, y), (x - rad * .1, y + rad * .34), r, over=0) + stroke((x - rad * .1, y + rad * .34), (x + rad * .48, y - rad * .32), r, over=.6), rad * .23, CREAM))
+
+
+def _key(k, fill=SUN, lw=1.8):
+    """A door key lying along the x axis, its bow at the origin."""
+    r = _rnd(k, 17, 72)
+    ro, ri = 17 * k, 8 * k
+    pts = [(16.4 * k, 4.5 * k), (52 * k, 4.5 * k), (52 * k, 15 * k), (59 * k, 15 * k), (59 * k, 4.5 * k), (62 * k, 4.5 * k), (62 * k, 12 * k),
+           (68.5 * k, 12 * k), (68.5 * k, 4.5 * k), (72 * k, 4.5 * k), (72 * k, -4.5 * k), (16.4 * k, -4.5 * k)]
+    return (C(0, 0, (ro + ri) / 2, "none", f' stroke="{fill}" stroke-width="{ro - ri:.1f}"') + wash(quad(15 * k, -4.5 * k, 57 * k, 9 * k), fill, r, .3, .3)
+            + wash(quad(52 * k, 4 * k, 7 * k, 11 * k), fill, r, .3, .3) + wash(quad(62 * k, 4 * k, 6.5 * k, 8 * k), fill, r, .3, .3)
+            + pen(edges(pts, r, closed=False, over=.8) + loop(0, 0, ro, ro, r, amp=.02) + loop(0, 0, ri, ri, r, amp=.03), lw))
+
+
+def _case(x, y, w, h, fill, r, lw=1.6):
+    """A toolbox or a suitcase: a box with a handle."""
+    return (pen(f"M{x + w * .26:.1f},{y + 1:.1f} v{-h * .34:.1f} h{w * .48:.1f} v{h * .34:.1f}", lw * 1.5) + box(x, y, w, h, fill, r, lw)
+            + pen(stroke((x + 1, y + h * .34), (x + w - 1, y + h * .34), r, over=0), lw * .7, PEN, .7))
 
 
 def scene(n):
     n = int(n)
+    r = _rnd(n, 48, 30)
     if n == 1:
         o = _backdrop() + [_big_house(), _ground()]
-        o.append(pop([R(84, 150, 7, 90, INK), R(54, 110, 68, 46, CREAM, rx=3),
-                      T(88, 130, "FOR", 14, DOOR), T(88, 147, "SALE", 14, DOOR)], 0.1))
-        o.append(pop(['<circle cx="240" cy="152" r="136" fill="none" stroke="#F9B281" '
+        o.append(pop([tube((87.5, 240), (87.5, 152), 7, "#6B5238", r, 1.4, closed=False),
+                      f'<g transform="rotate(-3 88 133)">{box(54, 110, 68, 46, CREAM, r, 1.8)}'
+                      f'{T(88, 130, "FOR", 14, DOOR)}{T(88, 147, "SALE", 14, DOOR)}</g>'], 0.1))
+        o.append(pop([f'<path d="{loop(240, 152, 136, 136, r, amp=.012, turns=1.0)}" fill="none" stroke="{SUN}" '
                       'stroke-width="9" stroke-linecap="round" stroke-dasharray="1 18"/>'], 0.5))
         label = "A house with a for-sale board, circled as it comes into the commons."
     elif n == 2:
         o = _backdrop() + [_big_house(), _ground()]
-        rungs = "".join(f"M{104 + k * 7.6:.1f},{240 - k * 22:.1f} l20,0 " for k in range(1, 6))
-        o.append(pop([L("M104,240 L146,118 M124,240 L166,118 " + rungs, INK, 4),
+        rungs = "".join(stroke((104 + k * 7.6, 240 - k * 22), (124 + k * 7.6, 240 - k * 22), r, over=1.5) for k in range(1, 6))
+        o.append(pop([pen(stroke((104, 240), (146, 118), r, over=2) + stroke((124, 240), (166, 118), r, over=2), 3.6), pen(rungs, 2.6),
                       person(134, 196, 46, MID, 2)], 0.1))
-        o.append(pop([R(356, 216, 46, 24, DOOR, rx=3), L("M368,216 v-9 h22 v9", INK, 4)], 0.3))
+        o.append(pop([_case(356, 216, 46, 24, DOOR, r)], 0.3))
         o.append(pop([_tick(60, 70), _tick(60, 108), _tick(60, 146)], 0.6))
         label = "The house with a ladder against it, a toolbox and three safety checks ticked off."
     elif n == 3:
         o = _backdrop() + [_big_house(lit=True), _ground()]
-        o.append(pop([R(338, 214, 26, 24, MID, rx=3), L("M345,214 v-6 h12 v6", INK, 3),
-                      person(384, 240, 58, SUN, 0), person(416, 240, 36, DOOR, 0)], 0.15))
-        o.append(pop([C(70, 84, 15, "none", ' stroke="#F9B281" stroke-width="8"'),
-                      L("M82,95 L118,131 M106,119 l-9,9 M116,129 l-7,7", SUN, 8)], 0.55))
+        o.append(pop([_case(338, 214, 26, 24, MID, r), person(384, 240, 58, SUN, 0), person(416, 240, 36, DOOR, 0)], 0.15))
+        o.append(pop([f'<g transform="translate(72 86) rotate(45)">{_key(.92)}</g>'], 0.55))
         label = "A parent and child arriving at the house with a suitcase. The windows are lit."
     elif n == 4:
         o = _backdrop() + [_big_house(lit=True), _ground()]
-        o.append(pop([R(366, 126, 38, 110, "#7BBABB"), T(385, 118, "100%", 13, INK)], 0.1))
-        o.append(pop([R(416, 139.75, 38, 96.25, DOOR), T(435, 132, "85–90%", 13, INK)], 0.4))
+        o.append(pop([box(366, 126, 38, 110, "#7BBABB", r, 1.7, .6), T(385, 118, "100%", 13, INK)], 0.1))
+        o.append(pop([box(416, 139.75, 38, 96.25, DOOR, r, 1.7, .6), T(435, 132, "85–90%", 13, INK)], 0.4))
         label = ("The house beside two bars: market rent at 100 per cent and the commons rent "
                  "at 85 to 90 per cent.")
     elif n == 5:
         o = _backdrop() + [_big_house(lit=True), _ground()]
-        o.append(pop([person(384, 240, 60, GREEN, 2), R(373, 178, 22, 6, INK, rx=3),
-                      R(400, 212, 34, 20, DOOR, rx=3), L("M409,212 v-7 h16 v7", INK, 3.5)], 0.15))
-        cal = [R(40, 60, 84, 78, CREAM, rx=5), R(40, 60, 84, 18, DOOR, rx=5), R(40, 70, 84, 8, DOOR)]
-        for k, (cx, cy) in enumerate(((64, 96), (100, 96), (64, 122), (100, 122))):
-            cal.append(C(cx, cy, 10, GREEN) + L(f"M{cx - 4.5},{cy} l3.3,3.3 l6,-7", CREAM, 2.6))
+        o.append(pop([person(384, 240, 60, GREEN, 2), pen("M372,183.5 q11,-7 23,-1.5 l5,2.5", 4.5, INK), _case(400, 212, 34, 20, DOOR, r)], 0.15))
+        cal = [box(40, 60, 84, 78, CREAM, r, 1.8), wash(quad(41, 61, 82, 17), DOOR, r, .4, .4),
+               pen(stroke((40, 78), (124, 78), r, over=0) + stroke((60, 54), (60, 66), r, over=0) + stroke((104, 54), (104, 66), r, over=0), 1.8)]
+        cal += [_tick(cx, cy, 10) for cx, cy in ((64, 98), (100, 98), (64, 122), (100, 122))]
         o.append(pop(cal, 0.5))
         label = "A steward with a toolbox walking to the house, and a calendar showing four visits a year."
     else:
-        o = [R(0, 0, 480, 300, GLOW), C(240, 128, 104, SUN),
-             P("M0,214 C90,178 170,198 260,206 S420,168 480,190 V300 H0Z", GREEN_L)]
+        hill = "M0,214 C90,178 170,198 260,206 S420,168 480,190"
+        o = [R(0, 0, 480, 300, GLOW), blob(240, 128, 104, 104, SUN, 14, .02), pen(loop(240, 128, 106, 106, r, amp=.012), 1.6, RUST, .7),
+             P(hill + " V300 H0Z", GREEN_L), pen(hill, 1.5, PEN_MID, .9)]
         o.append(pop([_big_house(True, MID, -36, "#F6E7C6")], 0.3))
         o.append(pop([_big_house(True, GREEN, 336, "#F6E7C6")], 0.6))
         o += [_big_house(lit=True), _ground()]
@@ -591,43 +786,57 @@ def scene(n):
 # --------------------------------------------------------------------------- the four floors
 
 def roof():
+    r = _rnd(640, 132, 1)
+    tri = [(4, 130), (320, 8), (636, 130)]
     return svg("0 0 640 132", [
-        chimney(452, 24, 46, 78),
-        P("M4,130 L320,8 L636,130Z", ROOF, ' stroke="#FFF8EA" stroke-width="3" stroke-linejoin="round"'),
-        slates(22, 14, 596, 113, 8, SLATE, .8, top_inset=292),
-        C(320, 86, 17, FRAME), C(320, 86, 13.5, GLOW), L("M320,72.5 v27 M306.5,86 h27", FRAME, 2.2),
+        chimney(452, 22, 46, 82, s=2.2),
+        wash(tri, ROOF, r, 1.2, 1.0),
+        pen(slates(22, 14, 596, 113, 8, r, inset=292), 1.5, PEN, .5),
+        pen(stroke(tri[0], tri[1], r, over=3, bow=.006) + stroke(tri[2], tri[1], r, over=3, bow=.006) + stroke((1, 129.5), (639, 129.5), r, over=0, bow=.002), 3),
+        blob(320, 86, 15, 15, GLOW, 9, .03),
+        pen(loop(320, 86, 16, 16, r) + stroke((320, 71), (320, 101), r, over=0) + stroke((305, 86), (335, 86), r, over=0), 2.2),
     ], cls="house-roof")
 
 
 def room(n):
+    """The small picture on each floor of the house. The top two floors are pale, so they are
+    drawn in dark ink; the lower two are dark green, so their lines are cream."""
     n = int(n)
+    r = _rnd(n, 150, 84)
     if n == 1:      # the attic window: the idea
-        o = [C(75, 42, 30, CREAM), C(75, 34, 11, DOOR),
-             P("M46.7,52 Q75,40 103.3,52 A30,30 0 0 1 46.7,52Z", GREEN),
-             L("M75,12 V72 M45,42 H105", ANCHOR, 2.5),
-             C(75, 42, 30, "none", f' stroke="{ANCHOR}" stroke-width="4"')]
+        o = [blob(75, 42, 30, 30, CREAM, 12, .02), blob(75, 33, 10.5, 10.5, DOOR, 9, .04),
+             P("M46.7,52 Q75,40 103.3,52 A30,30 0 0 1 46.7,52Z", GREEN), pen("M47,52 Q75,40 103,52", 1.6, ANCHOR),
+             pen(stroke((75, 12), (75, 72), r, over=0) + stroke((45, 42), (105, 42), r, over=0), 2.2, ANCHOR),
+             pen(loop(75, 42, 30.5, 30.5, r, amp=.02), 3.2, ANCHOR)]
     elif n == 2:    # the kitchen table: how it works
-        o = [L("M75,0 V16", ANCHOR, 2.5), P("M61,31 A14,14 0 0 1 89,31Z", SUN),
-             R(40, 50, 70, 6, ANCHOR), R(46, 56, 5, 24, ANCHOR), R(99, 56, 5, 24, ANCHOR),
-             R(21, 38, 5, 42, ANCHOR), R(21, 60, 19, 5, ANCHOR), R(35, 60, 4, 20, ANCHOR),
-             R(124, 38, 5, 42, ANCHOR), R(110, 60, 19, 5, ANCHOR), R(111, 60, 4, 20, ANCHOR),
-             R(69, 39, 11, 11, CREAM, rx=2), L("M80,42 h4 v5 h-4", CREAM, 2)]
+        shade, mug = [(61, 31), (66, 19), (84, 19), (89, 31)], quad(69, 39, 11, 11)
+        o = [pen(stroke((75, 0), (75, 18), r, over=0), 2, ANCHOR), wash(shade, SUN, r, .4, .4), pen(edges(shade, r, over=.8), 1.8, ANCHOR),
+             pen(stroke((23, 36), (24, 80), r, over=0) + stroke((23, 61), (40, 61), r, over=0) + stroke((38, 62), (39, 80), r, over=0)
+                 + stroke((127, 36), (126, 80), r, over=0) + stroke((127, 61), (110, 61), r, over=0) + stroke((112, 62), (111, 80), r, over=0), 3, ANCHOR),
+             pen(stroke((47, 54), (45, 80), r, over=0) + stroke((103, 54), (105, 80), r, over=0), 3, ANCHOR),
+             pen(stroke((38, 52), (112, 52), r, over=1.5), 4.4, ANCHOR),
+             wash(mug, CREAM, r, .3, .3), pen(edges(mug, r, over=.6) + "M80,42 q5,2.5 0,6 ", 1.6, ANCHOR),
+             pen("M72,35 q-2,-3 0,-5 M77,35 q-2,-3 0,-5", 1.2, ANCHOR, .7)]
     elif n == 3:    # the desk and the ledger: the finance
-        o = [R(26, 10, 40, 28, CREAM, rx=3), R(33, 24, 6, 9, DOOR), R(43, 18, 6, 15, SUN),
-             R(53, 21, 6, 12, MID),
-             R(30, 58, 92, 6, CREAM), R(36, 64, 5, 18, CREAM), R(111, 64, 5, 18, CREAM),
-             P("M50,58 V42 Q62,37 74,42 Q86,37 98,42 V58Z", CREAM), L("M74,42 V58", ANCHOR, 2),
-             L("M55,47 h14 M55,52 h14 M79,47 h14 M79,52 h14", "#7BBABB", 1.6)]
+        chart, book = quad(26, 10, 40, 28), "M50,58 V42 Q62,37 74,42 Q86,37 98,42 V58"
+        o = [wash(chart, CREAM, r, .5, .4), wash(quad(33, 24, 6, 9), DOOR, r, .2, .2), wash(quad(43, 18, 6, 15), SUN, r, .2, .2),
+             wash(quad(53, 21, 6, 12), MID, r, .2, .2), pen(edges(chart, r, over=1), 1.6, ANCHOR),
+             P(book + "Z", CREAM), pen(book + " M74,42 V58", 1.6, ANCHOR), pen("M55,47 h14 M55,52 h12 M79,47 h14 M79,52 h11", 1.3, "#6F9A8D"),
+             pen(stroke((38, 63), (37, 82), r, over=0) + stroke((113, 63), (114, 82), r, over=0), 3, CREAM),
+             pen(stroke((28, 60.5), (124, 60.5), r, over=1.5), 4.4, CREAM)]
         for k in range(3):
-            o.append(f'<ellipse cx="112" cy="{54 - k * 5}" rx="9" ry="3.6" fill="{SUN}" '
+            o.append(f'<ellipse cx="{112 + r.uniform(-.9, .9):.1f}" cy="{53.5 - k * 5}" rx="9" ry="3.6" fill="{SUN}" '
                      f'stroke="{ANCHOR}" stroke-width="1.4"/>')
     else:           # the boiler and the pipes: nuts and bolts
-        o = [L("M60,30 H98 V60 H134", SUN, 5), L("M60,58 H80 V84", EMBER, 5),
-             R(26, 14, 36, 58, CREAM, rx=7), C(44, 32, 9, SUN), L("M44,32 l5,-5", ANCHOR, 2.4),
-             R(36, 50, 16, 4, ANCHOR, rx=2), R(36, 58, 16, 4, ANCHOR, rx=2),
-             C(98, 30, 10, ANCHOR), C(98, 30, 10, "none", f' stroke="{CREAM}" stroke-width="3"'),
-             L("M98,20 V40 M88,30 H108", CREAM, 2.4),
-             P("M124,14 l9,5 v10 l-9,5 l-9,-5 v-10Z", CREAM), C(124, 24, 4, ANCHOR)]
+        boiler = quad(26, 14, 36, 58)
+        o = [pen(wline([(60, 30), (98, 30), (98, 60), (136, 60)], r, .5, 14), 4.6, SUN),
+             pen(wline([(60, 58), (80, 58), (80, 84)], r, .5, 14), 4.6, EMBER),
+             wash(boiler, CREAM, r, .5, .5), pen(edges(boiler, r, over=1), 1.8, ANCHOR),
+             blob(44, 32, 9, 9, SUN, 9, .04), pen(loop(44, 32, 9.3, 9.3, r) + "M44,32 l5,-5 ", 1.6, ANCHOR),
+             pen(stroke((36, 52), (52, 52), r, over=0) + stroke((36, 60), (52, 60), r, over=0), 3, ANCHOR),
+             blob(98, 30, 10, 10, ANCHOR, 9, .03),
+             pen(loop(98, 30, 10, 10, r, amp=.03) + stroke((98, 21), (98, 39), r, over=0) + stroke((89, 30), (107, 30), r, over=0), 2.2, CREAM),
+             P("M124,14 l9,5 v10 l-9,5 l-9,-5 v-10Z", CREAM), pen(loop(124, 24, 4, 4, r), 1.6, ANCHOR)]
     return svg("0 0 150 84", o, cls="room")
 
 
@@ -637,64 +846,74 @@ def _mini(x, base, s=1.0, lit=True, door_col=DOOR):
     """A small house: x is its centre, base its ground line."""
     w, h = 64 * s, 46 * s
     xl, top = x - w / 2, base - h
-    pane = GLOW if lit else PANE
-    o = [chimney(x + w * .2, top - 33 * s, 11 * s, 22 * s, 1),
-         P(f"M{xl - 7 * s:.1f},{top + 2:.1f} L{xl + 9 * s:.1f},{top - 28 * s:.1f} H{xl + w - 9 * s:.1f} L{xl + w + 7 * s:.1f},{top + 2:.1f}Z", ROOF),
-         slates(xl - 5 * s, top - 27 * s, w + 10 * s, 28 * s, 3, top_inset=14 * s),
-         R(xl + 8 * s, top - 30 * s, w - 16 * s, 3 * s, INK, rx=1.2 * s),
-         W(xl, top, w, h, STONE, .6 * s),
-         R(xl, top, w, 3.2 * s, SHADE, extra=' opacity=".6"'),
-         R(xl - 2.5 * s, top, w + 5 * s, 2.2 * s, "#0F3A30", rx=s)]
+    r = _rnd(x, base, s)
+    roof = [(xl - 7 * s, top + 2), (xl + 9 * s, top - 28 * s), (xl + w - 9 * s, top - 28 * s), (xl + w + 7 * s, top + 2)]
+    wall = quad(xl, top, w, h, r.uniform(-.6, .6) * s)
+    o = [chimney(x + w * .2, top - 35 * s, 11 * s, 24 * s, 1, s=s * .9), wash(roof, ROOF, r, 1.0 * s, .7 * s), wash(wall, STONE, r, 1.0 * s, .7 * s),
+         pen(slates(xl - 5 * s, top - 27 * s, w + 10 * s, 28 * s, 3, r, inset=14 * s) + hatch(xl + 1, top + 3.5 * s, w - 2, 4 * s, r, gap=3.2 * s, slant=.7), .9 * s, PEN, .6),
+         pen(edges(roof, r, closed=False, over=1.4 * s) + stroke((xl - 8 * s, top + 2), (xl + w + 8 * s, top + 2), r, over=1)
+             + stroke(wall[0], wall[3], r, over=0) + stroke(wall[1], wall[2], r, over=0) + stroke((xl - 2 * s, base), (xl + w + 2 * s, base), r, over=1.5), 1.6 * s)]
     for wx in (xl + 8 * s, xl + w - 22 * s):
-        o += [R(wx - 1.2 * s, top + 7.8 * s, 16.4 * s, 16.4 * s, FRAME, rx=.8), R(wx, top + 9 * s, 14 * s, 14 * s, pane),
-              L(f"M{wx + 7 * s:.1f},{top + 9 * s:.1f} v{14 * s:.1f} M{wx:.1f},{top + 16 * s:.1f} h{14 * s:.1f}", FRAME, 1.1 * s),
-              R(wx - 2 * s, top + 24.6 * s, 18 * s, 2.4 * s, SHADE, rx=.8)]
-    o.append(door(x - 7 * s, base - 25 * s, 14 * s, 25 * s, door_col, fanlight=False, step=False))
+        o.append(window(wx, top + 9 * s, 14 * s, 14 * s, lit, s=s * .85))
+    o.append(door(x - 7 * s, base - 25 * s, 14 * s, 25 * s, door_col, fanlight=False, step=False, s=s * .85))
     return "".join(o)
 
 
+def _disc(fill):
+    return blob(120, 100, 92, 92, fill, 14, .03)
+
+
+def _turf(x, y, w, r, fill=GREEN):
+    """A strip of grass for a small house to stand on."""
+    return wash(quad(x, y, w, 8), fill, r, .8, .8) + pen(wline([(x - 2, y), (x + w + 2, y)], r, .6, 30), 1.5)
+
+
+def _lines(x, y, w, n, r, gap=12, short=()):
+    """Lines of writing on a page: a wavering pen line for each."""
+    return "".join(wline([(x, y + k * gap), (x + (w * .72 if k in short else w), y + k * gap)], r, .7, 10) for k in range(n))
+
+
 def spot(name):
+    r = _rnd(len(name), ord(name[0]), 240)
     if name == "bought":
-        o = [C(120, 100, 92, SUN), R(40, 150, 160, 8, GREEN, rx=4), _mini(112, 152, 1.5), bush(184, 152, 26),
-             C(176, 56, 26, GREEN), L("M164,56 l8,8 l15,-17", CREAM, 6)]
+        o = [_disc(SUN), _turf(40, 150, 160, r), _mini(112, 152, 1.5), bush(184, 152, 26), _tick(176, 56, 26)]
     elif name == "held":
-        o = [C(120, 100, 92, MID), _mini(120, 150, 1.35),
-             C(120, 104, 78, "none", f' stroke="{CREAM}" stroke-width="9" stroke-dasharray="1 17" stroke-linecap="round"'),
-             R(60, 150, 120, 8, GREEN_L, rx=4)]
+        o = [_disc(MID), _mini(120, 150, 1.35),
+             f'<path d="{loop(120, 104, 78, 78, r, amp=.012, turns=1.0)}" fill="none" stroke="{CREAM}" stroke-width="9" stroke-dasharray="1 17" stroke-linecap="round"/>',
+             _turf(60, 150, 120, r, GREEN_L)]
     elif name == "let":
-        o = [C(120, 100, 92, SOFT), R(40, 150, 160, 8, GREEN, rx=4), _mini(104, 152, 1.45), bush(42, 152, 24),
-             f'<g transform="rotate(14 178 70)">{P("M150,52 h46 l14,18 l-14,18 h-46Z", CREAM)}'
-             f'{C(196, 70, 4.5, SOFT)}{L("M170,60 v18 M162,71 l8,8 l8,-8", DOOR, 4.5)}</g>']
+        tag = [(150, 52), (196, 52), (210, 70), (196, 88), (150, 88)]
+        o = [_disc(SOFT), _turf(40, 150, 160, r), _mini(104, 152, 1.45), bush(42, 152, 24),
+             f'<g transform="rotate(14 178 70)">{wash(tag, CREAM, r, .8, .6)}{pen(edges(tag, r) + loop(197, 70, 4.5, 4.5, r), 1.7)}'
+             f'{pen(stroke((170, 59), (170, 79), r, over=0) + stroke((162, 71), (170, 79), r, over=.5) + stroke((178, 71), (170, 79), r, over=.5), 4, DOOR)}</g>']
     elif name == "key":
-        key = (C(-46, 0, 25, "none", f' stroke="{SUN}" stroke-width="15"')
-               + R(-22, -8, 112, 16, SUN, rx=3) + R(56, 6, 13, 22, SUN, rx=2) + R(76, 6, 12, 15, SUN, rx=2))
-        o = [C(120, 100, 92, ANCHOR), f'<g transform="translate(124 96) rotate(-38)">{key}</g>',
-             L("M84,124 L70,160", CREAM, 3),
-             P("M50,170 L70,152 L90,170 V192 H50Z", CREAM), R(65, 176, 10, 16, DOOR)]
+        home = [(50, 170), (70, 152), (90, 170), (90, 192), (50, 192)]
+        o = [_disc(MID), f'<g transform="translate(124 96) rotate(-38) translate(-46 0)">{_key(1.9, SUN, 2.1)}</g>',
+             pen(stroke((84, 124), (70, 158), r, over=0), 1.6, CREAM),
+             wash(home, CREAM, r, .6, .5), wash(quad(65, 176, 10, 16), DOOR, r, .3, .3), pen(edges(home, r) + edges(quad(65, 176, 10, 16), r, closed=False, over=.4), 1.6)]
     elif name == "gift":
-        o = [C(120, 100, 92, ANCHOR), _mini(120, 92, 1.0),
-             R(66, 112, 108, 58, CREAM, rx=3), R(58, 92, 124, 24, STONE, rx=3),
-             R(111, 92, 18, 78, DOOR), R(58, 100, 124, 8, DOOR)]
+        o = [_disc(GLOW), _mini(120, 92, 1.0), box(66, 114, 108, 56, CREAM, r, 1.9), box(58, 92, 124, 24, STONE, r, 1.9),
+             wash(quad(111, 92, 18, 78), DOOR, r, .5, .5), wash(quad(58, 100, 124, 8), DOOR, r, .5, .5),
+             pen(stroke((111, 92), (111, 170), r, over=0) + stroke((129, 92), (129, 170), r, over=0) + stroke((58, 100), (182, 100), r, over=0)
+                 + stroke((58, 108), (182, 108), r, over=0), 1.4)]
     elif name == "press":
-        lines = "".join(R(124, 74 + k * 12, 54, 6, "#96B9AD", rx=3) for k in range(4))
-        lines += "".join(R(62, 128 + k * 12, 116, 6, "#96B9AD", rx=3) for k in range(3))
-        o = [C(120, 100, 92, MID),
-             f'<g transform="rotate(-7 120 100)">{R(48, 34, 144, 136, CREAM, rx=5)}'
-             f'{R(62, 48, 116, 15, ANCHOR, rx=2)}{R(62, 72, 52, 46, SUN, rx=2)}'
-             f'{_mini(88, 114, 0.5)}{lines}</g>']
+        page = (box(48, 34, 144, 136, CREAM, r, 1.9) + box(62, 48, 116, 15, ANCHOR, r, 1.4, .5) + box(62, 72, 52, 46, SUN, r, 1.4, .6) + _mini(88, 114, 0.5)
+                + pen(_lines(124, 77, 54, 4, r, 12, (3,)) + _lines(62, 131, 116, 3, r, 12, (2,)), 1.8, "#6F9A8D"))
+        o = [_disc(MID), f'<g transform="rotate(-7 120 100)">{page}</g>']
     elif name == "people":
-        o = [C(120, 100, 92, CREAM), L("M46,92 L120,36 L194,92", ANCHOR, 10),
-             person(72, 168, 62, DOOR, 0), person(106, 168, 74, MID, 1),
-             person(140, 168, 66, SUN, 2), person(170, 168, 46, GREEN, 0)]
+        o = [_disc(CREAM), tube((44, 94), (121, 35), 9, ANCHOR, r, 1.5), tube((196, 94), (119, 35), 9, ANCHOR, r, 1.5),
+             person(72, 168, 62, DOOR, 0), person(106, 168, 74, MID, 1, arm=1), person(140, 168, 66, SUN, 2), person(170, 168, 46, GREEN, 0)]
     elif name == "assess":
-        o = [C(120, 100, 92, CREAM), R(74, 96, 16, 30, DOOR), R(96, 76, 16, 50, SUN),
-             R(118, 62, 16, 64, MID), L("M66,128 H142", ANCHOR, 4),
-             C(106, 94, 52, "none", f' stroke="{ANCHOR}" stroke-width="10"'),
-             L("M144,132 L178,166", ANCHOR, 15)]
+        o = [_disc(CREAM), box(74, 96, 16, 30, DOOR, r, 1.5, .5), box(96, 76, 16, 50, SUN, r, 1.5, .5), box(118, 62, 16, 64, MID, r, 1.5, .5),
+             pen(stroke((64, 127), (144, 127), r, over=2), 2.4),
+             C(106, 94, 52, "none", f' stroke="{ANCHOR}" stroke-width="9"'),
+             tube((143, 131), (180, 168), 14, ANCHOR, r, 1.5),
+             pen(loop(106, 94, 57, 57, r, amp=.012) + loop(106, 94, 47.5, 47.5, r, amp=.014), 1.6)]
     else:           # doc
-        o = [C(120, 100, 92, SKY), R(70, 30, 100, 136, CREAM, rx=5),
-             "".join(R(84, 50 + k * 15, 72 if k % 3 else 54, 6, "#96B9AD", rx=3) for k in range(6)),
-             C(150, 148, 20, DOOR), L("M142,148 l6,6 l10,-12", CREAM, 4.5)]
+        page = [(70, 30), (150, 30), (170, 50), (170, 166), (70, 166)]
+        o = [_disc(SKY), wash(page, CREAM, r, .8, .6),
+             pen(edges(page, r) + stroke((150, 30), (150, 50), r, over=0) + stroke((150, 50), (170, 50), r, over=0), 1.9),
+             pen(_lines(84, 54, 60, 6, r, 15, (0, 3)), 1.8, "#6F9A8D"), _tick(150, 148, 20, DOOR)]
     return svg("0 0 240 200", o, cls="spot")
 
 

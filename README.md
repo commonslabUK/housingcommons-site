@@ -70,7 +70,7 @@ Before launch: fill in the "To confirm" facts, have a solicitor read the finance
 | `src/parts/*.html` | Pieces shared between pages: a card, a status chip, a section heading. |
 | `src/layout.html` | Header, footer and the legal line shown on every page. |
 | `src/assets/` | `site.css`, `site.js` (the film's play button, the buying-plan chart, the menu, the copy buttons) and the film. |
-| `art.py` | Draws the home-page scene, page illustrations and icons as SVG at build time. |
+| `art.py` | Draws the home-page scene, page illustrations and icons as SVG at build time, in pen and wash. |
 | `build.py` | Assembles `public/`. The template syntax is described at the top of the file. |
 | `.github/workflows/build.yml` | Builds and publishes to GitHub Pages after every change on `main`. |
 | `public/` | Generated, and not kept in the repository. |
@@ -91,7 +91,9 @@ To add a field: add the key to the content file, a placeholder to the page in `s
 
 ## Design
 
-- **Look.** Full-width colour bands, a coloured front door as the recurring motif, Young Serif headings and Atkinson Hyperlegible Next text. Light and dark themes.
+- **Look.** Full-width colour bands, mostly pale, with dark green kept for the footer and one key section on a page. A coloured front door is the recurring motif. Fraunces headings and Atkinson Hyperlegible Next text; the heading font, its weight, spacing and size are four settings at the top of `site.css`.
+- **Light and dark.** The site opens light whatever the device is set to. The round button in the header switches to a dark version and back, and the choice is remembered on that device.
+- **Drawing style.** Pen and wash: each thing is painted in loose flat colour, then drawn over in ink one stroke at a time, so lines bow and cross at the corners as they do by hand. `art.py` builds every picture from the same parts (`stroke`, `wash`, `window`, `door`, `tree`, `person`), so a new picture matches the rest. Pictures keep their colours on the dark site.
 - **Pictures in pages.** `{{art:hero}}`, `{{scene:1}}` to `{{scene:6}}`, `{{spot:key}}`, `{{icon:home}}` and so on; `art.py` lists the names. `{{house:mini}}` places the four-floor navigation in a layer page's heading.
 - **Diagrams** are HTML and CSS, so they reflow on a phone and follow the theme. Each one that is not to scale says so in its caption.
 - **A home for generations** plays on request at `index.html#film`. The animation uses a temporary synthetic guide voice.
@@ -105,7 +107,7 @@ Colours are named by the job they do, in `src/assets/site.css` and `art.py` alik
 
 | Role | Colour | Used for |
 |---|---|---|
-| anchor | bottle green `#06372A` | header, footer, the cellar floor, dark bands |
+| anchor | bottle green `#06372A` | footer, the cellar floor, the one dark band on a page |
 | mid | green `#006850` | the finance band and floor |
 | door | brick red `#B4381F` | front doors, emphasis, the hero button |
 | sun | apricot `#F9B281` | the sun, the film band, the attic floor, buttons on dark |

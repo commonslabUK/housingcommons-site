@@ -115,7 +115,24 @@
     video.addEventListener('error', nativeControls);
   }
 
-  function init() { drawPace(); initFilm(); }
+  /* The light and dark switch. The site opens light; the choice is kept on this device. */
+  var root = document.documentElement;
+  function syncTheme() {
+    var dark = root.getAttribute('data-theme') === 'dark';
+    document.querySelectorAll('.theme-btn').forEach(function (b) {
+      var label = b.getAttribute(dark ? 'data-light' : 'data-dark');
+      b.setAttribute('aria-pressed', dark ? 'true' : 'false');
+      b.setAttribute('aria-label', label); b.title = label;
+    });
+  }
+  function toggleTheme() {
+    var dark = root.getAttribute('data-theme') !== 'dark';
+    if (dark) root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
+    try { localStorage.setItem('shc-theme', dark ? 'dark' : 'light'); } catch (e) { /* not kept, still works */ }
+    syncTheme();
+  }
+
+  function init() { drawPace(); initFilm(); syncTheme(); }
   init();
   var timer;
   addEventListener('resize', function () { clearTimeout(timer); timer = setTimeout(drawPace, 150); });
@@ -123,8 +140,9 @@
 
   /* The menu button on small screens, and the copy buttons on the press page. */
   document.addEventListener('click', function (e) {
-    var t = e.target.closest ? e.target.closest('.menu-btn, .copy') : null;
+    var t = e.target.closest ? e.target.closest('.menu-btn, .copy, .theme-btn') : null;
     if (!t) return;
+    if (t.classList.contains('theme-btn')) { toggleTheme(); return; }
     if (t.classList.contains('menu-btn')) {
       var nav = document.getElementById('site-nav');
       var open = nav.classList.toggle('open');

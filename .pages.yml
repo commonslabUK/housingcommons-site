@@ -1107,6 +1107,8 @@ content:
         fields:
           - { name: skip, label: Skip link, type: string }
           - { name: menu, label: Menu button, type: string }
+          - { name: theme_dark, label: "Light and dark switch, when the site is light", type: string }
+          - { name: theme_light, label: "Light and dark switch, when the site is dark", type: string }
           - { name: layer, label: "The word 'Layer'", type: string }
           - { name: up, label: Link up a layer, type: string }
           - { name: down, label: Link down a layer, type: string }
