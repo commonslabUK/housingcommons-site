@@ -421,7 +421,7 @@ def mark():
 
 # --------------------------------------------------------------------------- hero
 
-def _terrace_house(xl, slope, i):
+def _terrace_house(xl, slope, i, end=False):
     w = 74
     xr = xl + w
     r = _rnd(xl, i, w)
@@ -434,7 +434,9 @@ def _terrace_house(xl, slope, i):
     lean = r.uniform(-.9, .9)
     wall = [(xl + lean, eaves), (xr + lean, eaves), (xr, base_r + 6), (xl, base_l + 6)]
     roof = [(xl - 2 + lean, eaves + 1), (xl + 2 + lean, eaves - 30), (xr + lean, eaves - 30), (xr + 3 + lean, eaves + 1)]
-    o = [chimney(xl - 8, eaves - 55, 16, 31), wash(wall, stone, r, 1.1, .8), wash(roof, ROOF, r, 1.0, .7),
+    # stacks stand on the ridge, wholly on this house's roof; the last house has one at each end
+    o = [chimney(xl + 8, eaves - 55, 16, 31)] + ([chimney(xr - 25, eaves - 55, 16, 31)] if end else [])
+    o += [wash(wall, stone, r, 1.1, .8), wash(roof, ROOF, r, 1.0, .7),
          pen(slates(xl, eaves - 29, w, 29, 5, r) + hatch(xl + 1, eaves + 4.5, w - 2, 5, r, gap=3.4, slant=.7), .9, PEN, .6),
          pen(bricks(xl + 5, eaves + 14, w - 10, base_r - eaves - 24, 7, r), 1, BRICK, .9)]
     out = (stroke(roof[1], roof[2], r) + stroke(roof[0], roof[1], r, over=.6) + stroke(roof[3], roof[2], r, over=.6)
@@ -578,12 +580,12 @@ def hero():
               wash([(x0, y0), (x1, y1), (x1, y1 + 18), (x0, y0 + 18)], "#E6DDC2", rt, .5, .4)]
         for k in range(n):
             x, y = x0 + k * 19, y0 + k * dy
-            o.append(R(x + 1.5, y - 12, 4.5, 6, "#D2B983"))
+            o.append(R(x + 4, y - 12, 4.5, 6, "#D2B983"))
             if k % 3 != 1:
                 o.append(R(x + 3.5, y + 4, 4.5, 6, GLOW))
             o.append(R(x + 11.5, y + 9, 4, 9, (DOOR, MID, "#5F8F80")[k % 3]))
             d += (stroke((x, y - 6), (x, y + 18), rt, over=.5) + stroke((x - 1, y), (x + 20, y), rt, over=.5) + stroke((x + 1, y - 7), (x + 18, y - 7), rt, over=.5)
-                  + edges(quad(x + 1.5, y - 12, 4.5, 5), rt, closed=False, over=.3) + edges(quad(x + 3.5, y + 4, 4.5, 6), rt, over=.3)
+                  + edges(quad(x + 4, y - 12, 4.5, 5), rt, closed=False, over=.3) + edges(quad(x + 3.5, y + 4, 4.5, 6), rt, over=.3)
                   + edges(quad(x + 11.5, y + 9, 4, 9), rt, closed=False, over=.3))
         o.append(pen(d + stroke((x1, y1 - 6), (x1, y1 + 18), rt, over=.5), .9, PEN_FAR))
     o.append(_viaduct(96, 722, 9, "#C9BFA4"))
@@ -615,13 +617,12 @@ def hero():
         o.append(tree(x, base, h))
     # smoke from one chimney
     smoke = "q-12,-14 2,-26 q16,-12 4,-28 q-9,-13 6,-24"
-    o += [L("M1071,632 " + smoke, "#FFFFFF", 9, ' opacity=".55"'), pen("M1075,630 " + smoke, 1.1, PEN_FAR, .9)]
+    o += [L("M1087,632 " + smoke, "#FFFFFF", 9, ' opacity=".55"'), pen("M1091,630 " + smoke, 1.1, PEN_FAR, .9)]
 
     # ---- the terrace, stepping up the hill
     slope = lambda x: 868 - (x - 900) * 0.326
     for i in range(9):
-        o.append(_terrace_house(915 + i * 74, slope, i))
-    o.append(chimney(915 + 9 * 74 - 8, slope(1581) - 155, 16, 31))
+        o.append(_terrace_house(915 + i * 74, slope, i, end=i == 8))
 
     # ---- the hill the street stands on, its pavement and kerb, gardens below
     o += [P("M520,900 C700,900 830,894 900,868 L1600,640 V900Z", GREEN), P("M900,868 L1600,640 V653 L900,882Z", STONE_D),
@@ -665,12 +666,13 @@ def hero():
 
 # --------------------------------------------------------------------------- one house, six frames
 
-def _big_house(lit=False, door_col=DOOR, x=150, stone=STONE):
+def _big_house(lit=False, door_col=DOOR, x=150, stone=STONE, stack=122):
+    """stack: how far along the house the chimney stands; keep it on the ridge (20 to 136)."""
     w, eaves, base = 180, 118, 240
     r = _rnd(x, eaves, w)
     roof = [(x - 13, eaves + 3), (x + 20, eaves - 62), (x + w - 20, eaves - 62), (x + w + 13, eaves + 3)]
     wall = quad(x, eaves, w, base - eaves, r.uniform(-1, 1))
-    o = [chimney(x + w - 58, eaves - 77, 24, 43, s=1.4), wash(roof, ROOF, r, 1.6, 1.2), wash(wall, stone, r, 1.6, 1.2),
+    o = [chimney(x + stack, eaves - 77, 24, 43, s=1.4), wash(roof, ROOF, r, 1.6, 1.2), wash(wall, stone, r, 1.6, 1.2),
          pen(slates(x - 10, eaves - 60, w + 20, 61, 6, r, inset=31) + hatch(x + 2, eaves + 8, w - 4, 8, r, gap=5, slant=.7), 1.1, PEN, .6),
          pen(bricks(x + 8, eaves + 22, w - 16, base - eaves - 36, 12, r, 1.5), 1.2, BRICK, .9)]
     out = (edges(roof, r, closed=False, over=2) + stroke((x - 15, eaves + 3), (x + w + 15, eaves + 3), r, over=1.5)
@@ -777,7 +779,7 @@ def scene(n):
         o = [R(0, 0, 480, 300, GLOW), blob(240, 128, 104, 104, SUN, 14, .02), pen(loop(240, 128, 106, 106, r, amp=.012), 1.6, RUST, .7),
              P(hill + " V300 H0Z", GREEN_L), pen(hill, 1.5, PEN_MID, .9)]
         o.append(pop([_big_house(True, MID, -36, "#F6E7C6")], 0.3))
-        o.append(pop([_big_house(True, GREEN, 336, "#F6E7C6")], 0.6))
+        o.append(pop([_big_house(True, GREEN, 336, "#F6E7C6", stack=40)], 0.6))
         o += [_big_house(lit=True), _ground()]
         label = "The house years later, still lit and lived in, with more commons homes beside it."
     return svg("0 0 480 300", o, cls="scene", label=label)
@@ -849,7 +851,7 @@ def _mini(x, base, s=1.0, lit=True, door_col=DOOR):
     r = _rnd(x, base, s)
     roof = [(xl - 7 * s, top + 2), (xl + 9 * s, top - 28 * s), (xl + w - 9 * s, top - 28 * s), (xl + w + 7 * s, top + 2)]
     wall = quad(xl, top, w, h, r.uniform(-.6, .6) * s)
-    o = [chimney(x + w * .2, top - 35 * s, 11 * s, 24 * s, 1, s=s * .9), wash(roof, ROOF, r, 1.0 * s, .7 * s), wash(wall, STONE, r, 1.0 * s, .7 * s),
+    o = [chimney(x + w * .07, top - 35 * s, 11 * s, 24 * s, 1, s=s * .9), wash(roof, ROOF, r, 1.0 * s, .7 * s), wash(wall, STONE, r, 1.0 * s, .7 * s),
          pen(slates(xl - 5 * s, top - 27 * s, w + 10 * s, 28 * s, 3, r, inset=14 * s) + hatch(xl + 1, top + 3.5 * s, w - 2, 4 * s, r, gap=3.2 * s, slant=.7), .9 * s, PEN, .6),
          pen(edges(roof, r, closed=False, over=1.4 * s) + stroke((xl - 8 * s, top + 2), (xl + w + 8 * s, top + 2), r, over=1)
              + stroke(wall[0], wall[3], r, over=0) + stroke(wall[1], wall[2], r, over=0) + stroke((xl - 2 * s, base), (xl + w + 2 * s, base), r, over=1.5), 1.6 * s)]
