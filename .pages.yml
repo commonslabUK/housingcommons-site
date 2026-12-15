@@ -1076,6 +1076,10 @@ content:
         label: Draft notice
         type: string
         description: "Shown in a strip at the top of every page. While it has text, search engines are asked not to list the site. Clear it at launch."
+      - name: review_note
+        label: Review mode notice
+        type: text
+        description: "Shown at the top of the page only to people who open the site with the review link. Clear it to switch review mode off for everyone."
       - { name: tagline, label: Line under the name in the footer, type: string }
       - { name: footer_contact, label: Contact line in the footer, type: string }
       - { name: legal_line, label: Legal line at the foot of every page, type: text, description: Have a solicitor check any change. }
@@ -1112,5 +1116,6 @@ content:
           - { name: layer, label: "The word 'Layer'", type: string }
           - { name: up, label: Link up a layer, type: string }
           - { name: down, label: Link down a layer, type: string }
+          - { name: review_leave, label: Link that leaves review mode, type: string }
           - { name: deepest, label: Line on the deepest layer, type: string }
           - { name: pack, label: Technical pack link, type: string }

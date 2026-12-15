@@ -20,6 +20,9 @@
 {{#if @site.draft_note}}
 <p class="draft-note">{{@site.draft_note}}</p>
 {{/if}}
+{{#if @site.review_note}}
+<p class="review-note" hidden>{{@site.review_note}} <a class="review-leave" href="index.html">{{@site.labels.review_leave}}</a></p>
+{{/if}}
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="index.html">{{art:mark}}<span>{{@site.name}}</span></a>

@@ -5,6 +5,7 @@ email: ''
 press_contact: ''
 reviewed: December 2026
 draft_note: Draft site, not yet launched. The wording is still being checked.
+review_note: "**Review mode.** Select any words to comment or suggest a change. Post to the team's group, not to Public, which anyone can read. The comment panel is run by Hypothesis."
 tagline: Homes in Stroud, held in common for good.
 footer_contact: 'Contact: {email}'
 legal_line: '{name} is the public name of {legal_name}, {legal_form}. Nothing on this website is an offer or invitation to invest, and nothing here is financial advice. No investment is open. Any future offer would be made only through a formal offer document. Figures described as coming from the working model are illustrations, not forecasts. [Important information](legal.html). Last reviewed {reviewed}.'
@@ -35,5 +36,6 @@ labels:
   layer: Layer
   up: Back up a layer
   down: Go a layer deeper
+  review_leave: Leave review mode
   deepest: This is the deepest public layer
   pack: Ask for the technical pack

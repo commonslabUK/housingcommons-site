@@ -132,8 +132,53 @@
     syncTheme();
   }
 
+  /* Review mode: a page opened with ?review (or ?review=GROUP, the id of a Hypothesis group)
+     loads the Hypothesis comment panel. The address is the only switch: nothing is stored, and
+     visitors using the ordinary address never contact Hypothesis. Links between pages carry it on. */
+  function initReview() {
+    var note = document.querySelector('.review-note');
+    var ask = /[?&]review(?:=([A-Za-z0-9_-]*))?(?=&|$)/.exec(location.search);
+    if (!note || !ask) return;
+    var group = ask[1] || '', query = '?review' + (group ? '=' + group : '');
+    note.hidden = false;
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      var m = /^([a-z-]+\.html)(#[\w-]+)?$/.exec(a.getAttribute('href'));
+      if (m) a.setAttribute('href', m[1] + query + (m[2] || ''));
+    });
+    note.querySelector('.review-leave').setAttribute('href', location.pathname);
+
+    /* One address for each page, so comments stay together however the page was opened. */
+    var canonical = document.createElement('link');
+    canonical.rel = 'canonical';
+    canonical.href = location.origin + location.pathname.replace(/index\.html$/, '');
+    document.head.appendChild(canonical);
+
+    /* With a group in the address, the panel offers that group and not Public. On a wide
+       screen the page moves over to make room for the panel; on a narrow one it opens on a tap. */
+    var wide = window.innerWidth >= 1000;
+    window.hypothesisConfig = function () {
+      var config = {
+        openSidebar: wide,
+        sideBySide: { mode: 'manual', isActive: function () { return wide; } },
+        onLayoutChange: function (state) {
+          var room = state.expanded && window.innerWidth - state.width >= 560;
+          document.documentElement.classList.toggle('panel-open', room);
+          document.documentElement.style.setProperty('--panel', state.width + 'px');
+          drawPace();
+        }
+      };
+      if (group) { config.group = group; config.groupsAllowlist = [group]; }
+      return config;
+    };
+    var panel = document.createElement('script');
+    panel.async = true;
+    panel.src = 'https://hypothes.is/embed.js';
+    document.head.appendChild(panel);
+  }
+
   function init() { drawPace(); initFilm(); syncTheme(); }
   init();
+  initReview();
   var timer;
   addEventListener('resize', function () { clearTimeout(timer); timer = setTimeout(drawPace, 150); });
   addEventListener('scroll', hideTip, { passive: true });

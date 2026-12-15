@@ -35,6 +35,20 @@ Three things the forms do not reach:
 
 Whoever manages the project in Pages CMS signs in with GitHub, and can invite other editors by email from the project's *Collaborators* page. Invited editors sign in with that email address and do not need a GitHub account.
 
+## Collecting comments from the team
+
+Adding `?review` to the address of any page opens **review mode**: the same site with a comment panel from [Hypothesis](https://web.hypothes.is) beside it. Links carry it from page to page, and *Leave review mode* in the strip at the top ends it. Nobody using the ordinary address sees the panel or contacts Hypothesis.
+
+Use it with a private Hypothesis group. `?review=GROUP`, where GROUP is the short code in the group's own address (`hypothes.is/groups/GROUP/name`), opens the panel on that group.
+
+- Each reviewer needs a free Hypothesis account and must join the group first, using its invitation link.
+- Anyone who has the group's link or code can join it. Send it to the team directly, and keep it out of this repository, which is public.
+- Someone who is not signed in, or not in the group, sees "Group unavailable". Anything they post to Public can be read by anyone.
+- Comments attach to words. If those words change, the comment is kept but moves to a separate list in the panel, so collect a round of comments before editing.
+- To take comments away, use Share, then Export, in the panel. It exports one page at a time.
+
+The notice in the strip is in Site settings ("Review mode notice"). Clearing it switches review mode off.
+
 ## Rules for the wording
 
 The site explains the organisation and how it is designed to be financed. It must not invite or induce anyone to invest: that would be a financial promotion, which the law restricts. This is a working reading, not legal advice. Keep to these rules when editing.
