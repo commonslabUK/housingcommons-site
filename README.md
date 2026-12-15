@@ -62,7 +62,7 @@ The site explains the organisation and how it is designed to be financed. It mus
 - **No pension route.** Pensions are not mentioned as a way in.
 - **"Tontine" only as history.** The design described here is not one.
 - **The technical pack goes on request only,** to institutions and professional advisers, one to one. Rates and projections of returns live there, not here.
-- **Gifts and grants** are not investments and can be asked for openly. The organisation is not called a charity until it is registered as one.
+- **Gifts and grants** are not investments and can be asked for openly. The organisation is not called a charity until HMRC recognises it as one, and never a "registered charity": a charitable community benefit society does not register with the Charity Commission.
 
 `python build.py --check` lists wording that may break these rules, and any content the forms cannot reach. It is a word list, not a legal check. The same list appears in the summary of each build on GitHub.
 

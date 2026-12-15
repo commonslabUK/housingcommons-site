@@ -179,7 +179,7 @@ legal:
   title: Legal and regulatory position
   facts:
   - label: The society
-    text: '{name} is the public name of {legal_name}, {legal_form}. Its rules are being updated, and it intends to register as a charity.'
+    text: '{name} is the public name of {legal_name}, {legal_form}. Its rules are being updated, and it is seeking recognition as a charity from HMRC.'
   - label: Stewardship
     text: Planned as a separate organisation, paid a fee by the commons. The working plan has it form as a co-operative at about 20 homes.
   - label: Lifetime lending
