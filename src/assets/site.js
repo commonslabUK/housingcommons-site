@@ -167,9 +167,17 @@
           drawPace();
         }
       };
-      if (group) { config.group = group; config.groupsAllowlist = [group]; }
+      if (group) config.groupsAllowlist = [group];
       return config;
     };
+    if (group) {
+      /* Hypothesis ignores `group` in the function above; it reads it only from a block like this. */
+      var settings = document.createElement('script');
+      settings.type = 'application/json';
+      settings.className = 'js-hypothesis-config';
+      settings.textContent = JSON.stringify({ group: group });
+      document.head.appendChild(settings);
+    }
     var panel = document.createElement('script');
     panel.async = true;
     panel.src = 'https://hypothes.is/embed.js';
