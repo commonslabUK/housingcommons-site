@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="#06372A" role="img">
+<title>Stroud Housing Commons</title>
+<style>@media (prefers-color-scheme: dark) { svg { fill: #FFF8EA } }</style>
+<path id="street" fill-rule="evenodd" d="M0 9L2 7V5H4V7L6 6L7 5V3H9V5L11 4L12 3V1H14V3L16 4V11L15 11.5V9H13V12L10 13V11H8V13.5L5 14.5V12H3V15H0Z M2 8L4 9L7 8L6 6L9 7L12 6L11 4.5L14 5L16 4.5L13 6.5L12.5 7L8 8.5L7.5 9L3 10.5Z"/>
+</svg>

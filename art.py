@@ -13,6 +13,8 @@ build.py places them with {{art:hero}}, {{scene:3}}, {{room:2}}, {{spot:key}} an
 
 import math
 import random
+import re
+from pathlib import Path
 
 ANCHOR, INK, MID, SKY = "#06372A", "#08281F", "#00674E", "#CFEBE9"
 DOOR, EMBER, SOFT = "#B4381F", "#D26A47", "#D6E7D2"
@@ -411,12 +413,14 @@ def person(x, base, h, col, skin=0, hair=None, arm=0):
 # --------------------------------------------------------------------------- mark
 
 def mark():
-    return svg("0 0 40 40", [
-        C(20, 20, 20, MID),
-        C(12, 11.5, 3.6, SUN),
-        R(7, 21, 9, 12, CREAM), R(16, 16, 9, 17, CREAM), R(25, 11, 9, 22, CREAM),
-        R(9.5, 26, 4, 7, DOOR),
-    ], cls="mark")
+    """The logo: the hillside terrace beside the name, on one line. The artwork is src/logo.svg,
+    one colour, and here it takes the colour of the text around it."""
+    art = (Path(__file__).parent / "src" / "logo.svg").read_text(encoding="utf-8")
+    box = re.search(r'viewBox="([^"]+)"', art).group(1)
+    body = art[art.index(">", art.index("<svg")) + 1:art.rindex("</svg>")]
+    body = re.sub(r"<title>.*?</title>", "", body, flags=re.S)
+    body = re.sub(r'\sid="[^"]*"', "", body)          # it is on the page twice, so no ids
+    return svg(box, [" ".join(body.split())], cls="logo", extra=' fill="currentColor"')
 
 
 # --------------------------------------------------------------------------- hero

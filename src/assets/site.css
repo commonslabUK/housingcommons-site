@@ -135,9 +135,10 @@ mark.tbc::before { content: "To confirm: "; font-weight: 400; }
 /* ---------- header */
 .site-header { position: relative; z-index: 5; background: var(--paper); border-bottom: 1.5px solid var(--line); }
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding-block: .9rem; flex-wrap: wrap; }
-.brand { display: inline-flex; align-items: center; gap: .7rem; color: var(--ink); text-decoration: none; font: var(--display-weight) 1.3rem/1.1 var(--display); letter-spacing: -.015em; }
-.brand .mark { width: 2.5rem; height: 2.5rem; flex: none; }
-@media (max-width: 480px) { .brand { font-size: 1.08rem; gap: .5rem; } .brand .mark { width: 2.1rem; height: 2.1rem; } .menu-btn { padding: .4rem .8rem; } }
+/* the logo is one drawing, terrace and name together, in the colour of the text */
+.brand { display: inline-flex; align-items: center; color: var(--ink); text-decoration: none; }
+.brand .logo { display: block; height: 2rem; width: auto; flex: none; }
+@media (max-width: 480px) { .brand .logo { height: 1.6rem; } .menu-btn { padding: .4rem .8rem; } }
 .site-nav { display: flex; align-items: center; gap: .5rem 1.6rem; flex-wrap: wrap; }
 .site-nav ul { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; list-style: none; margin: 0; padding: 0; }
 .site-nav a:not(.btn) { color: var(--ink); text-decoration: none; font-weight: 600; font-size: .98rem; padding: .35rem 0; border-bottom: 3px solid transparent; }
