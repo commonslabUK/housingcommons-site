@@ -262,6 +262,19 @@ mark.tbc::before { content: "To confirm: "; font-weight: 400; }
 .film-links .prose > * { margin-inline: auto; max-width: 66ch; }
 .film-links blockquote { border-left: 3px solid var(--door); padding-left: 1rem; }
 .film-links .more { margin-top: 0; }
+/* The model street film is a page of its own, loaded into the player when its picture is
+   pressed. The box keeps 60px under the picture for the film's own controls. */
+.film-fit { container-type: inline-size; }
+.film-player--model { --under: 60px; height: 0; padding-bottom: calc(56.25% + var(--under)); }
+/* On a narrow player the film puts its captions under the picture, and needs 68px more. */
+@container (max-width: 560px) { .film-player--model.is-playing { --under: 128px; } }
+.film-player--model > a, .film-player--model > iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: inherit; overflow: hidden; }
+.film-poster { color: var(--cream); text-decoration: none; }
+.film-poster:focus-visible { border-radius: 15px; }
+.film-poster img { display: block; width: 100%; height: calc(100% - 60px); object-fit: cover; }
+.film-poster .film-start { top: calc(50% - 30px); display: grid; place-items: center; }
+.film-poster:hover .film-start { background: var(--anchor); }
+.film-poster .film-note { position: absolute; inset: auto 0 0; height: 60px; display: flex; align-items: center; justify-content: center; padding-inline: 1rem; font-size: .98rem; line-height: 1.25; text-align: center; }
 @media (max-width: 600px) { .film-intro h2 { font-size: 1.75rem; } .film-links { font-size: 1rem; } }
 
 /* ---------- cards and routes */

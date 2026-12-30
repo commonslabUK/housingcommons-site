@@ -115,6 +115,22 @@
     video.addEventListener('error', nativeControls);
   }
 
+  /* The model street film is a page of its own. Pressing its picture loads it into the
+     player and starts it. Without this script the picture is a plain link to the film. */
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest ? e.target.closest('a[data-film]') : null;
+    if (!link || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    var frame = document.createElement('iframe');
+    frame.src = link.getAttribute('data-film');
+    frame.title = link.getAttribute('data-title') || '';
+    frame.setAttribute('allow', 'fullscreen');
+    frame.setAttribute('allowfullscreen', '');
+    link.parentNode.classList.add('is-playing');
+    link.parentNode.replaceChild(frame, link);
+    frame.focus();
+  });
+
   /* The light and dark switch. The site opens light; the choice is kept on this device. */
   var root = document.documentElement;
   function syncTheme() {

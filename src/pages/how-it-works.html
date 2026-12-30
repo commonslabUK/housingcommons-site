@@ -9,6 +9,34 @@
 </section>
 {{/with}}
 
+{{#with film}}
+<section class="band band--sun short-film" id="film" aria-label="{{name|attr}}">
+  <div class="wrap">
+    <div class="film-intro">
+      <h2>{{title}}</h2>
+      <p class="kicker">{{kicker}}</p>
+    </div>
+    <div class="film-fit"><div class="film-player film-player--model">
+      <a class="film-poster" href="assets/how-the-commons-works.html" data-film="assets/how-the-commons-works.html?play" data-title="{{name|attr}}" aria-label="Play {{name|attr}}">
+        <img src="assets/how-the-commons-works.jpg" width="1600" height="900" alt="{{description|attr}}">
+        <span class="film-start" aria-hidden="true">{{icon:play}}</span>
+        <span class="film-note">{{note}}</span>
+      </a>
+    </div></div>
+    <div class="film-links">
+      <details>
+        <summary>{{transcript_label}}</summary>
+        <div class="prose">
+{{#each captions}}
+          <p>{{.}}</p>
+{{/each}}
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+{{/with}}
+
 {{#with steps}}
 <section class="band">
   <div class="wrap">

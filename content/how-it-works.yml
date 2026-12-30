@@ -4,6 +4,47 @@ hero:
   kicker: Layer 2 of 4 · 10 minutes
   title: How it works
   lede: Six steps take a house out of the market and keep it as a home. This page follows one house through them.
+film:
+  title: Watch it in a minute and a half
+  kicker: A short film · 1 min 34 sec · no sound
+  name: How the commons works
+  description: How the commons works, an animated model of a street in Stroud
+  note: A silent film, with captions on screen.
+  transcript_label: Read the film as text
+  captions:
+  - A house in Stroud comes up for sale.
+  - Bought privately, its rent would have to cover all of this.
+  - So the commons buys it instead. Outright, with money raised first. No mortgage.
+  - Nobody takes a profit. And it is not bought to be sold.
+  - The rent still pays for repairs, and for running the commons.
+  - And it pays, fairly, for the money that bought the house.
+  - That comes to less. So the rent can be lower than the going rate.
+  - The house goes to someone who needs a home.
+  - A tenant, and part of the commons, with rights and responsibilities.
+  - A paid local steward looks after it, all year round.
+  - Over many years, the people who put the money in are paid from the rent.
+  - When that ends, the house is still here. Still a home.
+  - Its rent can help lower rents, and buy the next house.
+  - We have our first house. We are working on the next. Shops and community spaces will follow.
+  labels:
+    board: FOR SALE
+    title: What the rent has to cover
+    scale: Not to scale
+    repairs: Repairs and upkeep
+    mortgage: A mortgage
+    profit: A profit
+    selling: The hope of selling for more
+    running: Running the commons
+    payments: Fair payments to the people whose money bought the house
+    going: The going rate
+    lower: Lower rent
+    steward: Steward
+    hall: A community space
+    shop: A shop
+  end:
+    name: Stroud Housing Commons
+    line: Homes, shops and community spaces, held in common.
+    small: Draft film. No investment offer is open.
 steps:
   title: One house, step by step
   steps:

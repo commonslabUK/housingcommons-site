@@ -5,7 +5,7 @@
   src/pages/*.html   the structure of each page
   src/parts/*.html   pieces shared between pages
   src/layout.html    header, footer and the legal line
-  src/assets/        styles, script and the film
+  src/assets/        styles, script and the two films
   art.py             pictures and icons, drawn as SVG
 
 Run:  python build.py            build the site
@@ -33,6 +33,7 @@ In any text an editor can write **bold**, *emphasis* and [link text](address).
 the facts in content/site.yml.
 """
 import html
+import json
 import re
 import shutil
 import sys
@@ -320,6 +321,25 @@ def deeper(page):
             + "".join(parts) + "</div></nav>")
 
 
+# --------------------------------------------------------------------------- the model street film
+
+FILM = "how-the-commons-works.html"
+
+
+def film_words():
+    """The words on the model street film, from the How it works form, as the film reads them."""
+    film = load("how-it-works").get("film") or {}
+
+    def part(key):
+        found = film.get(key)
+        return {k: smarten(str(v)) for k, v in found.items() if v} if isinstance(found, dict) else {}
+
+    words = {"captions": [smarten(str(line or "")) for line in film.get("captions") or []],
+             "labels": part("labels"), "end": part("end"),
+             "draft": bool(str(SITE.get("draft_note") or "").strip())}
+    return json.dumps(words).replace("</", "<\\/")
+
+
 # --------------------------------------------------------------------------- build
 
 def build():
@@ -329,6 +349,9 @@ def build():
     # Write in place: a preview server may be holding the folder open.
     OUT.mkdir(parents=True, exist_ok=True)
     shutil.copytree(SRC / "assets", OUT / "assets", dirs_exist_ok=True)
+    film = OUT / "assets" / FILM
+    film.write_text(film.read_text(encoding="utf-8").replace("/*words*/null", "/*words*/" + film_words(), 1),
+                    encoding="utf-8", newline="\n")
     sources = sorted((SRC / "pages").glob("*.html"))
     for stale in OUT.glob("*.html"):
         if stale.stem not in {p.stem for p in sources}:

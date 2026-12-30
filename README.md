@@ -25,9 +25,10 @@ Typed quotation marks and apostrophes are curled automatically.
 - **Numbers that move a drawing.** The rent bar on the tenants page and the two bars on the working-model page follow the numbers in their forms. Change the words beside them to match.
 - **The draft notice** is in Site settings. Clear it at launch: the strip goes, and search engines may list the site.
 
-Three things the forms do not reach:
+Four things the forms do not reach:
 
-- the film, its poster and its captions (`src/assets/a-home-for-generations.*`);
+- the home-page film, its poster and its captions (`src/assets/a-home-for-generations.*`);
+- the pictures and timing of the model street film (`src/assets/how-the-commons-works.html`) and the still shown before it plays (the `.jpg` beside it). Its captions and labels are in the How it works form;
 - the figures behind the lines on the buying-plan chart (`PACE` in `src/assets/site.js`). The table under the chart is in the form, so keep the two in step;
 - a few words inside that chart and on the press page's copy buttons (same file).
 
@@ -83,7 +84,7 @@ Before launch: fill in the "To confirm" facts, have a solicitor read the finance
 | `src/pages/*.html` | The structure of each page, with placeholders for the words and pictures. |
 | `src/parts/*.html` | Pieces shared between pages: a card, a status chip, a section heading. |
 | `src/layout.html` | Header, footer and the legal line shown on every page. |
-| `src/assets/` | `site.css`, `site.js` (the film's play button, the buying-plan chart, the menu, the copy buttons) and the film. |
+| `src/assets/` | `site.css`, `site.js` (the films' play buttons, the buying-plan chart, the menu, the copy buttons) and the two films. |
 | `art.py` | Draws the home-page scene, page illustrations and icons as SVG at build time, in pen and wash. |
 | `src/logo.svg` | The logo, placed in the header and footer by the build. |
 | `build.py` | Assembles `public/`. The template syntax is described at the top of the file. |
@@ -113,6 +114,7 @@ To add a field: add the key to the content file, a placeholder to the page in `s
 - **Pictures in pages.** `{{art:hero}}`, `{{scene:1}}` to `{{scene:6}}`, `{{spot:key}}`, `{{icon:home}}` and so on; `art.py` lists the names. `{{house:mini}}` places the four-floor navigation in a layer page's heading.
 - **Diagrams** are HTML and CSS, so they reflow on a phone and follow the theme. Each one that is not to scale says so in its caption.
 - **A home for generations** plays on request at `index.html#film`. The animation uses a temporary synthetic guide voice.
+- **How the commons works** plays on request at `how-it-works.html#film`. It is a lit model of a street, drawn in the browser by one page of code (`src/assets/how-the-commons-works.html`), silent, with captions. The page loads it when its picture is pressed, and the build writes its words in from the How it works form. On a narrow screen the captions sit under the picture. Opened by itself, `?t=20` shows the frame at 20 seconds.
 - Pictures and diagrams follow the wording rules above: they show no rates, and every instrument carries its status.
 
 ### Colours: Daylight green

@@ -154,6 +154,48 @@ content:
           - { name: kicker, label: Small heading, type: string }
           - { name: title, label: Headline, type: string }
           - { name: lede, label: Introduction, type: text }
+      - name: film
+        label: The film
+        type: object
+        description: "The model street film. Its words are all here. Its pictures and timing are in `src/assets/how-the-commons-works.html`, and the picture shown before it plays is `src/assets/how-the-commons-works.jpg`."
+        fields:
+          - { name: title, label: Heading, type: string }
+          - { name: kicker, label: Line beside the heading, type: string }
+          - { name: name, label: Name of the film, type: string, description: Read out by screen readers. }
+          - { name: description, label: Description for screen readers, type: string }
+          - { name: note, label: Line under the picture, type: string, description: Shown until the film is played. }
+          - { name: transcript_label, label: Text version link, type: string }
+          - name: captions
+            label: Captions
+            type: text
+            description: "The fourteen captions, in order. Plain words only: `**bold**` and links do not work on the film. Each caption is on screen for a fixed time, so keep a new one about as long as the one it replaces. The text version under the film is made from the same list."
+            list: { min: 14, max: 14 }
+          - name: labels
+            label: Labels on the picture
+            type: object
+            description: Short labels pinned to things in the film. Keep them short.
+            fields:
+              - { name: board, label: The sale board, type: string }
+              - { name: title, label: Title above the blocks, type: string }
+              - { name: scale, label: Note beside the blocks, type: string }
+              - { name: repairs, label: "Block: repairs", type: string }
+              - { name: mortgage, label: "Block: mortgage", type: string }
+              - { name: profit, label: "Block: profit", type: string }
+              - { name: selling, label: "Block: selling", type: string }
+              - { name: running, label: "Block: running the commons", type: string }
+              - { name: payments, label: "Block: payments", type: string }
+              - { name: going, label: Top of the first stack, type: string }
+              - { name: lower, label: The gap above the second stack, type: string }
+              - { name: steward, label: The van, type: string }
+              - { name: hall, label: The community space, type: string }
+              - { name: shop, label: The shop, type: string }
+          - name: end
+            label: Closing card
+            type: object
+            fields:
+              - { name: name, label: Name, type: string }
+              - { name: line, label: Line under the name, type: string }
+              - { name: small, label: Small print, type: string, description: "While the site is a draft, say so here." }
       - name: steps
         label: "One house, step by step"
         type: object
